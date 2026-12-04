@@ -28,7 +28,11 @@ export default function Login() {
     const { error: err } = await enviarMagicLink(limpio)
     if (err) {
       console.error('magic link error:', err)
-      setError("Couldn't send the code. Please try again.")
+      // The reason is shown small, so a failure can be traced (rate limit, mail server, network).
+      const why = err.code || err.message?.slice(0, 60) || err.status || 'network'
+      setError(err.code === 'over_email_send_rate_limit' || /rate limit/i.test(err.message || '')
+        ? `Too many codes were requested. Wait a few minutes and try again. (${why})`
+        : `Couldn't send the code. Please try again. (${why})`)
       setEstado('pidiendoEmail')
       return
     }

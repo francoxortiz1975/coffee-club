@@ -139,28 +139,26 @@
     "cultura": "Ceremonial matcha is the finest grade of Japanese green tea: stone-ground into a fine powder and whisked into a bowl. Cuvée Noire imports theirs directly."
   },
   {
-    "id": "bo-mie-bastille",
-    "nombre": "BO&MIE Bastille",
-    "barrio": "Paris 11",
+    "id": "foret-foret",
+    "nombre": "Forêt Forêt",
+    "barrio": "Paris 3",
     "ciudad": "Paris",
-    "direccion": "47 Rue du Faubourg Saint-Antoine, 75011 Paris",
-    "lat": 48.8526,
-    "lng": 2.3738,
+    "direccion": "64 Rue des Tournelles, 75003 Paris",
+    "lat": 48.856,
+    "lng": 2.3672,
     "coordsApprox": true,
-    "tipo": "Bakery & specialty coffee",
+    "tipo": "Specialty coffee",
     "ocasiones": [
       "couple",
       "friends"
     ],
-    "especialidad": "Homemade bread, pastries and specialty coffee",
-    "historia": "A Paris bakery founded in 2017 by two career changers: everything homemade, creative and open to all.",
-    "descripcion": "Two people who never planned to be bakers. She was a lawyer at the Paris hospitals, he had just sold the company he founded. In 2015 each decided to start over, and their paths crossed at the Ferrandi culinary school. The first BO&MIE opened in 2017 on Rue de Turbigo, with everything made in-house from day one: the raspberry croissant, the praline bread and the vanilla flan are still on the menu. Since then it has grown from Paris to Seoul, but the promise is the same: homemade, creative and open to everyone. Bread, pastries and specialty coffee, made by their own teams.",
-    "fotos": [
-      "/images/bo-mie-bastille/cover.jpg"
-    ],
-    "googleMaps": "https://www.google.com/maps?q=BO%26MIE+Bastille,+47+Rue+du+Faubourg+Saint-Antoine,+75011+Paris&ftid=0x47e673481bffd9ef:0xceb5cf97fe6d9cb9",
-    "instagram": "https://www.instagram.com/boetmie/",
+    "especialidad": "Pour-overs, espresso and matcha",
+    "historia": "A plant-filled, rainforest-inspired coffee room in the Marais. No laptops, just good coffee.",
+    "descripcion": "A rainforest-inspired coffee room in the Marais, full of plants, a few steps from Place des Vosges. Pour-overs and espresso, plus matcha and plant-based milk. No laptops: this is a place to sit, sip and talk.",
+    "fotos": [],
+    "instagram": "",
     "precio": "",
-    "rating": null
+    "rating": null,
+    "googleMaps": "https://www.google.com/maps/search/?api=1&query=For%C3%AAt+For%C3%AAt+64+Rue+des+Tournelles+75003+Paris"
   }
 ]

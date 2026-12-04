@@ -20,7 +20,7 @@ The app has four tabs: **Discover, Map, Collect, Invite**. Profile opens from th
 5. **Cafeteros.** A light social layer: find and confirm friends and see the cafés they visited.
 
 ## Cafés in the app
-Paris is the focus. **3 Paris cafés** so far, all with cover photos but no descriptions or prices yet: Céramicafé Geneviève (Paris 11), Cuvée Noire (Paris 12), BO&MIE Bastille (Paris 11). **3 Quito cafés** from the first version: República del Cacao (Centro Histórico), Coffee Factory (La Carolina), Quito Deli (La Floresta); they show only when the city switch is set to Quito. More Paris cafés are the main content job.
+Paris is the focus. **3 Paris cafés** so far (Forêt Forêt has no photo yet; none has a price level): Céramicafé Geneviève (Paris 11), Cuvée Noire (Paris 12), Forêt Forêt (Paris 3). **3 Quito cafés** from the first version: República del Cacao (Centro Histórico), Coffee Factory (La Carolina), Quito Deli (La Floresta); they show only when the city switch is set to Quito. More Paris cafés are the main content job.
 
 ## What exists today
 - A public landing page (`/landing`) with the story, a playable demo of the loyalty card and a playable invitation, a waitlist form, and light/dark theme.

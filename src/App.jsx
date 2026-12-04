@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route, useLocation, matchPath, Navigate } from 'react-router-dom'
-import { Component } from 'react'
+import { Component, useEffect } from 'react'
 import { useAuth } from './context/AuthContext'
 import { FavoritosProvider } from './context/FavoritosContext'
 import { VisitasProvider } from './context/VisitasContext'
@@ -99,19 +99,30 @@ function resolveBg(pathname) {
   return { bg: '/wood-bg.webp', overlay: 50 }
 }
 
-// sumayclub.app opens the landing page in a browser. The installed app (home screen, standalone) still opens straight
-// into Discover, and ?app=1 opens the app in a browser for testing.
+// sumayclub.app opens the landing page for someone who has never been inside the app. Once a browser has entered the app
+// (the installed app, ?app=1, the Enter button on /members, or any app screen such as /map), it remembers that, so the
+// Discover tab and every "back to Discover" go to the app instead of bouncing to the landing. ?landing=1 forgets it.
+const IN_KEY = 'sumay_in_app'
+const rememberIn = () => { try { localStorage.setItem(IN_KEY, '1') } catch { /* private mode */ } }
+const wasIn = () => { try { return localStorage.getItem(IN_KEY) === '1' } catch { return false } }
 function isInstalledApp() {
   return window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true
 }
 function HomeGate() {
   const { search } = useLocation()
-  const open = isInstalledApp() || new URLSearchParams(search).get('app') === '1'
+  const q = new URLSearchParams(search)
+  const forget = q.get('landing') === '1'
+  const open = !forget && (isInstalledApp() || q.get('app') === '1' || wasIn())
+  useEffect(() => {
+    if (forget) { try { localStorage.removeItem(IN_KEY) } catch { /* private mode */ } }
+    else if (open) rememberIn()
+  }, [open, forget])
   return open ? <Descubrir /> : <Navigate to="/landing" replace />
 }
 
 function AppShell() {
   const { pathname } = useLocation()
+  useEffect(() => { if (pathname !== '/') rememberIn() }, [pathname])
   const hideNav = NO_NAV_PATHS.some((p) => pathname.startsWith(p))
   const { bg, overlay } = resolveBg(pathname)
 

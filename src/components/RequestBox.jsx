@@ -5,6 +5,7 @@ import { joinWaitlist } from '../lib/waitlist'
 export default function RequestBox({ show = 1, id = 'inv-email' }) {
   const [email, setEmail] = useState('')
   const [state, setState] = useState('idle')   // idle | sending | done | invalid | error
+  const [why, setWhy] = useState('')            // the database's error code, so a failure can be reported
 
   async function submit(e) {
     e.preventDefault()
@@ -12,7 +13,7 @@ export default function RequestBox({ show = 1, id = 'inv-email' }) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean)) { setState('invalid'); return }
     setState('sending')
     const { ok, error } = await joinWaitlist({ email: clean, lang: 'en', kind: 'landing' })
-    if (!ok) console.error('waitlist insert error:', error)
+    if (!ok) { console.error('waitlist insert error:', error); setWhy(error?.code || error?.message?.slice(0, 40) || 'network') }
     setState(ok ? 'done' : 'error')
   }
 
@@ -31,8 +32,8 @@ export default function RequestBox({ show = 1, id = 'inv-email' }) {
           <button type="submit" disabled={state === 'sending'} className="min-h-12 bg-[#2a1a10] text-[#f5f0e8] text-[15px] font-medium tracking-[-0.01em] active:opacity-80 disabled:opacity-60 transition-opacity">
             {state === 'sending' ? 'Sending…' : 'Request an invitation'}
           </button>
-          <p className="min-h-[1.1em] text-[13px] text-[#7a2e1d]" role="alert" aria-live="polite">
-            {state === 'invalid' ? 'Please enter a valid email.' : state === 'error' ? 'Something went wrong. Please try again.' : ''}
+          <p className="min-h-[1.1em] text-[13px] leading-snug text-[#7a2e1d]" role="alert" aria-live="polite">
+            {state === 'invalid' ? 'Please enter a valid email.' : state === 'error' ? <>Something went wrong. Try again, or write to <a href="mailto:hola@sumayclub.app?subject=Invitation%20request" className="underline underline-offset-2">hola@sumayclub.app</a>.<span className="block text-[11px] text-[#4a342a]/70 mt-0.5">Code: {why}</span></> : ''}
           </p>
         </form>
       )}

@@ -183,10 +183,11 @@ function Root() {
       <MigrationRunner />
       <Routes>
         {/* Landing: full-width, sin Layout, sin BottomNav, sin bg images */}
-        <Route path="/landing" element={<ComingSoon />} />
+        <Route path="/landing" element={<ComingSoonV2 />} />
+        <Route path="/landing-old" element={<ComingSoon />} />
         <Route path="/landing-full" element={<Landing />} />
         <Route path="/members" element={<Members />} />
-        <Route path="/landing-v2" element={<ComingSoonV2 />} />
+        <Route path="/landing-v2" element={<Navigate to="/landing" replace />} />
         <Route path="/quiz" element={<Quiz />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/privacidad" element={<Privacy />} />

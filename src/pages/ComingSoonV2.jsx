@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Steps, Screen, Cafes, Join, Footer } from './ComingSoonSections'
 import './comingSoon.css'
 
-// PROPOSAL (open it at /landing-v2): one idea per screen. The opening is only the name; scrolling lifts it away and the
+// The landing (/landing): one idea per screen. The opening is only the name; scrolling lifts it away and the
 // pitch takes its place alone; then the app, three short steps, the cafés as a carousel, and the invitation at the end.
 const clamp = (n) => Math.max(0, Math.min(1, n))
 const stage = (p, a, b) => { const t = clamp((p - a) / (b - a)); return 1 - Math.pow(1 - t, 4) }

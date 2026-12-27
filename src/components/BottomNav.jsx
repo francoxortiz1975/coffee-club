@@ -48,7 +48,7 @@ export default function BottomNav() {
         onMouseLeave={() => isFeaturePage && setExpanded(false)}
         className={`pointer-events-auto transition-all duration-300 ease-out shadow-2xl border backdrop-blur-xl flex items-center justify-around select-none ${
           expanded
-            ? 'w-full bg-white/85 border-cafe-dark/15 rounded-2xl py-1 px-2'
+            ? 'w-full bg-[#f3f0e7]/90 border-cafe-dark/15 rounded-2xl py-1 px-2'
             : 'w-auto bg-[#241710]/90 border-amber-700/30 text-beige rounded-full py-0 px-2 gap-1 cursor-pointer active:scale-95'
         }`}
       >

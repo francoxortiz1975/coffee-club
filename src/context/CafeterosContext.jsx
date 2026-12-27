@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from './AuthContext'
+import { findProfile } from '../lib/profiles'
 
 const CafeterosContext = createContext()
 
@@ -112,20 +113,11 @@ export function CafeterosProvider({ children }) {
 
   // ─── Acciones ─────────────────────────────────────────────
 
+  // Exact @username only (see lib/profiles.js): there is no way to list or browse people.
   async function buscarUsuarios(query) {
-    if (!user || !query || query.trim().length < 2) return []
-    const limpio = query.trim().replace(/^@/, '')
-    const { data, error } = await supabase
-      .from('profiles')
-      .select('id, username, nombre, foto_url')
-      .ilike('username', `%${limpio}%`)
-      .neq('id', user.id)
-      .limit(10)
-    if (error) {
-      console.error('buscar usuarios error:', error)
-      return []
-    }
-    return data
+    if (!user) return []
+    const perfil = await findProfile(query)
+    return perfil && perfil.id !== user.id ? [perfil] : []
   }
 
   async function enviarSolicitud(destinatarioId) {

@@ -20,11 +20,13 @@ function Avatar({ user, size = 48 }) {
 function UserRow({ user, accion, badge }) {
   return (
     <div className="flex items-center gap-3 py-2.5">
-      <Avatar user={user} />
-      <div className="flex-1 min-w-0">
-        <p className="text-sm font-sans font-bold text-cafe-dark truncate">{user.nombre}</p>
-        <p className="text-[11px] text-cafe-accent/60 truncate">@{user.username}</p>
-      </div>
+      <Link to={`/u/${user.username}`} className="flex flex-1 min-w-0 items-center gap-3">
+        <Avatar user={user} />
+        <div className="flex-1 min-w-0">
+          <p className="text-sm font-sans font-bold text-cafe-dark truncate">{user.nombre}</p>
+          <p className="text-[11px] text-cafe-accent/60 truncate">@{user.username}</p>
+        </div>
+      </Link>
       {badge}
       {accion}
     </div>
@@ -98,19 +100,19 @@ function Buscar() {
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search by @username"
+          placeholder="Type an exact @username"
           className="w-full bg-[#faf4ec] border border-cafe-accent/20 rounded-2xl pl-9 pr-4 py-2.5 text-sm text-cafe-dark outline-none focus:border-cafe-accent/50"
         />
       </div>
       {query.trim().length < 2 ? (
         <p className="text-xs text-cafe-accent/50 italic text-center py-4">
-          Type at least 2 letters of the @username
+          Type someone’s exact @username, or open the link they share with you
         </p>
       ) : buscando ? (
         <p className="text-xs text-cafe-accent/50 italic text-center py-4">Searching…</p>
       ) : resultados.length === 0 ? (
         <p className="text-xs text-cafe-accent/50 italic text-center py-4">
-          No one found with that name
+          No one with that exact @username
         </p>
       ) : (
         <div className="bg-[#faf4ec] rounded-2xl px-4 shadow-sm">

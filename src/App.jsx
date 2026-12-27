@@ -23,6 +23,7 @@ import Perfil from './pages/Perfil'
 import Collect from './pages/Collect'
 import Invite from './pages/Invite'
 import Beans from './pages/Beans'
+import PublicProfile from './pages/PublicProfile'
 import InviteNew from './pages/InviteNew'
 import MapTab from './pages/MapTab'
 import JourneySlurp from './pages/JourneySlurp'
@@ -169,6 +170,7 @@ function AppShell() {
           <Route path="/login" element={<Login />} />
           <Route path="/auth/callback" element={<AuthCallback />} />
           <Route path="/cafeteros" element={<Cafeteros />} />
+          <Route path="/u/:username" element={<PublicProfile />} />
         </Routes>
       </main>
       {!hideNav && <BottomNav />}

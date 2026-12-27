@@ -8,7 +8,7 @@ import { isUpcoming } from '../lib/plans'
 const tabs = [
   { id: 'discover', to: '/', label: 'Discover', Icon: CompassIcon, match: (p) => p === '/' || p.startsWith('/decidir') || p.startsWith('/cafe/') || p.startsWith('/journey') || p.startsWith('/shelf/') },
   { id: 'map', to: '/map', label: 'Map', Icon: MapIcon, match: (p) => p.startsWith('/map') },
-  { id: 'beans', to: '/beans', label: 'Beans', Icon: CoffeeBeanOutlineIcon, match: (p) => p.startsWith('/beans') || p.startsWith('/perfil') || p.startsWith('/collect') || (p.startsWith('/invite') && !p.startsWith('/invitacion')) || p.startsWith('/cafeteros') },
+  { id: 'beans', to: '/beans', label: 'Beans', Icon: CoffeeBeanOutlineIcon, match: (p) => p.startsWith('/beans') || p.startsWith('/perfil') || p.startsWith('/collect') || (p.startsWith('/invite') && !p.startsWith('/invitacion')) || p.startsWith('/cafeteros') || p.startsWith('/u/') },
 ]
 
 const SEEN_KEY = 'sumay_inv_seen'

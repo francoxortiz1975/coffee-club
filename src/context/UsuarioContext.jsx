@@ -42,6 +42,7 @@ const USUARIO_VACIO = {
   foto: '',
   cafeteriaFavoritaId: '',
   cafeFavorito: '',
+  visibilidad: 'friends',   // who can see beans and favourites: 'friends' or 'public'
 }
 
 // ─── Anonymous mode (sin auth) ─── usa localStorage como antes ─────
@@ -82,7 +83,10 @@ async function loadFromSupabase(userId) {
   // Mapear snake_case → camelCase del UI
   // Foto: si el profile no tiene url (todavía no hay Storage), leer dataURL local.
   const fotoLocal = localStorage.getItem(FOTO_KEY) || ''
+  // Privacy lives in its own column; asked apart so the profile still loads before that column exists.
+  const { data: vis } = await supabase.from('profiles').select('visibilidad').eq('id', userId).single()
   return {
+    visibilidad: vis?.visibilidad === 'public' ? 'public' : 'friends',
     nombre: data.nombre || '',
     username: data.username || '',
     foto: data.foto_url || fotoLocal,
@@ -139,6 +143,7 @@ export function UsuarioProvider({ children }) {
             username: fila.username ?? prev.username,
             cafeFavorito: fila.cafe_favorito || '',
             cafeteriaFavoritaId: fila.cafeteria_favorita_id || '',
+            visibilidad: fila.visibilidad === 'public' ? 'public' : fila.visibilidad === 'friends' ? 'friends' : prev.visibilidad,
           }))
         }
       )
@@ -172,6 +177,10 @@ export function UsuarioProvider({ children }) {
       if ('cafeFavorito' in parcial) updates.cafe_favorito = parcial.cafeFavorito
       if ('cafeteriaFavoritaId' in parcial) updates.cafeteria_favorita_id = parcial.cafeteriaFavoritaId
       // foto_url lo dejamos para cuando tengamos Storage
+      if ('visibilidad' in parcial) {
+        const { error } = await supabase.from('profiles').update({ visibilidad: parcial.visibilidad }).eq('id', user.id)
+        if (error) console.error('privacy update error (is the visibilidad column created?):', error)
+      }
 
       if (Object.keys(updates).length > 0) {
         updates.updated_at = new Date().toISOString()

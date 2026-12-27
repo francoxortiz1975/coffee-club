@@ -5,6 +5,7 @@ import { useCityCafes } from '../lib/city'
 import { useUsuario, generarUsername, TIPOS_CAFE } from '../context/UsuarioContext'
 import { useAuth } from '../context/AuthContext'
 import { useCafeteros } from '../context/CafeterosContext'
+import Segmented from '../components/Segmented'
 import { UserIcon, CoffeeCupIcon } from '../components/Icons'
 
 // Profile is the top of the Beans tab: your name, your coffee friends, your favourites. Sign in / out sits next to the title.
@@ -15,6 +16,11 @@ export function ProfileHead({ title }) {
   const [editandoPerfil, setEditandoPerfil] = useState(false)
   const [eligiendoFavorita, setEligiendoFavorita] = useState(false)
   const [eligiendoCafe, setEligiendoCafe] = useState(false)
+
+  const [copiado, setCopiado] = useState(false)
+  async function copiarEnlace() {
+    try { await navigator.clipboard.writeText(`${window.location.origin}/u/${usuario.username}`); setCopiado(true); setTimeout(() => setCopiado(false), 2000) } catch { /* no clipboard */ }
+  }
 
   const cafeFavorito = cafes.find((c) => c.id === usuario.cafeteriaFavoritaId)
 
@@ -93,6 +99,25 @@ export function ProfileHead({ title }) {
           <p className="text-[11px] uppercase tracking-wider text-cafe-accent/70 mt-1 px-2 text-center leading-tight">Favorite coffee shop</p>
         </button>
       </div>
+
+      {/* Who can see your beans and favourites. Nobody ever appears in a list: people reach you by your exact @username. */}
+      {user && (
+        <div className="bg-[#faf4ec] rounded-2xl shadow-sm p-3 mb-6">
+          <p className="text-[11px] uppercase tracking-widest text-cafe-accent/50 mb-2 px-1">Who can see your beans and favorites</p>
+          <Segmented
+            label="Profile privacy"
+            value={usuario.visibilidad}
+            onChange={(v) => actualizar({ visibilidad: v })}
+            options={[{ id: 'friends', label: 'Friends only' }, { id: 'public', label: 'Public' }]}
+          />
+          <p className="text-xs text-cafe-accent/60 mt-2 px-1">
+            {usuario.visibilidad === 'public' ? 'Anyone who knows your @username or has your link can see them.' : 'Only your coffee friends can see them.'} You never show up in a list.
+          </p>
+          <button onClick={copiarEnlace} className="mt-2 min-h-11 px-1 text-sm font-sans font-semibold text-cafe-dark underline underline-offset-4">
+            {copiado ? 'Link copied' : 'Copy my profile link'}
+          </button>
+        </div>
+      )}
 
       {editandoPerfil && (
         <EditarPerfilModal

@@ -18,6 +18,8 @@ const C = {
 }
 
 const DROP_SOURCE_LAYERS = new Set(['poi', 'housenumber', 'aeroway', 'mountain_peak', 'aerodrome_label'])
+// Footpaths, cycleways, steps and the like: OpenFreeMap draws them dotted, which reads as noise beside the avenues.
+const DROP_LINE_IDS = /path|pedestrian|footway|cycleway|steps|track|sidewalk|crossing|rail|one_way|oneway|arrow/i
 
 export function parchmentize(style) {
   const layers = []
@@ -30,6 +32,7 @@ export function parchmentize(style) {
     l.paint = l.paint || {}
     l.layout = l.layout || {}
     const id = String(l.id || '')
+    if (l.type === 'line' && (DROP_LINE_IDS.test(id) || l.paint['line-dasharray'])) continue   // dashed or dotted lines go
 
     if (l.type === 'background') {
       l.paint['background-color'] = C.bg

@@ -4,6 +4,7 @@ import cafes from '../data/cafes.json'
 import { useCityCafes } from '../lib/city'
 import CitySwitch from '../components/CitySwitch'
 import LoyaltyCard from '../components/LoyaltyCard'
+import CupsCard from '../components/CupsCard'
 import ParisPreview from '../components/ParisPreview'
 import ColeccionBarrio from '../components/ColeccionBarrio'
 import RecuerdoModal from '../components/RecuerdoModal'
@@ -70,6 +71,8 @@ export function CollectBody() {
   return (
     <div className="flex flex-col gap-6">
       <LoyaltyCard total={visitas.length} />
+
+      <CupsCard />
 
       <section>
         <h2 className="text-lg font-display font-bold text-cafe-dark mb-3">Souvenirs</h2>

@@ -13,8 +13,8 @@ async function loadConfirmados(userId) {
     .from('cafeteros')
     .select(`
       solicitante_id, destinatario_id, created_at,
-      solicitante:profiles!solicitante_id(id, username, nombre, foto_url),
-      destinatario:profiles!destinatario_id(id, username, nombre, foto_url)
+      solicitante:profiles!solicitante_id(id, username, nombre, foto_url, cafe_favorito, cafeteria_favorita_id),
+      destinatario:profiles!destinatario_id(id, username, nombre, foto_url, cafe_favorito, cafeteria_favorita_id)
     `)
     .eq('estado', 'aceptada')
     .or(`solicitante_id.eq.${userId},destinatario_id.eq.${userId}`)

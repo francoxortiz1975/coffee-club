@@ -6,8 +6,10 @@ import { useUsuario } from '../context/UsuarioContext'
 import { useAuth } from '../context/AuthContext'
 import { useCafeteros } from '../context/CafeterosContext'
 import { useFriendBeans } from '../lib/useFriendBeans'
+import cafes from '../data/cafes.json'
 
 const PER_CUP = 10
+const shopName = (id) => cafes.find((c) => c.id === id)?.nombre || ''
 
 function Face({ foto, nombre, me }) {
   const initials = (nombre || '?').split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase()
@@ -33,8 +35,8 @@ export default function CupsCard() {
   const toNext = PER_CUP - (beans % PER_CUP)
 
   const rows = [
-    { id: 'me', nombre: usuario.nombre || 'You', foto: usuario.foto, beans, me: true },
-    ...confirmados.map((f) => ({ id: f.id, nombre: f.nombre || f.username, foto: f.foto_url, beans: friendBeans[f.id], me: false })),
+    { id: 'me', nombre: usuario.nombre || 'You', foto: usuario.foto, beans, me: true, coffee: usuario.cafeFavorito, shop: shopName(usuario.cafeteriaFavoritaId) },
+    ...confirmados.map((f) => ({ id: f.id, nombre: f.nombre || f.username, foto: f.foto_url, beans: friendBeans[f.id], me: false, coffee: f.cafe_favorito, shop: shopName(f.cafeteria_favorita_id) })),
   ].sort((a, b) => (b.beans ?? -1) - (a.beans ?? -1))
 
   return (
@@ -63,7 +65,10 @@ export default function CupsCard() {
             <li key={r.id} className={`flex items-center gap-3 rounded-xl px-2 py-1.5 ${r.me ? 'bg-beige/10' : ''}`}>
               <span className="w-5 text-center text-sm font-display font-bold text-beige/50 tabular-nums">{r.beans == null ? '·' : i + 1}</span>
               <Face foto={r.foto} nombre={r.nombre} me={r.me} />
-              <span className="flex-1 min-w-0 truncate text-sm font-sans font-semibold">{r.me ? 'You' : r.nombre}</span>
+              <span className="flex-1 min-w-0">
+                <span className="block truncate text-sm font-sans font-semibold">{r.me ? 'You' : r.nombre}</span>
+                {(r.coffee || r.shop) && <span className="block truncate text-[11px] font-sans text-beige/55">{[r.coffee, r.shop].filter(Boolean).join(' · ')}</span>}
+              </span>
               <span className="text-sm font-sans tabular-nums text-beige/80">
                 {r.beans == null ? '—' : <><b className="font-bold text-beige">{Math.floor(r.beans / PER_CUP)}</b> {Math.floor(r.beans / PER_CUP) === 1 ? 'cup' : 'cups'} · {r.beans} {r.beans === 1 ? 'bean' : 'beans'}</>}
               </span>

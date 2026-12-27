@@ -1,14 +1,14 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { slurps, chapters } from '../data/journey'
 import { getRead, markRead } from '../lib/journeyProgress'
 import { ArrowLeftIcon } from '../components/Icons'
 import ReaderHead from '../components/ReaderHead'
+import TypeText from '../components/TypeText'
+import Reveal from '../components/Reveal'
 import '../components/slurpTag.css'
 
-const reduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-
-// A slurp as a hang tag that writes itself, line by line, like a typewriter. Tap to finish the line.
+// A slurp as a hang tag whose lines write themselves like a typewriter as you scroll down to them.
 // Paragraphs become lines; a "1. … 2. …" paragraph becomes one bubble per step.
 function toBubbles(slurp) {
   const out = [`Let’s talk about this: ${slurp.title}.`]
@@ -21,36 +21,6 @@ function toBubbles(slurp) {
 
 function Bubbles({ slurp, next, chapter }) {
   const lines = useState(() => toBubbles(slurp).slice(1))[0]
-  const instant = useState(reduced)[0]
-  const [li, setLi] = useState(0)   // the line being typed
-  const [n, setN] = useState(0)     // characters of it shown so far
-  const activeRef = useRef(null)
-  const done = instant || li >= lines.length
-
-  // The typewriter: one line at a time, a little slower at the ends of sentences, then the next line starts.
-  useEffect(() => {
-    if (done) return
-    const t = lines[li]
-    if (n >= t.length) {
-      const id = setTimeout(() => { setLi((l) => l + 1); setN(0) }, 500)
-      return () => clearTimeout(id)
-    }
-    const ch = t[n - 1]
-    const delay = n === 0 ? 350 : /[.!?]/.test(ch) ? 260 : /[,;:]/.test(ch) ? 120 : 22
-    const id = setTimeout(() => setN((x) => x + 1), delay)
-    return () => clearTimeout(id)
-  }, [done, lines, li, n])
-
-  // Keep the line being written in view as the page grows.
-  useEffect(() => {
-    const el = activeRef.current
-    if (!el || done) return
-    const r = el.getBoundingClientRect()
-    const limit = window.innerHeight - 170
-    if (r.bottom > limit) window.scrollBy({ top: r.bottom - limit, behavior: 'smooth' })
-  }, [li, n, done])
-
-  const skip = () => { if (!done) setN(lines[li].length) }
 
   return (
     <div className="px-5 pb-8">
@@ -60,34 +30,26 @@ function Bubbles({ slurp, next, chapter }) {
         aside={<span className="tag-stamp"><span className="block text-[15px] font-bold">{slurp.minutes}</span>min</span>}
       />
 
-      <div className="mt-6 flex flex-col gap-6" onClick={skip}>
-        {lines.map((t, i) => {
-          if (!instant && i > li) return null
-          const active = !instant && i === li
-          return (
-            <p key={i} ref={active ? activeRef : null} aria-label={t} className="font-sans font-medium text-[18px] leading-snug">
-              <span aria-hidden="true">{active ? t.slice(0, n) : t}</span>
-              {active && <span className="tag-caret" aria-hidden="true" />}
-            </p>
-          )
-        })}
+      {/* Every line writes itself as it scrolls into view, one at a time (see TypeText). */}
+      <div className="mt-6 flex flex-col gap-6">
+        {lines.map((t, i) => (
+          <p key={i} className="font-sans font-medium text-[18px] leading-snug"><TypeText text={t} /></p>
+        ))}
       </div>
 
-      {done && (
-        <div className="tag-in mt-12">
-          <div className="flex items-end justify-end gap-3">
-            <div className="text-right font-sans font-bold leading-tight">
-              <p className="text-[13px] tracking-wide">{(chapter?.title || '').toUpperCase()}</p>
-              <p className="font-sans font-bold text-[26px]">{slurp.kind}</p>
-            </div>
-          </div>
-          <span className="tag-rule mt-3" />
-          <div className="tag-perf mt-6 pt-5 flex flex-col gap-3">
-            {next && <Link to={`/journey/${next.id}`} className="tag-btn solid flex items-center justify-between gap-3 py-3"><span className="text-[11px] tracking-[0.12em]">NEXT</span><span className="flex-1 text-left text-base leading-tight">{next.title}</span>›</Link>}
-            <Link to="/" className="tag-btn flex items-center justify-center">Back to Discover</Link>
+      <Reveal className="mt-12">
+        <div className="flex items-end justify-end gap-3">
+          <div className="text-right font-sans font-bold leading-tight">
+            <p className="text-[13px] tracking-wide">{(chapter?.title || '').toUpperCase()}</p>
+            <p className="font-sans font-bold text-[26px]">{slurp.kind}</p>
           </div>
         </div>
-      )}
+        <span className="tag-rule mt-3" />
+        <div className="tag-perf mt-6 pt-5 flex flex-col gap-3">
+          {next && <Link to={`/journey/${next.id}`} className="tag-btn solid flex items-center justify-between gap-3 py-3"><span className="text-[11px] tracking-[0.12em]">NEXT</span><span className="flex-1 text-left text-base leading-tight">{next.title}</span>›</Link>}
+          <Link to="/" className="tag-btn flex items-center justify-center">Back to Discover</Link>
+        </div>
+      </Reveal>
     </div>
   )
 }

@@ -12,6 +12,7 @@ import PhotoLightbox from '../components/PhotoLightbox'
 import ScrollLines from '../components/ScrollLines'
 import TypeText from '../components/TypeText'
 import ReaderHead from '../components/ReaderHead'
+import Reveal from '../components/Reveal'
 import { OCASION_LABELS } from '../lib/ocasiones'
 import { toLines } from '../lib/textLines'
 
@@ -113,6 +114,7 @@ export default function CafeDetalle() {
         />
         <div className="h-3" />
 
+        <Reveal>
         <div className="mb-3 text-amber-500">
           {cafe.rating != null && <StarRating rating={cafe.rating} />}
         </div>
@@ -121,8 +123,10 @@ export default function CafeDetalle() {
           <span className="inline-block text-xs bg-beige border border-cafe-accent/30 text-cafe-accent rounded-full px-3 py-1">{cafe.tipo}</span>
           {cafe.ocasiones.map((o) => <span key={o} className="inline-block text-xs bg-cafe-dark text-beige rounded-full px-3 py-1">{OCASION_LABELS[o] ?? o}</span>)}
         </div>
+        </Reveal>
 
         {/* Visited toggle + Recuerdo — grid 2 columnas */}
+        <Reveal>
         <div className="grid grid-cols-2 gap-2.5 mb-5">
           {/* Izquierda: visited toggle */}
           <button
@@ -173,17 +177,21 @@ export default function CafeDetalle() {
             </div>
           )}
         </div>
+        </Reveal>
 
         {cafe.descripcion && <ScrollLines lines={toLines(cafe.descripcion)} className="text-cafe-dark my-8" />}
 
         {cafe.cultura && (
+          <Reveal>
           <div className="rounded-2xl bg-cafe-dark text-beige p-5 mb-6">
             <p className="flex items-center gap-2 text-[11px] font-sans font-semibold tracking-[0.14em] text-[#b8d04a]"><UsersIcon size={18} />CULTURE</p>
             <p className="font-sans font-semibold text-[19px] leading-snug mt-2"><TypeText text={cafe.cultura} /></p>
           </div>
+          </Reveal>
         )}
 
         {cafe.origenes?.length > 0 && (
+          <Reveal>
           <div className="mb-6">
             <p className="text-[11px] font-sans font-semibold tracking-[0.14em] text-cafe-accent mb-3">ORIGINS</p>
             <div className="flex gap-3 overflow-x-auto -mx-5 px-5 no-scrollbar snap-x">
@@ -196,9 +204,11 @@ export default function CafeDetalle() {
               ))}
             </div>
           </div>
+          </Reveal>
         )}
 
         {/* Slide de fotos — tap abre lightbox fullscreen */}
+        <Reveal>
         <h2 className="text-sm font-semibold text-cafe-dark mb-3">Photos</h2>
         <div className="flex gap-3 overflow-x-auto pb-3 -mx-5 px-5 snap-x snap-mandatory no-scrollbar">
           {fotos.map((foto, i) => (
@@ -216,19 +226,20 @@ export default function CafeDetalle() {
             </button>
           ))}
         </div>
+        </Reveal>
 
         {cafe.googleMaps && (
-          <a href={cafe.googleMaps} target="_blank" rel="noopener noreferrer"
+          <Reveal><a href={cafe.googleMaps} target="_blank" rel="noopener noreferrer"
             className="mt-6 flex items-center justify-center gap-2 w-full bg-cafe-dark text-beige text-sm font-semibold py-3 rounded-2xl active:scale-95 transition-transform">
             <PinIcon size={15} /> Directions & hours
-          </a>
+          </a></Reveal>
         )}
 
         {cafe.instagram && (
-          <a href={cafe.instagram.startsWith('http') ? cafe.instagram : `https://instagram.com/${cafe.instagram.replace('@', '')}`} target="_blank" rel="noopener noreferrer"
+          <Reveal><a href={cafe.instagram.startsWith('http') ? cafe.instagram : `https://instagram.com/${cafe.instagram.replace('@', '')}`} target="_blank" rel="noopener noreferrer"
             className="mt-3 flex items-center justify-center gap-2 w-full border border-cafe-accent/30 text-cafe-accent text-sm font-medium py-3 rounded-2xl active:scale-95 transition-transform">
             <ExternalLinkIcon size={15} /> Instagram
-          </a>
+          </a></Reveal>
         )}
       </div>
 

@@ -41,5 +41,9 @@ export async function joinWaitlist({ email, lang, kind = 'quiz', profile = null,
   }
   // 23505 = email duplicado: para la persona es éxito.
   const duplicate = error?.code === '23505'
+  // A new address gets the "You're on the list" email. Fire and forget: the page never waits for it or fails because of it.
+  if (!error) {
+    fetch('/api/welcome', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, lang: lang === 'es' ? 'es' : 'en' }), keepalive: true }).catch(() => {})
+  }
   return { ok: !error || duplicate, duplicate, error: duplicate ? null : error }
 }

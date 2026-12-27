@@ -8,7 +8,8 @@ Product/marketing context lives in `docs/PRODUCT.md`. Read that first for the "w
 - Supabase (auth via email magic link / 6-digit OTP; tables: `profiles`, `visitas`, `favoritos`, `recuerdos`, `cafeteros`, `invitaciones`, `waitlist`)
 - Libraries: `page-flip` (swipe book), `canvas-confetti`, `html-to-image` (share image), `@phosphor-icons/react`
 - Page views: Vercel Web Analytics (`<Analytics />` in `main.jsx`, cookieless; turn it on in the Vercel project's Analytics tab).
-- Deploy: Vercel, auto-deploys on push to `main`. SPA rewrite in `vercel.json`.
+- Deploy: Vercel, auto-deploys on push to `main`. SPA rewrite in `vercel.json` (it skips `/api/`).
+- Email: Resend, domain `sumayclub.app` verified (eu-west-1). `api/welcome.js` (Vercel function) sends the "You're on the list" email (`api/_lib/welcomeEmail.js`, preview with `node scripts/preview-welcome.mjs en|es`); `lib/waitlist.js` calls it for every new address. Needs `RESEND_API_KEY` in the Vercel project's env vars; without it the function answers 503 and nothing is sent.
 
 ## Run
 - `npm run dev` (needs `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in `.env`; without them the app crashes on boot. For UI-only work, dummy values like `http://127.0.0.1:9` / `dummy` are enough)

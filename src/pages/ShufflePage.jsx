@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { useCityCafes } from '../lib/city'
 import { useFavoritos } from '../context/FavoritosContext'
+import { useShake } from '../lib/useShake'
 import { ArrowLeftIcon, DiceIcon, HeartIcon, PinIcon, CoffeeCupIcon } from '../components/Icons'
 
 export default function ShufflePage() {
@@ -12,6 +13,7 @@ export default function ShufflePage() {
   const { favoritos, toggleFavorito } = useFavoritos()
 
   function handleShuffle() {
+    if (spinning) return
     setSpinning(true)
     setCafe(null)
     setTimeout(() => {
@@ -20,6 +22,8 @@ export default function ShufflePage() {
       setSpinning(false)
     }, 700)
   }
+
+  const { canShake, allowed, enable } = useShake(handleShuffle)
 
   const esFavorito = cafe ? favoritos.includes(cafe.id) : false
 
@@ -39,7 +43,7 @@ export default function ShufflePage() {
       <div className="flex-1 flex flex-col items-center px-5">
         {/* Botón principal */}
         <button
-          onClick={handleShuffle}
+          onClick={() => { enable(); handleShuffle() }}
           disabled={spinning}
           className={`w-28 h-28 rounded-full border-2 border-beige/30 text-beige flex items-center justify-center transition-all active:scale-95 ${spinning ? 'animate-spin opacity-60' : 'hover:border-beige/60'}`}
         >
@@ -47,7 +51,7 @@ export default function ShufflePage() {
         </button>
 
         <p className="text-beige/40 text-sm mt-4 mb-8">
-          {spinning ? 'Picking...' : cafe ? 'Tap to change' : 'Tap to discover'}
+          {spinning ? 'Picking...' : canShake ? (allowed ? (cafe ? 'Shake your phone, or tap, to change' : 'Shake your phone, or tap') : 'Tap the die, then shake your phone') : cafe ? 'Tap to change' : 'Tap to discover'}
         </p>
 
         {/* Card resultado */}

@@ -28,6 +28,7 @@ export default function SwipePage() {
 
   const bookContainerRef = useRef(null)
   const pageFlipRef = useRef(null)
+  const stageRef = useRef(null)
 
   // Calcular dimensiones ocupando el 100% exacto de la pantalla sin fondo café alrededor
   useEffect(() => {
@@ -57,8 +58,9 @@ export default function SwipePage() {
         }
 
         const pageFlip = new PageFlip(bookContainerRef.current, {
-          width: dimensions.width,
-          height: dimensions.height,
+          // The book is built sideways (so width and height swap) and turned a quarter turn: the hinge ends up on top.
+          width: dimensions.height,
+          height: dimensions.width,
           size: 'fixed',
           minWidth: 280,
           maxWidth: 480,
@@ -70,8 +72,7 @@ export default function SwipePage() {
           usePortrait: true,
           startPage: 0,
           flippingTime: 550,
-          useMouseEvents: true,
-          swipeDistance: 25,
+          useMouseEvents: false,   // the swipe is handled below, in screen coordinates
           clickEventForward: true,
           mobileScrollSupport: false,
         })
@@ -129,6 +130,30 @@ export default function SwipePage() {
     return () => box.removeEventListener('click', onClick, true)
   }, [cafes])
 
+  // Swipe up: the page lifts off and the next one is there below. Swipe down: back to the one before.
+  useEffect(() => {
+    const box = stageRef.current
+    if (!box) return undefined
+    let start = null
+    const down = (e) => { start = { x: e.clientX, y: e.clientY } }
+    const up = (e) => {
+      if (!start) return
+      const dx = e.clientX - start.x
+      const dy = e.clientY - start.y
+      start = null
+      if (Math.abs(dy) < 36 || Math.abs(dy) < Math.abs(dx) * 1.2) return
+      if (dy < 0) pageFlipRef.current?.flipNext('bottom')
+      else pageFlipRef.current?.flipPrev('bottom')
+    }
+    const cancel = () => { start = null }
+    const noDrag = (e) => e.preventDefault()   // a photo dragged with the mouse would cancel the swipe
+    box.addEventListener('dragstart', noDrag)
+    box.addEventListener('pointerdown', down)
+    box.addEventListener('pointerup', up)
+    box.addEventListener('pointercancel', cancel)
+    return () => { box.removeEventListener('dragstart', noDrag); box.removeEventListener('pointerdown', down); box.removeEventListener('pointerup', up); box.removeEventListener('pointercancel', cancel) }
+  }, [dimensions])
+
   return (
     <div
       className="fixed inset-0 max-w-md mx-auto h-screen max-h-screen overflow-hidden flex items-start justify-center bg-[#ebe7dd] select-none"
@@ -137,14 +162,15 @@ export default function SwipePage() {
       {/* TODO EL SCREEN ES 100% LA HOJA DEL LIBRO (SIN FONDO CAFÉ EXTERNO) */}
       <main className="relative z-10 w-full h-full flex items-start justify-center overflow-hidden">
         <div
+          ref={stageRef}
           className="relative flex justify-center items-center w-full h-full"
           style={{ width: `${dimensions.width}px`, height: `${dimensions.height}px` }}
         >
           <div
-            ref={bookContainerRef}
-            className="w-full h-full bg-[#ebe7dd] overflow-hidden"
-            style={{ width: `${dimensions.width}px`, height: `${dimensions.height}px` }}
+            className="absolute bg-[#ebe7dd]"
+            style={{ width: `${dimensions.height}px`, height: `${dimensions.width}px`, left: '50%', top: '50%', transform: 'translate(-50%, -50%) rotate(90deg)' }}
           >
+          <div ref={bookContainerRef} className="w-full h-full">
             {cafes.map((cafe) => {
               // The same big first sentence as on the café page
               const phrase = toLines(cafe.descripcion)[0] || cafe.historia
@@ -156,9 +182,10 @@ export default function SwipePage() {
                   style={{ backgroundColor: '#ebe7dd', opacity: 1 }}
                   data-density="soft"
                 >
+                  <div className="absolute left-1/2 top-1/2 preserve-3d" style={{ width: dimensions.width, height: dimensions.height, transform: 'translate(-50%, -50%) rotate(-90deg)' }}>
                   {/* Front: photo, name, place, one sentence */}
                   <div className="absolute inset-0 bg-[#ebe7dd] book-paper-texture p-4 flex flex-col gap-4 overflow-hidden backface-hidden z-10">
-                    <div className="absolute inset-y-0 left-0 w-6 book-spine-gradient pointer-events-none z-20" />
+                    <div className="absolute inset-x-0 top-0 h-6 book-spine-top pointer-events-none z-20" />
 
                     <div className="relative flex-1 min-h-[150px] rounded-2xl bg-[#ebdccb] shadow-md overflow-hidden">
                       {cafe.fotos?.[0] ? (
@@ -205,7 +232,7 @@ export default function SwipePage() {
 
                   {/* B) CARA TRASERA (Reverso limpio pergamino) */}
                   <div className="absolute inset-0 bg-[#ebe7dd] book-paper-texture p-6 flex flex-col items-center justify-between text-center overflow-hidden backface-hidden rotate-y-180 z-0">
-                    <div className="absolute inset-y-0 right-0 w-6 book-spine-gradient pointer-events-none z-20" />
+                    <div className="absolute inset-x-0 top-0 h-6 book-spine-top pointer-events-none z-20" />
                     
                     <div className="w-full text-right text-[11px] font-sans text-[#6b4c3b]/40 uppercase tracking-widest">
                       SUMAY COFFEE CLUB
@@ -220,6 +247,7 @@ export default function SwipePage() {
                       {cafe.ciudad.toUpperCase()} • COFFEE SHOPS
                     </div>
                   </div>
+                  </div>
                 </div>
               )
             })}
@@ -230,8 +258,9 @@ export default function SwipePage() {
               style={{ backgroundColor: '#ebe7dd', opacity: 1 }}
               data-density="hard"
             >
+              <div className="absolute left-1/2 top-1/2 preserve-3d" style={{ width: dimensions.width, height: dimensions.height, transform: 'translate(-50%, -50%) rotate(-90deg)' }}>
               <div className="absolute inset-0 bg-[#ebe7dd] book-paper-texture p-6 flex flex-col items-center justify-between text-center overflow-hidden backface-hidden z-10">
-                <div className="absolute inset-y-0 left-0 w-6 book-spine-gradient pointer-events-none z-20" />
+                <div className="absolute inset-x-0 top-0 h-6 book-spine-top pointer-events-none z-20" />
 
                 <div className="text-[11px] font-sans text-[#6b4c3b]/50 uppercase tracking-widest">
                   BACK COVER
@@ -254,8 +283,10 @@ export default function SwipePage() {
                   SUMAY COFFEE CLUB
                 </div>
               </div>
+              </div>
             </div>
 
+          </div>
           </div>
         </div>
       </main>

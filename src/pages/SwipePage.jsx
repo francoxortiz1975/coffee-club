@@ -131,7 +131,7 @@ export default function SwipePage() {
 
   return (
     <div
-      className="fixed inset-0 max-w-md mx-auto h-screen max-h-screen overflow-hidden flex items-start justify-center bg-[#fcf8f2] select-none"
+      className="fixed inset-0 max-w-md mx-auto h-screen max-h-screen overflow-hidden flex items-start justify-center bg-[#ebe7dd] select-none"
       style={{ touchAction: 'none', overscrollBehavior: 'none', paddingTop: 'calc(env(safe-area-inset-top) + 8px)' }}
     >
       {/* TODO EL SCREEN ES 100% LA HOJA DEL LIBRO (SIN FONDO CAFÉ EXTERNO) */}
@@ -142,7 +142,7 @@ export default function SwipePage() {
         >
           <div
             ref={bookContainerRef}
-            className="w-full h-full bg-[#fcf8f2] overflow-hidden"
+            className="w-full h-full bg-[#ebe7dd] overflow-hidden"
             style={{ width: `${dimensions.width}px`, height: `${dimensions.height}px` }}
           >
             {cafes.map((cafe) => {
@@ -152,12 +152,12 @@ export default function SwipePage() {
                 /* 1 sheet per café: front and back */
                 <div
                   key={cafe.id}
-                  className="st-page relative bg-[#fcf8f2] border-0 overflow-hidden preserve-3d"
-                  style={{ backgroundColor: '#fcf8f2', opacity: 1 }}
+                  className="st-page relative bg-[#ebe7dd] border-0 overflow-hidden preserve-3d"
+                  style={{ backgroundColor: '#ebe7dd', opacity: 1 }}
                   data-density="soft"
                 >
                   {/* Front: photo, name, place, one sentence */}
-                  <div className="absolute inset-0 bg-[#fcf8f2] book-paper-texture p-4 flex flex-col gap-4 overflow-hidden backface-hidden z-10">
+                  <div className="absolute inset-0 bg-[#ebe7dd] book-paper-texture p-4 flex flex-col gap-4 overflow-hidden backface-hidden z-10">
                     <div className="absolute inset-y-0 left-0 w-6 book-spine-gradient pointer-events-none z-20" />
 
                     <div className="relative flex-1 min-h-[150px] rounded-2xl bg-[#ebdccb] shadow-md overflow-hidden">
@@ -204,7 +204,7 @@ export default function SwipePage() {
                   </div>
 
                   {/* B) CARA TRASERA (Reverso limpio pergamino) */}
-                  <div className="absolute inset-0 bg-[#fcf8f2] book-paper-texture p-6 flex flex-col items-center justify-between text-center overflow-hidden backface-hidden rotate-y-180 z-0">
+                  <div className="absolute inset-0 bg-[#ebe7dd] book-paper-texture p-6 flex flex-col items-center justify-between text-center overflow-hidden backface-hidden rotate-y-180 z-0">
                     <div className="absolute inset-y-0 right-0 w-6 book-spine-gradient pointer-events-none z-20" />
                     
                     <div className="w-full text-right text-[11px] font-sans text-[#6b4c3b]/40 uppercase tracking-widest">
@@ -226,11 +226,11 @@ export default function SwipePage() {
 
             {/* HOJA FINAL DE BACK COVER */}
             <div
-              className="st-page relative bg-[#fcf8f2] border-0 overflow-hidden preserve-3d"
-              style={{ backgroundColor: '#fcf8f2', opacity: 1 }}
+              className="st-page relative bg-[#ebe7dd] border-0 overflow-hidden preserve-3d"
+              style={{ backgroundColor: '#ebe7dd', opacity: 1 }}
               data-density="hard"
             >
-              <div className="absolute inset-0 bg-[#fcf8f2] book-paper-texture p-6 flex flex-col items-center justify-between text-center overflow-hidden backface-hidden z-10">
+              <div className="absolute inset-0 bg-[#ebe7dd] book-paper-texture p-6 flex flex-col items-center justify-between text-center overflow-hidden backface-hidden z-10">
                 <div className="absolute inset-y-0 left-0 w-6 book-spine-gradient pointer-events-none z-20" />
 
                 <div className="text-[11px] font-sans text-[#6b4c3b]/50 uppercase tracking-widest">

@@ -24,8 +24,8 @@ body {
 
 /* Sombra y textura de hoja de libro */
 .book-paper-texture {
-  background-color: #fcf8f2;
-  background-image: radial-gradient(#e5d9c8 0.5px, transparent 0.5px);
+  background-color: #ebe7dd;
+  background-image: radial-gradient(#d9d3c4 0.5px, transparent 0.5px);
   background-size: 16px 16px;
 }
 

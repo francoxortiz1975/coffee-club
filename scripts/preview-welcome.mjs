@@ -1,5 +1,7 @@
-// node scripts/preview-welcome.mjs [en|es]  →  writes welcome-preview.html to look at the email in a browser.
+// node scripts/preview-welcome.mjs [welcome|access] [en|es]  →  writes email-preview.html to look at the email in a browser.
 import { writeFileSync } from 'node:fs'
 import { welcomeEmail } from '../api/_lib/welcomeEmail.js'
-writeFileSync('welcome-preview.html', welcomeEmail(process.argv[2] || 'en').html)
-console.log('welcome-preview.html written')
+import { accessEmail } from '../api/_lib/accessEmail.js'
+const which = process.argv[2] === 'access' ? accessEmail : welcomeEmail
+writeFileSync('email-preview.html', which(process.argv[3] || 'en').html)
+console.log('email-preview.html written')

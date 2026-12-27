@@ -1,0 +1,45 @@
+// The shared look of every Sumay email. Plain tables and inline styles, because mail apps ignore almost everything else.
+// Same as the landing: warm grey paper, espresso ink, one heavy bar.
+
+export const INK = '#2a1a10'
+export const SOFT = '#6b4c3b'
+export const PAPER = '#e3e3e0'
+const FONT = "'Helvetica Neue', Helvetica, Arial, sans-serif"
+
+// copy: { subject, preheader, brand, title, lead, paras: [..], where, button?: { label, href }, why }
+export function renderEmail(lang, copy) {
+  const c = copy
+  const paras = (c.paras || []).map((p, i) => `    <tr><td style="font-family:${FONT};font-size:16px;line-height:25px;color:${SOFT};padding-top:${i === 0 ? 28 : 12}px;">${p}</td></tr>`).join('\n')
+  const button = c.button
+    ? `    <tr><td style="padding-top:30px;"><table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr><td bgcolor="${INK}" style="background:${INK};border-radius:999px;"><a href="${c.button.href}" style="display:inline-block;padding:16px 32px;font-family:${FONT};font-size:16px;line-height:20px;font-weight:600;color:${PAPER};text-decoration:none;">${c.button.label}</a></td></tr></table></td></tr>`
+    : ''
+  const html = `<!doctype html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>${c.subject}</title>
+</head>
+<body style="margin:0;padding:0;background:${PAPER};">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">${c.preheader}</div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:${PAPER};">
+<tr><td align="center" style="padding:40px 20px 48px;">
+  <table role="presentation" width="480" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:480px;">
+    <tr><td style="font-family:${FONT};font-size:11px;line-height:14px;font-weight:700;letter-spacing:2px;color:${SOFT};padding-bottom:14px;">${c.brand}</td></tr>
+    <tr><td height="7" style="height:7px;line-height:7px;font-size:0;background:${INK};">&nbsp;</td></tr>
+    <tr><td style="font-family:${FONT};font-size:40px;line-height:42px;font-weight:700;letter-spacing:-1.5px;color:${INK};padding-top:26px;">${c.title}</td></tr>
+    <tr><td style="font-family:${FONT};font-size:22px;line-height:28px;font-weight:500;letter-spacing:-0.5px;color:${INK};padding-top:10px;">${c.lead}</td></tr>
+${paras}
+${button}
+    <tr><td style="font-family:${FONT};font-size:16px;line-height:25px;font-weight:600;color:${INK};padding-top:${c.button ? 30 : 14}px;">${c.where}</td></tr>
+    <tr><td style="padding-top:36px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td height="1" style="height:1px;line-height:1px;font-size:0;background:#c9c6bd;">&nbsp;</td></tr></table></td></tr>
+    <tr><td style="font-family:${FONT};font-size:12px;line-height:18px;color:${SOFT};padding-top:16px;">${c.why}<br><a href="https://www.sumayclub.app" style="color:${INK};text-decoration:underline;">sumayclub.app</a></td></tr>
+  </table>
+</td></tr>
+</table>
+</body>
+</html>`
+  const text = [c.brand, '', c.title, c.lead, '', ...(c.paras || []).map((p) => p.replace(/<[^>]+>/g, '')), ...(c.button ? ['', `${c.button.label}: ${c.button.href}`] : []), '', c.where, '', c.why, 'https://www.sumayclub.app', ''].join('\n')
+  return { subject: c.subject, html, text }
+}

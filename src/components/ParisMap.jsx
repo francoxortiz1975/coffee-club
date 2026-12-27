@@ -188,12 +188,12 @@ export default function ParisMap({ cafes, stamped, mode, selectedId, onSelect, b
             </filter>
             <clipPath id="pm-clip"><path d={OUTLINE_D} /></clipPath>
           </defs>
-          <path d={OUTLINE_D} fill="#efdcad" opacity=".85" />
+          <path d={OUTLINE_D} fill="#ebe7dd" opacity=".85" />
           <g clipPath="url(#pm-clip)">
             <path d={SEINE_D} fill="none" stroke="#6d8a93" strokeWidth={8 * u} strokeLinecap="round" opacity=".85" />
             <path d={SEINE_D} fill="none" stroke="#a9c1c4" strokeWidth={3.2 * u} strokeLinecap="round" opacity=".95" />
             {ISLANDS.map((i, n) => (
-              <ellipse key={n} cx={i.x} cy={i.y} rx={i.rx} ry={i.ry} transform={`rotate(${i.rot} ${i.x} ${i.y})`} fill="#e9cf96" stroke="#3b2410" strokeWidth={1 * u} />
+              <ellipse key={n} cx={i.x} cy={i.y} rx={i.rx} ry={i.ry} transform={`rotate(${i.rot} ${i.x} ${i.y})`} fill="#d9d2bf" stroke="#3b2410" strokeWidth={1 * u} />
             ))}
           </g>
           <path d={OUTLINE_D} fill="none" stroke="#6b4a26" strokeWidth={7 * u} opacity=".16" />

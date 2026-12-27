@@ -62,7 +62,7 @@ export default function MapTab() {
 
           {selected && (
             <div className="absolute left-4 right-4 z-10" style={{ bottom: 'calc(env(safe-area-inset-bottom) + 92px)' }}>
-              <div className="bg-[#fffaf0] rounded-2xl p-3 shadow-xl">
+              <div className="bg-[#f1f1ee] rounded-2xl p-3 shadow-xl">
                 <div className="flex gap-3 items-center">
                   <div className="w-14 h-14 rounded-xl bg-cafe-accent/10 overflow-hidden shrink-0 flex items-center justify-center">
                     {selected.fotos?.[0] ? <img src={selected.fotos[0]} alt="" className="w-full h-full object-cover" /> : <CoffeeCupIcon size={22} className="text-cafe-accent/30" />}
@@ -82,8 +82,8 @@ export default function MapTab() {
                   >
                     {stamped.has(selected.id) ? '✓ Been here' : 'Been here'}
                   </button>
-                  <Link to={`/cafe/${selected.id}`} className="min-h-11 rounded-xl bg-[#efe4d0] text-cafe-dark text-sm font-semibold flex items-center justify-center active:scale-95 transition-transform">Details</Link>
-                  <a href={selected.googleMaps} target="_blank" rel="noopener noreferrer" className="min-h-11 rounded-xl bg-[#efe4d0] text-cafe-dark text-sm font-semibold flex items-center justify-center active:scale-95 transition-transform">Directions</a>
+                  <Link to={`/cafe/${selected.id}`} className="min-h-11 rounded-xl bg-[#e3dfd2] text-cafe-dark text-sm font-semibold flex items-center justify-center active:scale-95 transition-transform">Details</Link>
+                  <a href={selected.googleMaps} target="_blank" rel="noopener noreferrer" className="min-h-11 rounded-xl bg-[#e3dfd2] text-cafe-dark text-sm font-semibold flex items-center justify-center active:scale-95 transition-transform">Directions</a>
                 </div>
               </div>
             </div>

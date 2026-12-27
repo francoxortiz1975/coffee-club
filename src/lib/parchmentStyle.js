@@ -12,9 +12,9 @@ export const PARIS_BOUNDS = [[2.2242, 48.8160], [2.4697, 48.9020]]
 export const MAX_BOUNDS = [[2.00, 48.60], [2.70, 49.12]]
 
 const C = {
-  bg: '#ecd9a8', land: '#efdcad', park: '#d8d3a0', water: '#a9c1c4', waterLine: '#8fb0b6',
-  building: '#e3cc94', buildingEdge: '#b08a52', road: '#8a6a3c', roadCasing: '#cdb079', ink: '#3b2410',
-  label: '#4a2f17', halo: '#efdcad', waterLabel: '#4f7782',
+  bg: '#ebe7dd', land: '#ebe7dd', park: '#d6dbbd', water: '#a9c1c4', waterLine: '#8fb0b6',
+  building: '#ddd7c6', buildingEdge: '#b3a78f', road: '#7a6650', roadCasing: '#cdc4af', ink: '#3b2410',
+  label: '#4a2f17', halo: '#ebe7dd', waterLabel: '#4f7782',
 }
 
 const DROP_SOURCE_LAYERS = new Set(['poi', 'housenumber', 'aeroway', 'mountain_peak', 'aerodrome_label'])

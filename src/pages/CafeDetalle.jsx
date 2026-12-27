@@ -11,6 +11,7 @@ import RecuerdoModal from '../components/RecuerdoModal'
 import PhotoLightbox from '../components/PhotoLightbox'
 import ScrollLines from '../components/ScrollLines'
 import TypeText from '../components/TypeText'
+import ReaderHead from '../components/ReaderHead'
 import { OCASION_LABELS } from '../lib/ocasiones'
 import { toLines } from '../lib/textLines'
 
@@ -105,14 +106,12 @@ export default function CafeDetalle() {
       </div>
 
       <div className="relative z-10 px-5 py-5">
-        <div className="flex items-start justify-between mb-1">
-          <h1 className="text-[34px] font-display font-bold text-cafe-dark leading-[1.04]"><TypeText text={cafe.nombre} speed={30} /></h1>
-          <span className="text-base text-cafe-accent font-semibold ml-3 shrink-0 mt-1">{cafe.precio}</span>
-        </div>
-
-        <p className="text-xs text-cafe-accent/60 mb-3 flex items-center gap-1">
-          <PinIcon size={12} />{cafe.barrio}
-        </p>
+        <ReaderHead
+          eyebrow={cafe.barrio}
+          title={cafe.nombre}
+          aside={cafe.precio ? <span className="text-base text-cafe-accent font-semibold">{cafe.precio}</span> : null}
+        />
+        <div className="h-3" />
 
         <div className="mb-3 text-amber-500">
           {cafe.rating != null && <StarRating rating={cafe.rating} />}

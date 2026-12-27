@@ -1,0 +1,6 @@
+.rh-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;min-height:22px}
+.rh-eyebrow{margin:0;font-family:var(--font-sans);font-weight:600;font-size:11px;line-height:14px;letter-spacing:.12em;text-transform:uppercase;color:#6b4c3b}
+.rh-bar{display:block;height:7px;margin-top:12px;background:#2a1a10;transform-origin:left center;animation:rh-lay .7s cubic-bezier(.22,1,.36,1) both}
+.rh-title{margin:14px 0 0;font-family:var(--font-display);font-weight:600;font-size:36px;line-height:1.05;letter-spacing:-.02em;color:#2a1a10}
+@keyframes rh-lay{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.rh-bar{animation:none}}

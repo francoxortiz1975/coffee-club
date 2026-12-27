@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { slurps, chapters } from '../data/journey'
 import { getRead, markRead } from '../lib/journeyProgress'
 import { ArrowLeftIcon } from '../components/Icons'
+import ReaderHead from '../components/ReaderHead'
 import '../components/slurpTag.css'
 
 const reduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -53,19 +54,13 @@ function Bubbles({ slurp, next, chapter }) {
 
   return (
     <div className="px-5 pb-8">
-      <div className="flex items-start justify-between gap-3">
-        <p className="text-[11px] font-sans font-semibold tracking-[0.12em] mt-1">{slurp.kind.toUpperCase()}</p>
-        <div className="flex items-start gap-3">
-          <span className="tag-stamp"><span className="block text-[15px] font-bold">{slurp.minutes}</span>min</span>
-        </div>
-      </div>
-      <span className="tag-rule mt-4" />
-      <p className="font-sans text-[22px] leading-tight tracking-tight mt-4">{chapter ? chapter.title : 'Coffee'}</p>
-      <span className="tag-rule thin mt-3" />
-      <h1 className="font-display font-bold text-[40px] leading-[1.02] mt-5">{slurp.title}</h1>
-      <span className="tag-rule mt-6" />
+      <ReaderHead
+        eyebrow={`${slurp.kind}${chapter ? ' · ' + chapter.title : ''}`}
+        title={slurp.title}
+        aside={<span className="tag-stamp"><span className="block text-[15px] font-bold">{slurp.minutes}</span>min</span>}
+      />
 
-      <div className="mt-5 flex flex-col gap-6" onClick={skip}>
+      <div className="mt-6 flex flex-col gap-6" onClick={skip}>
         {lines.map((t, i) => {
           if (!instant && i > li) return null
           const active = !instant && i === li

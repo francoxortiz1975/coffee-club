@@ -166,7 +166,7 @@ export default function Cafeteros() {
       {pendientesRecibidas.length > 0 && (
         <div className="mb-6">
           <p className="text-[11px] uppercase tracking-widest text-cafe-accent/50 mb-2">
-            Solicitudes ({pendientesRecibidas.length})
+            Requests ({pendientesRecibidas.length})
           </p>
           <div className="bg-[#faf4ec] rounded-2xl px-4 shadow-sm">
             {pendientesRecibidas.map((u) => (
@@ -231,7 +231,7 @@ export default function Cafeteros() {
       {pendientesEnviadas.length > 0 && (
         <div className="mb-6">
           <p className="text-[11px] uppercase tracking-widest text-cafe-accent/50 mb-2">
-            Esperando respuesta ({pendientesEnviadas.length})
+            Waiting for a reply ({pendientesEnviadas.length})
           </p>
           <div className="bg-[#faf4ec] rounded-2xl px-4 shadow-sm">
             {pendientesEnviadas.map((u) => (

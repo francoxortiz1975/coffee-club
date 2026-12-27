@@ -14,7 +14,7 @@ export default function AuthCallback() {
     if (cargando) return
 
     if (user) {
-      navigate('/perfil', { replace: true })
+      navigate('/beans', { replace: true })
       return
     }
 

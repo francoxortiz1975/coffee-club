@@ -12,7 +12,7 @@ export default function Login() {
   const [error, setError] = useState('')
 
   if (user) {
-    navigate('/perfil', { replace: true })
+    navigate('/beans', { replace: true })
     return null
   }
 

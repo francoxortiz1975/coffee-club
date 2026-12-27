@@ -1,15 +1,14 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import cafes from '../data/cafes.json'
-import AppHeader from '../components/AppHeader'
 import Segmented from '../components/Segmented'
 import NextPlan from '../components/NextPlan'
 import InvitacionRow from '../components/InvitacionRow'
 import { useInvitaciones } from '../context/InvitacionesContext'
 import { isPast, isUpcoming } from '../lib/plans'
 
-// Invite = plans with people. Next plan on top, one button to start, then received / sent / past.
-export default function Invite() {
+// Plans with people. Next plan on top, one button to start, then received / sent / past. It is the last section of the Beans tab.
+export function InviteBody() {
   const { enviadas, recibidas, eliminar, invKey } = useInvitaciones()
   const [view, setView] = useState('received')
   const [confirmando, setConfirmando] = useState(null)
@@ -37,9 +36,8 @@ export default function Invite() {
   }
 
   return (
-    <div className="pb-4">
-      <AppHeader title="Invite" />
-      <div className="px-4 mt-3 flex flex-col gap-3">
+    <div>
+      <div className="flex flex-col gap-3">
         <NextPlan variant="card" />
         <Link
           to="/invite/new"
@@ -88,4 +86,9 @@ export default function Invite() {
       )}
     </div>
   )
+}
+
+// /invite now lives inside the Beans tab.
+export default function Invite() {
+  return <Navigate to="/beans" replace />
 }

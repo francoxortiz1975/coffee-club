@@ -1,14 +1,14 @@
 import { useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import cafes from '../data/cafes.json'
 import { useCityCafes } from '../lib/city'
 import { useUsuario, generarUsername, TIPOS_CAFE } from '../context/UsuarioContext'
 import { useAuth } from '../context/AuthContext'
 import { useCafeteros } from '../context/CafeterosContext'
-import { UserIcon, ArrowLeftIcon, CoffeeCupIcon } from '../components/Icons'
+import { UserIcon, CoffeeCupIcon } from '../components/Icons'
 
-export default function Perfil() {
-  const navigate = useNavigate()
+// Profile is the top of the Beans tab: your name, your coffee friends, your favourites. Sign in / out sits next to the title.
+export function ProfileHead({ title }) {
   const { usuario, actualizar } = useUsuario()
   const { user, cerrarSesion } = useAuth()
   const { confirmados: cafeteros, pendientesRecibidas } = useCafeteros()
@@ -19,19 +19,13 @@ export default function Perfil() {
   const cafeFavorito = cafes.find((c) => c.id === usuario.cafeteriaFavoritaId)
 
   return (
-    <div
-      className="min-h-screen px-4 pb-4"
-      style={{ paddingTop: 'calc(16px + env(safe-area-inset-top))' }}
-    >
-      {/* Botón Entrar / Sign out — temporal arriba a la derecha */}
-      <div className="flex items-center justify-between mb-2">
-        <button onClick={() => navigate(-1)} aria-label="Back" className="-ml-2 w-11 h-11 flex items-center justify-center text-cafe-dark/70 active:scale-95 transition-transform">
-          <ArrowLeftIcon size={20} />
-        </button>
+    <div>
+      <div className="flex items-center justify-between min-h-11 mb-2">
+        <h1 className="text-2xl font-display font-bold text-cafe-dark">{title}</h1>
         {user ? (
           <button
             onClick={cerrarSesion}
-            className="text-[11px] font-semibold text-cafe-accent/70 border border-cafe-accent/25 px-3 py-1 rounded-full"
+            className="text-[11px] font-semibold text-cafe-accent/70 border border-cafe-accent/25 px-3 py-1 rounded-full min-h-8"
             title={user.email}
           >
             Sign out
@@ -39,7 +33,7 @@ export default function Perfil() {
         ) : (
           <Link
             to="/login"
-            className="text-[11px] font-bold bg-cafe-dark text-[#b8d04a] px-3 py-1 rounded-full"
+            className="text-[11px] font-bold bg-cafe-dark text-[#b8d04a] px-3 py-1 rounded-full min-h-8 inline-flex items-center"
           >
             Sign in
           </Link>
@@ -62,7 +56,7 @@ export default function Perfil() {
             ✎
           </div>
         </button>
-        <h1 className="text-xl font-display font-bold text-cafe-dark leading-tight">{usuario.nombre}</h1>
+        <h2 className="text-xl font-display font-bold text-cafe-dark leading-tight">{usuario.nombre}</h2>
         <p className="text-sm text-cafe-accent/60 mt-0.5">@{usuario.username}</p>
       </div>
 
@@ -125,6 +119,11 @@ export default function Perfil() {
       )}
     </div>
   )
+}
+
+// /perfil now lives inside the Beans tab.
+export default function Perfil() {
+  return <Navigate to="/beans" replace />
 }
 
 function ElegirCafeModal({ actual, onSelect, onClose }) {

@@ -22,6 +22,7 @@ import SwipePage from './pages/SwipePage'
 import Perfil from './pages/Perfil'
 import Collect from './pages/Collect'
 import Invite from './pages/Invite'
+import Beans from './pages/Beans'
 import InviteNew from './pages/InviteNew'
 import MapTab from './pages/MapTab'
 import JourneySlurp from './pages/JourneySlurp'
@@ -83,6 +84,7 @@ const BG_RULES = [
   { path: '/journey',           bg: '/wood-bg.webp', overlay: 50 },
   { path: '/shelf/:id',         bg: '/wood-bg.webp', overlay: 50 },
   { path: '/map',               bg: '/wood-bg.webp', overlay: 50 },
+  { path: '/beans',             bg: '/panama-bg.webp', overlay: 0  },
   { path: '/collect',           bg: '/panama-bg.webp', overlay: 0  },
   { path: '/invite/new',        bg: '/wood-bg.webp', overlay: 50 },
   { path: '/invite',            bg: '/wood-bg.webp', overlay: 50 },
@@ -157,6 +159,7 @@ function AppShell() {
           <Route path="/journey/:id" element={<JourneySlurp />} />
           <Route path="/shelf/:id" element={<Shelf />} />
           <Route path="/map" element={<MapTab />} />
+          <Route path="/beans" element={<Beans />} />
           <Route path="/collect" element={<Collect />} />
           <Route path="/invite" element={<Invite />} />
           <Route path="/invite/new" element={<InviteNew />} />

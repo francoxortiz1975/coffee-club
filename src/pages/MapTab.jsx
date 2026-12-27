@@ -1,7 +1,6 @@
 import { lazy, Suspense, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import cafesData from '../data/cafes.json'
-import AvatarButton from '../components/AvatarButton'
 import ParisMap from '../components/ParisMap'
 
 // The map is MapLibre (WebGL), loaded only when this tab opens. The hand-drawn SVG map stays as a fallback for
@@ -90,7 +89,6 @@ export default function MapTab() {
           )}
         </>
       )}
-      <div className="absolute right-3 z-20" style={{ top: 'calc(env(safe-area-inset-top) + 10px)' }}><AvatarButton /></div>
     </div>
   )
 }

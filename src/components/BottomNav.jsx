@@ -1,15 +1,14 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { CompassIcon, MapIcon, CoffeeBeanOutlineIcon, InviteIcon } from './Icons'
+import { CompassIcon, MapIcon, CoffeeBeanOutlineIcon } from './Icons'
 import { useInvitaciones } from '../context/InvitacionesContext'
 import { isUpcoming } from '../lib/plans'
 
-// Four tabs. Profile is not a tab: it opens from the avatar on every screen.
+// Three tabs. Beans holds the profile, the collection and the invitations.
 const tabs = [
   { id: 'discover', to: '/', label: 'Discover', Icon: CompassIcon, match: (p) => p === '/' || p.startsWith('/decidir') || p.startsWith('/cafe/') || p.startsWith('/journey') || p.startsWith('/shelf/') },
   { id: 'map', to: '/map', label: 'Map', Icon: MapIcon, match: (p) => p.startsWith('/map') },
-  { id: 'collect', to: '/collect', label: 'Collect', Icon: CoffeeBeanOutlineIcon, match: (p) => p.startsWith('/collect') },
-  { id: 'invite', to: '/invite', label: 'Invite', Icon: InviteIcon, match: (p) => p.startsWith('/invite') && !p.startsWith('/invitacion') },
+  { id: 'beans', to: '/beans', label: 'Beans', Icon: CoffeeBeanOutlineIcon, match: (p) => p.startsWith('/beans') || p.startsWith('/perfil') || p.startsWith('/collect') || (p.startsWith('/invite') && !p.startsWith('/invitacion')) || p.startsWith('/cafeteros') },
 ]
 
 const SEEN_KEY = 'sumay_inv_seen'
@@ -28,8 +27,8 @@ export default function BottomNav() {
     setExpanded(!isFeaturePage)
   }, [pathname, isFeaturePage])
 
-  // Unread = received, still upcoming, and not seen since you last opened the Invite tab.
-  const onInvite = tabs[3].match(pathname)
+  // Unread = received, still upcoming, and not seen since you last opened the Beans tab.
+  const onInvite = tabs[2].match(pathname)
   useEffect(() => {
     if (!onInvite) return
     try { localStorage.setItem(SEEN_KEY, JSON.stringify(recibidas.map(invKey))) } catch { /* private mode */ }
@@ -54,7 +53,7 @@ export default function BottomNav() {
       >
         {tabs.map(({ id, to, label, Icon, match }) => {
           const isActive = match(pathname)
-          const badge = id === 'invite' ? unread : 0
+          const badge = id === 'beans' ? unread : 0
           return (
             <Link
               key={id}

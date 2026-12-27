@@ -7,7 +7,6 @@ import { useCafesDeCafeteros } from '../lib/useCafesDeCafeteros'
 import JourneyFeed from '../components/JourneyFeed'
 import '../components/slurpTag.css'
 import FilterBar from '../components/FilterBar'
-import AvatarButton from '../components/AvatarButton'
 import NextPlan from '../components/NextPlan'
 import CafeCardSmall from '../components/CafeCardSmall'
 import EspecialidadModal from '../components/EspecialidadModal'
@@ -72,7 +71,6 @@ export default function Descubrir() {
         <div className="relative flex justify-center mb-3">
           <img src="/logo.png" alt="Sumay Coffee Club" className="h-20 w-auto object-contain" />
           <div className="absolute left-0 top-0"><CitySwitch dark /></div>
-          <div className="absolute right-0 top-0"><AvatarButton dark /></div>
         </div>
         <div className="relative">
           <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-beige/60">

@@ -4,6 +4,8 @@
 export const INK = '#2a1a10'
 export const SOFT = '#6b4c3b'
 export const PAPER = '#e3e3e0'
+// The wordmark in espresso ink (public/email/logo-ink.png). Mail apps need an absolute address, so it is served from the site itself.
+export const LOGO = 'https://www.sumayclub.app/email/logo-ink.png'
 const FONT = "'Helvetica Neue', Helvetica, Arial, sans-serif"
 
 // copy: { subject, preheader, brand, title, lead, paras: [..], where, button?: { label, href }, why }
@@ -26,7 +28,7 @@ export function renderEmail(lang, copy) {
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:${PAPER};">
 <tr><td align="center" style="padding:40px 20px 48px;">
   <table role="presentation" width="480" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:480px;">
-    <tr><td style="font-family:${FONT};font-size:11px;line-height:14px;font-weight:700;letter-spacing:2px;color:${SOFT};padding-bottom:14px;">${c.brand}</td></tr>
+    <tr><td style="padding-bottom:18px;"><a href="https://www.sumayclub.app" style="text-decoration:none;"><img src="${LOGO}" width="150" alt="${c.brand}" style="display:block;width:150px;height:auto;border:0;font-family:${FONT};font-size:13px;font-weight:700;letter-spacing:2px;color:${SOFT};"></a></td></tr>
     <tr><td height="7" style="height:7px;line-height:7px;font-size:0;background:${INK};">&nbsp;</td></tr>
     <tr><td style="font-family:${FONT};font-size:40px;line-height:42px;font-weight:700;letter-spacing:-1.5px;color:${INK};padding-top:26px;">${c.title}</td></tr>
     <tr><td style="font-family:${FONT};font-size:22px;line-height:28px;font-weight:500;letter-spacing:-0.5px;color:${INK};padding-top:10px;">${c.lead}</td></tr>

@@ -146,10 +146,6 @@ export default function MapLibreMap({ cafes, stamped, mode, selectedId, onSelect
         onSelect={select}
       />
       <MapDecor
-        onZoomIn={() => mapRef.current?.zoomIn({ duration: 250 })}
-        onZoomOut={() => mapRef.current?.zoomOut({ duration: 250 })}
-        onFit={() => fitTo(cafes)}
-        onAll={() => mapRef.current?.fitBounds(PARIS_BOUNDS, { padding: 24, duration: 600 })}
         onLocate={goToMe}
         badge={badge}
       />

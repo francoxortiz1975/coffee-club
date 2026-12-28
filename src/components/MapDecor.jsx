@@ -1,7 +1,7 @@
 import './parisMap.css'
 
-// The parts of the parchment look that sit on top of any map: old paper edges, ribbon title, compass, zoom buttons.
-export default function MapDecor({ onZoomIn, onZoomOut, onFit, onAll, onLocate, badge }) {
+// The parts of the parchment look that sit on top of any map: old paper edges, ribbon title, compass and the two round buttons.
+export default function MapDecor({ onLocate, badge }) {
   const stop = (e) => e.stopPropagation()
   return (
     <>
@@ -11,9 +11,6 @@ export default function MapDecor({ onZoomIn, onZoomOut, onFit, onAll, onLocate, 
         <text x="110" y="23" textAnchor="middle" fontFamily="Parisienne, cursive" fontSize="19" fill="#4a2410">Paris · Coffee Quest</text>
       </svg>
       <div className="pm-zoom">
-        <button type="button" aria-label="Zoom in" onPointerDown={stop} onClick={onZoomIn}>+</button>
-        <button type="button" aria-label="Zoom out" onPointerDown={stop} onClick={onZoomOut}>−</button>
-        <button type="button" aria-label="Show the cafés" onPointerDown={stop} onClick={onFit}>◎</button>
         {onLocate && (
           <button type="button" aria-label="Show where I am" onPointerDown={stop} onClick={onLocate}>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -21,7 +18,6 @@ export default function MapDecor({ onZoomIn, onZoomOut, onFit, onAll, onLocate, 
             </svg>
           </button>
         )}
-        <button type="button" aria-label="Show all of Paris" className="pm-all" onPointerDown={stop} onClick={onAll}>All</button>
         {badge && <button type="button" aria-label={`My Paris: ${badge.label} coffee shops stamped. Show only mine`} aria-pressed={badge.on} className={`pm-all pm-mine ${badge.on ? 'on' : ''}`} onPointerDown={stop} onClick={badge.onClick}>{badge.label}</button>}
       </div>
     </>

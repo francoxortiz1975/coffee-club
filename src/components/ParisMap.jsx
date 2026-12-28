@@ -71,7 +71,6 @@ export default function ParisMap({ cafes, stamped, mode, selectedId, onSelect, b
     const k = clamp(Math.min(size.w / tw, size.h / th), kMin, K_MAX)
     apply({ k, tx: size.w / 2 - cx * k, ty: size.h / 2 - cy * k })
   }, [size, kMin, apply])
-  const fitCafes = useCallback(() => fitPins(pins), [fitPins, pins])
 
   useEffect(() => {
     if (size.w && !inited.current) { inited.current = true; apply({ k: kMin, tx: 0, ty: 0 }) } // start on all of Paris
@@ -88,7 +87,6 @@ export default function ParisMap({ cafes, stamped, mode, selectedId, onSelect, b
     onSelect(id)
   }
 
-  const showAll = () => apply({ k: kMin, tx: 0, ty: 0 })
 
   const zoomAt = useCallback((factor, cx, cy) => {
     const v = viewRef.current
@@ -219,7 +217,7 @@ export default function ParisMap({ cafes, stamped, mode, selectedId, onSelect, b
         onCluster={(members) => fitPins(members.map((m) => ({ x: m.mx, y: m.my })))}
         onSelect={(id, it) => select(id, it.mx, it.my)}
       />
-      <MapDecor onZoomIn={() => zoomAt(1.6, size.w / 2, size.h / 2)} onZoomOut={() => zoomAt(1 / 1.6, size.w / 2, size.h / 2)} onFit={fitCafes} onAll={showAll} badge={badge} />
+      <MapDecor badge={badge} />
     </div>
   )
 }

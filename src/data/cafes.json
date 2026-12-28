@@ -155,7 +155,9 @@
     "especialidad": "Pour-overs, espresso and matcha",
     "historia": "A plant-filled, rainforest-inspired coffee room in the Marais. No laptops, just good coffee.",
     "descripcion": "A rainforest-inspired coffee room in the Marais, full of plants, a few steps from Place des Vosges. Pour-overs and espresso, plus matcha and plant-based milk. No laptops: this is a place to sit, sip and talk.",
-    "fotos": [],
+    "fotos": [
+      "/images/foret-foret/cover.jpg"
+    ],
     "instagram": "",
     "precio": "",
     "rating": null,

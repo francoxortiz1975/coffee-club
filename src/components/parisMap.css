@@ -12,7 +12,7 @@
 .pm-pin { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; display: grid; place-items: center; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; z-index: 3; }
 .pm-pin > svg { filter: drop-shadow(0 1px 1px rgba(60, 30, 10, .45)); transition: transform .2s cubic-bezier(.34, 1.56, .64, 1); }
 .pm-pin.pm-sel > svg { transform: scale(1.35); }
-.pm-pin.pm-sel::before { content: ''; position: absolute; width: 38px; height: 38px; border-radius: 50%; border: 2px dashed #3b2410; opacity: .6; animation: pm-spin 12s linear infinite; }
+.pm-pin.pm-sel::before { content: ''; position: absolute; width: 46px; height: 46px; border-radius: 50%; border: 2px dashed #3b2410; opacity: .6; animation: pm-spin 12s linear infinite; }
 .pm-label { position: absolute; top: 100%; margin-top: -8px; white-space: nowrap; font: 400 15px/1 'Parisienne', cursive; color: #3b2410; text-shadow: 0 0 4px #ebe7dd, 0 0 2px #ebe7dd; pointer-events: none; }
 @keyframes pm-spin { to { transform: rotate(360deg); } }
 

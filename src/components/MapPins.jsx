@@ -1,19 +1,21 @@
 import { useMemo } from 'react'
 import './parisMap.css'
 
-/* One coffee cup for every café: brown until you have been there, green once you have. */
+/* Every café is a round coin with a coffee cup in the middle: brown until you have been there, green once you have. */
 export function CupPin({ visited }) {
   const fill = visited ? '#5f8a2e' : '#6b4c3b'
   const edge = visited ? '#2f4a14' : '#2a1a10'
+  const rim = visited ? '#cfe39a' : '#d8bfa6'
   return (
-    <svg width="30" height="30" viewBox="-15 -15 30 30" aria-hidden="true">
-      <g fill="none" stroke={edge} strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M-3.2-12.2c-1 1.3 1 2.4 0 3.8M1.2-12.2c-1 1.3 1 2.4 0 3.8" strokeOpacity=".75" />
-        <path d="M6.6-3.6h2.4a3.3 3.3 0 0 1 0 6.6H5.4" />
-        <path d="M-9.4-6.4H7v7.6a8.2 8.2 0 0 1-8.2 8.2h-.2a8.2 8.2 0 0 1-8-8.2z" fill={fill} />
-        <path d="M-12 12.6h21" />
+    <svg width="38" height="38" viewBox="-19 -19 38 38" aria-hidden="true">
+      <circle r="16.5" fill={fill} stroke={edge} strokeWidth="1.6" />
+      <circle r="13.4" fill="none" stroke={rim} strokeOpacity=".55" strokeWidth="1" />
+      <g fill="none" stroke="#f6ecd8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M-3.4-8.2c-.9 1.1.9 2 0 3.2M.9-8.2c-.9 1.1.9 2 0 3.2" strokeOpacity=".8" />
+        <path d="M-7.4-2.4H4.2v5a5.8 5.8 0 0 1-5.8 5.8h-.2a5.8 5.8 0 0 1-5.8-5.8z" />
+        <path d="M4.2-.6h1.6a2.5 2.5 0 0 1 0 5H4.2" />
+        <path d="M-9.2 9.8h15.4" />
       </g>
-      <path d="M-6.6-3.4v4.4" stroke="#fff" strokeOpacity=".4" strokeWidth="1.6" strokeLinecap="round" fill="none" />
     </svg>
   )
 }

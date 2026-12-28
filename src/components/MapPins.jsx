@@ -12,11 +12,12 @@ export function CupPin({ visited }) {
     <svg width="38" height="38" viewBox="-19 -19 38 38" aria-hidden="true">
       <circle r="16.5" fill={fill} stroke={edge} strokeWidth="1.6" />
       <circle r="13.4" fill="none" stroke={rim} strokeOpacity={visited ? 0.35 : 0.55} strokeWidth="1" />
+      {/* drawn around the middle of the coin: steam to saucer is centred, and the handle balances the body */}
       <g fill="none" stroke={cup} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M-3.4-8.2c-.9 1.1.9 2 0 3.2M.9-8.2c-.9 1.1.9 2 0 3.2" strokeOpacity=".8" />
-        <path d="M-7.4-2.4H4.2v5a5.8 5.8 0 0 1-5.8 5.8h-.2a5.8 5.8 0 0 1-5.8-5.8z" />
-        <path d="M4.2-.6h1.6a2.5 2.5 0 0 1 0 5H4.2" />
-        <path d="M-9.2 9.8h15.4" />
+        <path d="M-3-9c-.9 1.1.9 2 0 3.2M1-9c-.9 1.1.9 2 0 3.2" strokeOpacity=".8" />
+        <path d="M-6.8-3H4.8v5a5.8 5.8 0 0 1-11.6 0z" />
+        <path d="M4.8-1.2h.9a2.4 2.4 0 0 1 0 4.8h-.9" />
+        <path d="M-8.2 9.4h14.4" />
       </g>
     </svg>
   )

@@ -3,21 +3,19 @@ import './parisMap.css'
 
 /* Every café is a round coin with a coffee cup in the middle: brown until you have been there, green once you have. */
 export function CupPin({ visited }) {
-  // visited uses the same lime as the rest of the app (#b8d04a), with the espresso cup and edge
+  // visited uses the same lime as the rest of the app (#b8d04a); the cup is solid paper colour on both
   const fill = visited ? '#b8d04a' : '#6b4c3b'
   const edge = '#2a1a10'
   const rim = visited ? '#2a1a10' : '#d8bfa6'
-  const cup = visited ? '#2a1a10' : '#f6ecd8'
+  const cup = '#ebe7dd'   // the light paper colour of the app background
   return (
     <svg width="38" height="38" viewBox="-19 -19 38 38" aria-hidden="true">
       <circle r="16.5" fill={fill} stroke={edge} strokeWidth="1.6" />
       <circle r="13.4" fill="none" stroke={rim} strokeOpacity={visited ? 0.35 : 0.55} strokeWidth="1" />
-      {/* drawn around the middle of the coin: steam to saucer is centred, and the handle balances the body */}
-      <g fill="none" stroke={cup} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M-3-9c-.9 1.1.9 2 0 3.2M1-9c-.9 1.1.9 2 0 3.2" strokeOpacity=".8" />
-        <path d="M-6.8-3H4.8v5a5.8 5.8 0 0 1-11.6 0z" />
-        <path d="M4.8-1.2h.9a2.4 2.4 0 0 1 0 4.8h-.9" />
-        <path d="M-8.2 9.4h14.4" />
+      {/* just the cup, solid, centred in the coin (handle included) */}
+      <g fill={cup}>
+        <path d="M-8.6-6.6H4.4V.4a6.5 6.5 0 0 1-13 0z" />
+        <path d="M3.6-4.8h1a4.3 4.3 0 0 1 0 8.6h-1.4V1.2h1.4a1.7 1.7 0 0 0 0-3.4h-1z" />
       </g>
     </svg>
   )

@@ -1,11 +1,11 @@
 // node scripts/build-login-email.mjs  →  writes supabase/email-login.html, the sign-in email in the same look as the others.
-// Paste it in Supabase: Authentication > Emails > Templates > Magic link (and Confirm signup). Subject: "Your Sumay sign-in code".
+// Paste it in Supabase: Authentication > Emails > Templates > Magic link (and Confirm signup). Subject: "{{ .Token }} is your Sumay code".
 import { writeFileSync } from 'node:fs'
 import { renderEmail } from '../api/_lib/emailLayout.js'
 
 const { html } = renderEmail('en', {
-  subject: 'Your Sumay sign-in code',
-  preheader: 'Your code to sign in to Sumay.',
+  subject: "{{ .Token }} is your Sumay code",
+  preheader: "Use it to sign in to Sumay.",
   brand: 'Sumay Coffee Club',
   title: 'Hello, coffee lover.',
   lead: 'Here is your way into Sumay.',

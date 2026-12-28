@@ -10,16 +10,37 @@ const BEANS = [
   [2, 70, '-bottom-1 right-9 w-8'], [7, -15, '-bottom-3 -left-2 w-10'],
 ]
 
+const INK = '#3d2b1f'
+
+// The code drawn our way: round dots, soft corner squares and a bean in the middle. The strongest error
+// correction ('H') is what lets the bean cover the centre and the code still be read.
+function roundQR(text) {
+  const qr = qrcode(0, 'H')
+  qr.addData(text)
+  qr.make()
+  const n = qr.getModuleCount()
+  const eyes = [[0, 0], [n - 7, 0], [0, n - 7]]
+  const inEye = (x, y) => eyes.some(([ex, ey]) => x >= ex && x < ex + 7 && y >= ey && y < ey + 7)
+  const hole = n * 0.13   // radius left clear for the bean
+  let dots = ''
+  for (let y = 0; y < n; y++) {
+    for (let x = 0; x < n; x++) {
+      if (!qr.isDark(y, x) || inEye(x, y) || Math.hypot(x + 0.5 - n / 2, y + 0.5 - n / 2) < hole) continue
+      dots += `<circle cx="${x + 0.5}" cy="${y + 0.5}" r=".47"/>`
+    }
+  }
+  const corners = eyes.map(([x, y]) =>
+    `<rect x="${x + 0.5}" y="${y + 0.5}" width="6" height="6" rx="2" fill="none" stroke="${INK}" stroke-width="1"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" rx="1"/>`).join('')
+  const size = hole * 1.9
+  const bean = beanSVG(4, -30).replace('<svg ', `<svg x="${n / 2 - size / 2}" y="${n / 2 - size / 2}" width="${size}" height="${size}" `)
+  return `<svg viewBox="0 0 ${n} ${n}" fill="${INK}">${dots}${corners}${bean}</svg>`
+}
+
 // Your profile as a QR code (any phone camera opens it) and as a link to send.
 export default function ShareProfile({ username, signedIn, onClose }) {
   const url = `${window.location.origin}/u/${username}`
   const [copied, setCopied] = useState(false)
-  const svg = useMemo(() => {
-    const qr = qrcode(0, 'M')
-    qr.addData(url)
-    qr.make()
-    return { __html: qr.createSvgTag({ cellSize: 8, margin: 0, scalable: true }).replace('fill="black"', 'fill="#3d2b1f"') }
-  }, [url])
+  const svg = useMemo(() => ({ __html: roundQR(url) }), [url])
 
   const beans = useMemo(() => BEANS.map(([seed, deg]) => ({ __html: beanSVG(seed, deg) })), [])
 

@@ -3,14 +3,16 @@ import './parisMap.css'
 
 /* Every café is a round coin with a coffee cup in the middle: brown until you have been there, green once you have. */
 export function CupPin({ visited }) {
-  const fill = visited ? '#5f8a2e' : '#6b4c3b'
-  const edge = visited ? '#2f4a14' : '#2a1a10'
-  const rim = visited ? '#cfe39a' : '#d8bfa6'
+  // visited uses the same lime as the rest of the app (#b8d04a), with the espresso cup and edge
+  const fill = visited ? '#b8d04a' : '#6b4c3b'
+  const edge = '#2a1a10'
+  const rim = visited ? '#2a1a10' : '#d8bfa6'
+  const cup = visited ? '#2a1a10' : '#f6ecd8'
   return (
     <svg width="38" height="38" viewBox="-19 -19 38 38" aria-hidden="true">
       <circle r="16.5" fill={fill} stroke={edge} strokeWidth="1.6" />
-      <circle r="13.4" fill="none" stroke={rim} strokeOpacity=".55" strokeWidth="1" />
-      <g fill="none" stroke="#f6ecd8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <circle r="13.4" fill="none" stroke={rim} strokeOpacity={visited ? 0.35 : 0.55} strokeWidth="1" />
+      <g fill="none" stroke={cup} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M-3.4-8.2c-.9 1.1.9 2 0 3.2M.9-8.2c-.9 1.1.9 2 0 3.2" strokeOpacity=".8" />
         <path d="M-7.4-2.4H4.2v5a5.8 5.8 0 0 1-5.8 5.8h-.2a5.8 5.8 0 0 1-5.8-5.8z" />
         <path d="M4.2-.6h1.6a2.5 2.5 0 0 1 0 5H4.2" />

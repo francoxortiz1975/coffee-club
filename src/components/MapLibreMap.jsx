@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { Map as MapLibre, AttributionControl, setWorkerUrl } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import 'maplibre-gl/dist/maplibre-gl.css'
@@ -45,7 +46,6 @@ export default function MapLibreMap({ cafes, stamped, mode, selectedId, onSelect
 
   useEffect(() => {
     let cancelled = false
-    let raf = 0
     ;(async () => {
       const { style, source: src } = await resolveStyle({ offline })
       if (cancelled) return
@@ -68,8 +68,16 @@ export default function MapLibreMap({ cafes, stamped, mode, selectedId, onSelect
       map.addControl(new AttributionControl({ compact: true, customAttribution: src === 'fallback' ? 'Paris boundary: IGN' : undefined }), 'top-left')
       // The credits stay (the map data licences ask for them) but start folded into a small "i" you can tap.
       setTimeout(() => { const a = canvasRef.current?.parentElement?.querySelector('.maplibregl-ctrl-attrib'); a?.classList.remove('maplibregl-compact-show'); a?.removeAttribute('open') }, 0)
-      const schedule = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; refresh() }) }
-      map.on('move', schedule)
+      // The pins are HTML on top of a WebGL canvas. They follow the map in the very frame it draws (no waiting for
+      // the next animation frame or a later React pass), so they never trail behind while dragging or zooming.
+      let last = ''
+      map.on('render', () => {
+        const c = map.getCenter()
+        const key = `${c.lng}|${c.lat}|${map.getZoom()}`
+        if (key === last) return
+        last = key
+        flushSync(refresh)
+      })
       map.on('dragstart', () => { touched.current = true })
       map.on('load', () => {
         setReady(true); refresh()
@@ -84,7 +92,6 @@ export default function MapLibreMap({ cafes, stamped, mode, selectedId, onSelect
     })()
     return () => {
       cancelled = true
-      cancelAnimationFrame(raf)
       mapRef.current?.remove()
       mapRef.current = null
     }

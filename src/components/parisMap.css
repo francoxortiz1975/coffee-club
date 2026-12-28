@@ -29,7 +29,7 @@
 /* several cafés close together */
 .pm-cluster > span { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #6b4c3b; color: #f6e8c8; font: 700 14px/1 system-ui, sans-serif; border: 2px solid #3b2410; box-shadow: 0 2px 5px rgba(60, 30, 10, .45); transition: transform .15s; }
 .pm-cluster:active > span { transform: scale(.92); }
-.pm-cluster > span.pm-in { background: #5f8a2e; }
+.pm-cluster > span.pm-in { background: #b8d04a; color: #2a1a10; }
 
 /* MapLibre version */
 .pm-gl .pm-gl-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }

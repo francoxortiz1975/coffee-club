@@ -306,3 +306,22 @@ export function CompassIcon({ size = 24, className = '' }) {
     </svg>
   )
 }
+
+// Public / private profile: an open eye and a closed padlock.
+export function EyeIcon({ size = 22, className = '' }) {
+  return (
+    <svg {...s({ width: size, height: size })} className={className} viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M1.8 12S5.6 5 12 5s10.2 7 10.2 7-3.8 7-10.2 7S1.8 12 1.8 12z" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  )
+}
+
+export function LockIcon({ size = 22, className = '' }) {
+  return (
+    <svg {...s({ width: size, height: size })} className={className} viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="4.5" y="10.5" width="15" height="10" rx="2.2" />
+      <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+    </svg>
+  )
+}

@@ -1,12 +1,11 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import cafes from '../data/cafes.json'
 import { useCityCafes } from '../lib/city'
 import { useUsuario, generarUsername, TIPOS_CAFE } from '../context/UsuarioContext'
 import { useAuth } from '../context/AuthContext'
 import { useCafeteros } from '../context/CafeterosContext'
-import Segmented from '../components/Segmented'
-import { UserIcon, CoffeeCupIcon } from '../components/Icons'
+import { UserIcon, CoffeeCupIcon, EyeIcon, LockIcon } from '../components/Icons'
 
 // Profile is the top of the Beans tab: your name, your coffee friends, your favourites. Sign in / out sits next to the title.
 export function ProfileHead({ title }) {
@@ -18,6 +17,20 @@ export function ProfileHead({ title }) {
   const [eligiendoCafe, setEligiendoCafe] = useState(false)
 
   const [copiado, setCopiado] = useState(false)
+  const [aviso, setAviso] = useState('')   // the short explanation shown after tapping the eye / padlock
+  const publico = usuario.visibilidad === 'public'
+  function cambiarVisibilidad() {
+    const next = publico ? 'friends' : 'public'
+    actualizar({ visibilidad: next })
+    setAviso(next === 'public'
+      ? 'Public: anyone with your @username or your link can see your beans, cups and favorites.'
+      : 'Private: only your coffee friends can see your beans, cups and favorites.')
+  }
+  useEffect(() => {
+    if (!aviso) return undefined
+    const t = setTimeout(() => setAviso(''), 4500)
+    return () => clearTimeout(t)
+  }, [aviso])
   async function copiarEnlace() {
     try { await navigator.clipboard.writeText(`${window.location.origin}/u/${usuario.username}`); setCopiado(true); setTimeout(() => setCopiado(false), 2000) } catch { /* no clipboard */ }
   }
@@ -48,22 +61,34 @@ export function ProfileHead({ title }) {
 
       {/* Header centrado */}
       <div className="flex flex-col items-center text-center mb-6">
-        <button
-          onClick={() => setEditandoPerfil(true)}
-          className="relative mb-3 active:scale-95 transition-transform"
-          aria-label="Edit profile"
-        >
-          <div className="w-24 h-24 rounded-full bg-[#faf4ec] border-4 border-[#faf4ec] shadow-md overflow-hidden flex items-center justify-center">
-            {usuario.foto
-              ? <img src={usuario.foto} alt={usuario.nombre} className="w-full h-full object-cover" />
-              : <UserIcon size={40} className="text-cafe-accent/40" />}
-          </div>
-          <div className="absolute -bottom-0.5 -right-0.5 w-7 h-7 rounded-full bg-cafe-dark text-beige text-xs flex items-center justify-center border-2 border-[#faf4ec] shadow">
-            ✎
-          </div>
-        </button>
+        <div className="relative mb-3">
+          <button
+            onClick={() => setEditandoPerfil(true)}
+            className="relative active:scale-95 transition-transform"
+            aria-label="Edit profile"
+          >
+            <div className="w-24 h-24 rounded-full bg-[#faf4ec] border-4 border-[#faf4ec] shadow-md overflow-hidden flex items-center justify-center">
+              {usuario.foto
+                ? <img src={usuario.foto} alt={usuario.nombre} className="w-full h-full object-cover" />
+                : <UserIcon size={40} className="text-cafe-accent/40" />}
+            </div>
+            <div className="absolute -bottom-0.5 -right-0.5 w-7 h-7 rounded-full bg-cafe-dark text-beige text-xs flex items-center justify-center border-2 border-[#faf4ec] shadow">
+              ✎
+            </div>
+          </button>
+          {user && (
+            <button
+              onClick={cambiarVisibilidad}
+              aria-label={publico ? 'Your profile is public. Tap to make it private.' : 'Your profile is private. Tap to make it public.'}
+              className="absolute left-full top-1/2 -translate-y-1/2 ml-3 w-11 h-11 rounded-full bg-[#faf4ec] border border-cafe-accent/25 shadow-sm flex items-center justify-center text-cafe-dark active:scale-90 transition-transform"
+            >
+              {publico ? <EyeIcon size={21} /> : <LockIcon size={21} />}
+            </button>
+          )}
+        </div>
         <h2 className="text-xl font-display font-bold text-cafe-dark leading-tight">{usuario.nombre}</h2>
         <p className="text-sm text-cafe-accent/60 mt-0.5">@{usuario.username}</p>
+        {user && <p role="status" aria-live="polite" className="min-h-[2.4em] mt-2 max-w-[17rem] text-xs leading-snug text-cafe-accent/80">{aviso}</p>}
       </div>
 
       {/* Stats bar */}
@@ -100,23 +125,10 @@ export function ProfileHead({ title }) {
         </button>
       </div>
 
-      {/* Who can see your beans and favourites. Nobody ever appears in a list: people reach you by your exact @username. */}
       {user && (
-        <div className="bg-[#faf4ec] rounded-2xl shadow-sm p-3 mb-6">
-          <p className="text-[11px] uppercase tracking-widest text-cafe-accent/50 mb-2 px-1">Who can see your beans and favorites</p>
-          <Segmented
-            label="Profile privacy"
-            value={usuario.visibilidad}
-            onChange={(v) => actualizar({ visibilidad: v })}
-            options={[{ id: 'friends', label: 'Friends only' }, { id: 'public', label: 'Public' }]}
-          />
-          <p className="text-xs text-cafe-accent/60 mt-2 px-1">
-            {usuario.visibilidad === 'public' ? 'Anyone who knows your @username or has your link can see them.' : 'Only your coffee friends can see them.'} You never show up in a list.
-          </p>
-          <button onClick={copiarEnlace} className="mt-2 min-h-11 px-1 text-sm font-sans font-semibold text-cafe-dark underline underline-offset-4">
-            {copiado ? 'Link copied' : 'Copy my profile link'}
-          </button>
-        </div>
+        <button onClick={copiarEnlace} className="mx-auto mb-6 flex min-h-11 items-center px-3 text-sm font-sans font-semibold text-cafe-dark underline underline-offset-4">
+          {copiado ? 'Link copied' : 'Copy my profile link'}
+        </button>
       )}
 
       {editandoPerfil && (

@@ -1,19 +1,19 @@
 import { useMemo } from 'react'
 import './parisMap.css'
 
-export function Stamp() {
+/* One coffee cup for every café: brown until you have been there, green once you have. */
+export function CupPin({ visited }) {
+  const fill = visited ? '#5f8a2e' : '#6b4c3b'
+  const edge = visited ? '#2f4a14' : '#2a1a10'
   return (
-    <svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true">
-      <circle r="11" fill="#626d27" stroke="#3a4316" strokeWidth="1.2" />
-      <circle r="7.6" fill="none" stroke="#c7d27a" strokeOpacity=".65" strokeWidth="1" />
-      <path d="M-3.6 2.6C-1.8-5.8 1.8 5.8 3.6-2.6" stroke="#eef5b8" strokeWidth="1.6" fill="none" strokeLinecap="round" />
-    </svg>
-  )
-}
-export function XMark() {
-  return (
-    <svg width="24" height="24" viewBox="-12 -12 24 24" aria-hidden="true">
-      <g stroke="#8a2b1c" strokeWidth="3.4" strokeLinecap="round"><path d="M-6.5-6.5L6.5 6.5M6.5-6.5L-6.5 6.5" /></g>
+    <svg width="30" height="30" viewBox="-15 -15 30 30" aria-hidden="true">
+      <g fill="none" stroke={edge} strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M-3.2-12.2c-1 1.3 1 2.4 0 3.8M1.2-12.2c-1 1.3 1 2.4 0 3.8" strokeOpacity=".75" />
+        <path d="M6.6-3.6h2.4a3.3 3.3 0 0 1 0 6.6H5.4" />
+        <path d="M-9.4-6.4H7v7.6a8.2 8.2 0 0 1-8.2 8.2h-.2a8.2 8.2 0 0 1-8-8.2z" fill={fill} />
+        <path d="M-12 12.6h21" />
+      </g>
+      <path d="M-6.6-3.4v4.4" stroke="#fff" strokeOpacity=".4" strokeWidth="1.6" strokeLinecap="round" fill="none" />
     </svg>
   )
 }
@@ -68,7 +68,7 @@ export default function MapPins({ items, stamped, mode, selectedId, onSelect, on
         aria-label={`${c.nombre}${visited ? ', visited' : ''}`}
         aria-pressed={sel}
       >
-        {visited ? <Stamp /> : <XMark />}
+        <CupPin visited={visited} />
         {(showLabels || sel) && <span className="pm-label">{c.nombre}</span>}
       </button>
     )

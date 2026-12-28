@@ -27,9 +27,9 @@
 .pm-pin.pm-up .pm-label { top: auto; bottom: 100%; margin: 0 0 -8px; }
 
 /* several cafés close together */
-.pm-cluster > span { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #8a2b1c; color: #f6e8c8; font: 700 14px/1 system-ui, sans-serif; border: 2px solid #3b2410; box-shadow: 0 2px 5px rgba(60, 30, 10, .45); transition: transform .15s; }
+.pm-cluster > span { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #6b4c3b; color: #f6e8c8; font: 700 14px/1 system-ui, sans-serif; border: 2px solid #3b2410; box-shadow: 0 2px 5px rgba(60, 30, 10, .45); transition: transform .15s; }
 .pm-cluster:active > span { transform: scale(.92); }
-.pm-cluster > span.pm-in { background: #626d27; }
+.pm-cluster > span.pm-in { background: #5f8a2e; }
 
 /* MapLibre version */
 .pm-gl .pm-gl-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -46,3 +46,9 @@
 .pm-full .pm-zoom .pm-mine { font-size: 12px; letter-spacing: 0; }
 .pm-zoom .pm-mine.on { background: #626d27; color: #f2f6d0; border-color: #3b2410; }
 .pm-full .maplibregl-ctrl-top-left { margin: calc(env(safe-area-inset-top) + 64px) 0 0 8px; }
+
+/* where you are: a small blue dot with a soft ring (still when motion is reduced) */
+.pm-me { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #2f6fd6; border: 3px solid #fff; box-shadow: 0 0 0 1px rgba(30, 20, 10, .35); pointer-events: none; z-index: 3; }
+.pm-me::after { content: ''; position: absolute; inset: -9px; border-radius: 50%; border: 2px solid #2f6fd6; opacity: .45; animation: pm-me-ring 2.4s ease-out infinite; }
+@keyframes pm-me-ring { from { transform: scale(.5); opacity: .6; } to { transform: scale(1.3); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pm-me::after { animation: none; opacity: .3; } }

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { OUTLINE_D, SEINE_D, WORLD_VIEWBOX } from '../lib/parisMap'
 
-// Small parchment preview of "My Paris" on the Collect tab. It opens the Map tab in My Paris mode.
+// Small parchment preview of "My map" on the Collect tab. It opens the Map tab in My Paris mode.
 export default function ParisPreview({ visited }) {
   return (
     <Link
@@ -16,7 +16,7 @@ export default function ParisPreview({ visited }) {
         <path d={OUTLINE_D} fill="none" stroke="#3b2410" strokeWidth="0.7" />
       </svg>
       <div className="relative p-4 max-w-[60%]">
-        <p className="text-[11px] font-sans font-semibold tracking-widest text-[#6b4a26]">MY PARIS</p>
+        <p className="text-[11px] font-sans font-semibold tracking-widest text-[#6b4a26]">MY MAP</p>
         <p className="text-base font-display font-bold text-[#3b2410] leading-tight mt-1">
           {visited} {visited === 1 ? 'café' : 'cafés'} stamped
         </p>

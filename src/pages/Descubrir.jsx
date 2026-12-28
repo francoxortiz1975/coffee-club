@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useCityCafes } from '../lib/city'
 import CitySwitch from '../components/CitySwitch'
+import SuggestCard from '../components/SuggestCard'
 import { buildShelves } from '../lib/shelves'
 import { useCafesDeCafeteros } from '../lib/useCafesDeCafeteros'
 import JourneyFeed from '../components/JourneyFeed'
@@ -159,6 +160,8 @@ export default function Descubrir() {
               </Link>
             </div>
           </section>
+
+          <SuggestCard />
 
           <InstallSteps />
 

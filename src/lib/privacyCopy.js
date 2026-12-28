@@ -10,7 +10,7 @@ export const privacyCopy = {
         heading: 'What we collect',
         items: [
           'On the waitlist: your email, and optionally your city and a message. If you take the coffee profile quiz, we also save your answers (what you are looking for, your coffee shop mood, your coffee level, how often you go, and your neighborhoods) and your profile name. We also note which language you used, which link brought you here, and your browser and device type, so we can see where interest is coming from.',
-          'In the app, if you create an account: your email (to sign you in with a one-time email link), your name and username, your favorite coffee and café, an optional photo, and what you create there: favorites, visits, invitations, souvenirs with photos, and your coffee friends.',
+          'In the app, if you create an account: your email (to sign you in with a one-time email link), your name and username, your favorite coffee and café, an optional photo, and what you create there: favorites, visits, invitations, souvenirs with photos, and your coffee friends. If you write a note on a café, propose a new café (with its photos) or send us a suggestion, we save that too.',
         ],
       },
       {
@@ -28,13 +28,13 @@ export const privacyCopy = {
       {
         heading: 'Who can see your profile',
         items: [
-          'Nobody can browse a list of members. People find you only by your exact @username or the link you share. Your name, username and photo can be seen by someone who finds you. Your beans, cups, favorite coffee and favorite coffee shop are seen by your coffee friends, or by anyone who finds you if you choose Public in your profile. The setting is Friends only by default and you can change it at any time. We never show which cafés you visited, and your souvenirs, invitations and email stay private.',
+          'Nobody can browse a list of members. People find you only by your exact @username or the link you share. Your name, username and photo can be seen by someone who finds you. Your beans, cups, favorite coffee and favorite coffee shop are seen by your coffee friends, or by anyone who finds you if you choose Public in your profile. The setting is Friends only by default and you can change it at any time. We never show which cafés you visited, and your souvenirs, invitations and email stay private. Notes you post on a café are different: everyone can read them, with your name.',
         ],
       },
       {
         heading: 'On your device',
         items: [
-          'We save your language and theme choice, and a copy of your waitlist sign-up, in your browser’s local storage. The app also keeps your favorites and visits there. When you share your coffee profile, the image is created on your device. You can clear all of it in your browser settings.',
+          'We save your language and theme choice, and a copy of your waitlist sign-up, in your browser’s local storage. The app also keeps your favorites and visits there. If you allow location on the map, your last position is saved there too, and is not sent to our database. When you share your coffee profile, the image is created on your device. You can clear all of it in your browser settings.',
         ],
       },
       {

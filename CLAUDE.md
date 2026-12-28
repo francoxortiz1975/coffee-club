@@ -25,6 +25,11 @@ Product/marketing context lives in `docs/PRODUCT.md`. Read that first for the "w
 - Data: `src/data/cafes.json` (3 Quito + 3 Paris cafés; each has `ciudad`, and Paris ones have `lat`/`lng`, `direccion`, and `coordsApprox: true` where the coordinates were estimated from the street number), contexts in `src/context` (Visitas, Invitaciones, Usuario, Auth, Cafeteros, Recuerdos, Favoritos). Anonymous users use localStorage; signed-in users use Supabase.
 - Key components: `components/invitation/` (envelope reveal + landing demo), `components/LoyaltyCard.jsx` (+ `lib/beanArt.js` 3D bean/cup SVG), `components/ScratchCard.jsx` + `lib/scratchCard.js` (landing's playable card), `components/BottomNav.jsx` (4 tabs), `components/AppHeader.jsx` + `AvatarButton.jsx` + `Segmented.jsx` (shared header, profile avatar, iOS-style switch), `lib/parisMap.js` (placeholder Paris outline), `lib/plans.js` (next plan / past helpers).
 
+## Community (needs `supabase/community.sql` run once)
+- Discover ends its shelves with `components/SuggestCard.jsx` (table `suggestions`, or "Add a café" → `/add-cafe`, `pages/AddCafe.jsx`: photos, name + place, review, optional tags; sign-in; rows in `new_cafes` with `status` pending, photos in the private bucket `new-cafes`; nothing appears in the app until someone adds it to `cafes.json`).
+- Café detail has sticky-note reviews (`components/Reviews.jsx`, table `reviews`, one per person, public with the author's name). Never seed invented reviews.
+- The onboarding quiz prototype is static: `/onboarding/index.html`.
+
 ## Design system
 - Fonts (bundled via `@fontsource`, no CDN): Bricolage Grotesque = headings (`font-display`), Geist = body/UI (`font-sans`, default), Parisienne = rare handwritten note (`font-hand`). Scoped exceptions: Cormorant Garamond + Pinyon Script only inside the invitation letter, Finger Paint only on the landing card's crayon label. Do not add new families.
 - Rule: text under ~14px uses Geist, not Bricolage.

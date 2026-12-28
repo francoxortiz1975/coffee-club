@@ -25,6 +25,7 @@ import Invite from './pages/Invite'
 import Beans from './pages/Beans'
 import PublicProfile from './pages/PublicProfile'
 import InviteNew from './pages/InviteNew'
+import AddCafe from './pages/AddCafe'
 import MapTab from './pages/MapTab'
 import JourneySlurp from './pages/JourneySlurp'
 import Shelf from './pages/Shelf'
@@ -160,6 +161,7 @@ function AppShell() {
           <Route path="/journey/:id" element={<JourneySlurp />} />
           <Route path="/shelf/:id" element={<Shelf />} />
           <Route path="/map" element={<MapTab />} />
+          <Route path="/add-cafe" element={<AddCafe />} />
           <Route path="/beans" element={<Beans />} />
           <Route path="/collect" element={<Collect />} />
           <Route path="/invite" element={<Invite />} />

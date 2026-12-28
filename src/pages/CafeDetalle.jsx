@@ -13,6 +13,7 @@ import ScrollLines from '../components/ScrollLines'
 import TypeText from '../components/TypeText'
 import ReaderHead from '../components/ReaderHead'
 import Reveal from '../components/Reveal'
+import Reviews from '../components/Reviews'
 import { OCASION_LABELS } from '../lib/ocasiones'
 import { toLines } from '../lib/textLines'
 
@@ -206,6 +207,8 @@ export default function CafeDetalle() {
           </div>
           </Reveal>
         )}
+
+        <Reviews key={cafe.id} cafeId={cafe.id} />
 
         {/* Slide de fotos — tap abre lightbox fullscreen */}
         <Reveal>

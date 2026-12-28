@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Sumay onboarding (prototype)</title>
+<title>Sumay Coffee Club</title>
 <meta name="color-scheme" content="dark" />
 <meta name="robots" content="noindex, nofollow" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -30,16 +30,8 @@
   h1, h2, h3, p { margin: 0; }
   :focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; border-radius: 10px; }
 
-  /* ---------- stage: rail | phone | notes ---------- */
-  .stage { min-height: 100%; display: grid; grid-template-columns: 260px 390px 320px; gap: 40px; justify-content: center; align-items: center; padding: 32px; }
-  .rail h1 { font: 700 1.4rem/1.1 var(--font-display); letter-spacing: -0.03em; margin-bottom: 6px; }
-  .rail .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 22px; }
-  .rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; counter-reset: s; }
-  .rail li button { width: 100%; text-align: left; background: none; border: 0; padding: 9px 10px; border-radius: 10px; color: var(--muted); font-size: 0.92rem; display: flex; gap: 10px; align-items: baseline; }
-  .rail li button[aria-current='step'] { background: rgba(184, 208, 74, 0.12); color: var(--text); }
-  .rail li button:hover { color: var(--text); }
-  .rail .n { font-variant-numeric: tabular-nums; width: 1.4em; opacity: 0.7; }
-  .rail .foot { margin-top: 22px; font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+  /* ---------- the phone, full screen on a phone ---------- */
+  .stage { min-height: 100%; display: grid; grid-template-columns: 390px; justify-content: center; align-items: center; padding: 32px; }
   .notes { align-self: center; }
   .notes .card { border: 1px solid var(--line); border-radius: 20px; padding: 20px; background: rgba(244, 237, 224, 0.03); }
   .notes h2 { font: 700 1.15rem/1.2 var(--font-display); letter-spacing: -0.02em; margin-bottom: 12px; }
@@ -50,7 +42,7 @@
   /* ---------- phone ---------- */
   .phone { position: relative; width: 390px; height: 844px; border-radius: 48px; overflow: hidden; background: linear-gradient(160deg, var(--bg) 0%, var(--bg-2) 100%); box-shadow: 0 0 0 10px #0a0503, 0 0 0 11px rgba(255, 255, 255, 0.12), 0 40px 80px -30px #000; isolation: isolate; }
   .phone::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.06; mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
-  .screen { position: absolute; inset: 0; padding: 58px 24px 28px; display: none; flex-direction: column; }
+  .screen { position: absolute; inset: 0; overflow-y: auto; padding: max(28px, calc(env(safe-area-inset-top) + 12px)) 24px max(28px, env(safe-area-inset-bottom)); display: none; flex-direction: column; }
   .screen.on { display: flex; }
   @media (prefers-reduced-motion: no-preference) {
     .screen.on { animation: in 0.45s var(--ease) both; }
@@ -185,17 +177,9 @@
   .done .logo { height: 40px; align-self: flex-start; }
 
   /* ---------- responsive: phone only on small screens, notes under it ---------- */
-  @media (max-width: 1060px) {
-    .stage { grid-template-columns: 390px; gap: 28px; }
-    .rail, .notes { max-width: 390px; }
-    .rail ol { display: flex; flex-wrap: wrap; gap: 6px; }
-    .rail li button { padding: 6px 10px; border: 1px solid var(--line); }
-    .rail .n { display: none; }
-  }
   @media (max-width: 460px) {
     .stage { padding: 0; grid-template-columns: 1fr; }
     .phone { width: 100%; height: 100dvh; border-radius: 0; box-shadow: none; }
-    .rail, .notes { padding: 20px; max-width: none; }
   }
 </style>
 </head>
@@ -203,12 +187,6 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><mask id="bm"><g transform="rotate(-30 12 12)"><ellipse cx="12" cy="12" rx="6.5" ry="9.5" fill="white"/><path d="M12 3 Q14.5 7 14.5 12 Q14.5 17 12 21" stroke="black" stroke-width="1.4" fill="none" stroke-linecap="round"/></g></mask></defs></svg>
 
 <div class="stage">
-  <aside class="rail" aria-label="Prototype steps">
-    <h1>Sumay onboarding</h1>
-    <p class="sub">Ideal first run. Tap through it like a new member.</p>
-    <ol id="nav"></ol>
-    <p class="foot">Café names, photos and details on the picks screen are sample content. Real Paris cafés slot in here.</p>
-  </aside>
 
   <main class="phone" id="phone" aria-label="Sumay app preview">
 
@@ -225,6 +203,7 @@
       <div class="actions">
         <button class="cta" data-next>Build my profile</button>
         <button class="link" data-act="login">I already have an account</button>
+        <button class="link" data-act="open">Skip for now</button>
       </div>
     </section>
 
@@ -236,7 +215,7 @@
       <div class="tiles" data-group="look" role="group" aria-label="What you are looking for">
         <button class="tile" data-v="new" aria-pressed="false"><i class="ph ph-compass ic"></i><span><span class="t">New places to try</span><span class="s">Hand-picked cafés I'd never find alone</span></span><i class="ph ph-check chk"></i></button>
         <button class="tile" data-v="learn" aria-pressed="false"><i class="ph ph-book-open ic"></i><span><span class="t">Learn about coffee</span><span class="s">Origins, roasters, the story behind it</span></span><i class="ph ph-check chk"></i></button>
-        <button class="tile" data-v="rewards" aria-pressed="false"><i class="ph ph-coffee-bean ic"></i><span><span class="t">Rewards</span><span class="s">Beans for every visit, at every café</span></span><i class="ph ph-check chk"></i></button>
+        <button class="tile" data-v="rewards" aria-pressed="false"><i class="ph ph-coffee-bean ic"></i><span><span class="t">Rewards</span><span class="s">A bean for every café you visit</span></span><i class="ph ph-check chk"></i></button>
       </div>
       <div class="tuning"><div class="lbl">Building your profile</div><div class="row" data-tuning></div></div>
       <button class="cta" data-next data-cta>Continue</button>
@@ -301,9 +280,7 @@
         <button class="chip" data-v="Bastille" aria-pressed="false">Bastille</button>
         <button class="chip" data-v="Latin Quarter" aria-pressed="false">Latin Quarter</button>
         <button class="chip" data-v="Oberkampf" aria-pressed="false">Oberkampf</button>
-        <button class="chip loc" data-act="loc"><i class="ph ph-map-pin" aria-hidden="true"></i>Use my location</button>
       </div>
-      <p class="hint">We only ask for your location if you tap it, and only to find cafés near you.</p>
       <div class="tuning"><div class="lbl">Building your profile</div><div class="row" data-tuning></div></div>
       <button class="cta" data-next data-cta>See my profile</button>
     </section>
@@ -324,7 +301,6 @@
       <h2 class="title" style="margin-bottom:14px">Meet your coffee profile.</h2>
       <div class="profile-card" id="profileCard"></div>
       <div class="spacer"></div>
-      <button class="cta quiet" data-act="share" style="margin-bottom:8px"><i class="ph ph-share-network" aria-hidden="true"></i> Share my profile</button>
       <button class="cta" data-next>Show me my first picks</button>
     </section>
 
@@ -341,10 +317,10 @@
     <section class="screen" data-id="card">
       <div class="top"><button class="icon-btn" data-back aria-label="Back"><i class="ph ph-arrow-left"></i></button><span style="flex:1"></span></div>
       <h2 class="title">Your card is ready.</h2>
-      <p class="big-hand">You start with a bean.</p>
+      <p class="big-hand">Your first bean is waiting.</p>
       <div class="board">
-        <div class="slots" id="slots" role="img" aria-label="One of ten beans collected"></div>
-        <p class="count">1 of 10 beans</p>
+        <div class="slots" id="slots" role="img" aria-label="No beans yet, ten make a cup"></div>
+        <p class="count">0 of 10 beans</p>
       </div>
       <p class="fine" id="cardFine">Every café you visit adds a bean. Ten beans make a cup, and every café in Paris counts.</p>
       <div class="spacer"></div>
@@ -354,16 +330,10 @@
     <!-- 10 save -->
     <section class="screen" data-id="save">
       <div class="top"><button class="icon-btn" data-back aria-label="Back"><i class="ph ph-arrow-left"></i></button><span style="flex:1"></span></div>
-      <h2 class="title">Save your picks and your card.</h2>
-      <p class="lede">So they follow you to any phone. We'll email you a code. No passwords.</p>
-      <div class="field">
-        <label for="em">Email</label>
-        <input id="em" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@email.com" />
-        <div class="err" id="emErr" role="alert"></div>
-      </div>
-      <p class="fine" style="font-size:0.88rem">We only use your email to sign you in and send your access. <a href="/privacy" style="color:var(--text)">Privacy</a></p>
+      <h2 class="title">Make it yours.</h2>
+      <p class="lede">Sign in to keep your beans, saved coffees and invitations on any phone. We email you a code, no password.</p>
       <div class="spacer"></div>
-      <button class="cta" id="sendCode">Send me a code</button>
+      <button class="cta" data-act="login">Sign in with email</button>
       <button class="link" data-skipsave style="justify-self:center;width:100%">Not now, let me explore first</button>
     </section>
 
@@ -372,15 +342,13 @@
       <img class="logo" src="/logo.png" alt="Sumay" />
       <div class="spacer"></div>
       <p class="big-hand" style="font-size:3.4rem;line-height:1">Welcome to the club.</p>
-      <p class="lede" style="margin-top:14px;max-width:20em">Your picks are ready, your card has its first bean, and the swipe book is waiting.</p>
+      <p class="lede" style="margin-top:14px;max-width:20em">Your picks are ready and your card is waiting for its first bean.</p>
       <div class="spacer"></div>
-      <button class="cta">Open Sumay</button>
-      <button class="link" style="width:100%">Invite a friend to start together</button>
+      <button class="cta" data-act="open">Open Sumay</button>
+      <button class="link" data-act="invite" style="width:100%">Invite a friend to start together</button>
     </section>
     <div class="toast" id="toast" role="status"></div>
   </main>
-
-  <aside class="notes" aria-live="polite"><div class="card" id="note"></div></aside>
 </div>
 
 <script>
@@ -398,20 +366,6 @@
     { id: 'save', name: 'Save it' },
     { id: 'done', name: 'Welcome' },
   ];
-  const NOTES = {
-    welcome: { t: 'Frame it as building something', why: 'A profile is something they get at the end, so five questions feel like a game, not a form. Three verbs hold every feature.', feeds: 'Nothing yet. No account, no permissions.', hig: 'onboarding.md: "design a flow that’s fast, fun, and optional."' },
-    looking: { t: 'What they are after decides what leads', why: 'New places, coffee culture or rewards: your three pillars. Their answer decides which one the home screen leads with.', feeds: 'Home layout order: Discover, stories, or beans first.', hig: 'entering-data.md: "offer choices instead of requiring text entry."' },
-    mood: { t: 'Mood is the occasion', why: 'Work, date, friends, or a quiet corner. This is the strongest signal for "for you", so people can pick several.', feeds: 'Occasion tags on every café: laptop-friendly, date, groups, quiet.', hig: 'accessibility.md: controls 44x44 pt, selected shown by check and border, not color alone.' },
-    level: { t: 'Tailor the depth of the story', why: 'Four levels, written as the person speaking so nobody feels tested. Beginners get friendly tips, specialty fans get origins and tasting notes.', feeds: 'How much story and detail each café shows.', hig: 'onboarding.md: "Keep onboarding content focused on the experience you provide."' },
-    pace: { t: 'Turn a number into a promise', why: 'Frequency alone is a boring question. Answering it shows how soon they earn a cup, which is the most exciting line in the flow.', feeds: 'Rewards pacing, reminder timing and the first-cup estimate.', hig: 'feedback.md: show the result of the action right where it happens.' },
-    hoods: { t: 'Neighborhoods first, location on demand', why: 'Optional and last. Location is offered, never forced, so the first run has no system permission alert.', feeds: 'Ordering by distance. Precise location later, in context, with a one-button pre-alert.', hig: 'privacy.md: "Request permission only when your app clearly needs access."' },
-    building: { t: 'A short, honest pause', why: 'About two seconds that show the work, so the profile feels earned.', feeds: 'Nothing new.', hig: 'launching.md: "Launch instantly." Keep this under about two seconds.' },
-    profile: { t: 'Give them an identity', why: 'A named profile ("The Remote Worker") is a payoff and a shareable image. It is the moment people tell a friend about Sumay.', feeds: 'Share card for Instagram. The profile can be edited later.', hig: 'onboarding.md: make it enjoyable, not a form.' },
-    picks: { t: 'The payoff: picks with reasons', why: 'Each pick says why it is for you, built from their answers. That makes "for you" believable and teaches the culture.', feeds: 'Hearts become favorites. Reasons are your first personalization proof.', hig: 'onboarding.md: "Teach through interactivity." Tap a heart, it is real.' },
-    card: { t: 'Start with one bean', why: 'A card that starts partly filled gets finished more often. The first bean drops in as the one moment of motion.', feeds: 'Rewards: ten beans make a cup, across every café.', hig: 'motion.md: purposeful and brief. Reduced motion shows the bean already placed.' },
-    save: { t: 'Ask for the account last', why: 'They have seen the value, so the ask is easy. Email code, no password. "Not now" lets them explore first.', feeds: 'Account, profile, favorites and card sync. Name and photo can wait.', hig: 'managing-accounts.md: "Delay sign-in for as long as possible."' },
-    done: { t: 'One clear next step', why: 'End on the app, not a form. Inviting a friend is offered once, as an invitation.', feeds: 'First session starts with picks, card and the swipe book ready.', hig: 'onboarding.md: "Postpone nonessential setup flows or customization steps."' },
-  };
   const LOOK = { new: 'New places', learn: 'Coffee stories', rewards: 'Rewards' };
   const MOOD = { work: 'Laptop-friendly', date: 'Date spots', friends: 'Good with friends', solo: 'Quiet corners' };
   const LEVELTAG = { start: 'Friendly tips', getting: 'Local favorites', know: 'Roasters and methods', specialty: 'Single origin focus' };
@@ -420,17 +374,10 @@
   const RATE = { rare: 0.5, low: 1.5, mid: 4, high: 7 };
   const REASON_MOOD = { work: 'Good for working', date: 'Made for a date', friends: 'Easy with friends', solo: 'A quiet corner' };
   const REASON_LOOK = { new: 'A new find', learn: 'Has a story to tell', rewards: 'Earns you beans' };
-  const TEASE = {
-    start: ['A friendly first stop.', 'Easy to love, easy to order.', 'Ask for the house favorite.'],
-    getting: ['Roasted nearby, worth asking about.', 'A good place to find a new favorite.', 'Seasonal menu worth trying.'],
-    know: ['Single origin on rotation. Ask for tasting notes.', 'Brew bar with two filter methods.', 'The roaster is on site.'],
-    specialty: ['Rotating single origins, brewed to order.', 'Filter flights and cuppings on weekends.', 'Small-batch roasts with the origin on every bag.'],
-    none: ['Hand-picked by the club.', 'A local favorite.', 'Worth a detour.'],
-  };
   const PICKS = [
-    { name: 'Atelier Grain', img: 'img/pick2.jpg' },
-    { name: 'Maison Crema', img: 'img/pick1.jpg' },
-    { name: 'Le Petit Torréfacteur', img: 'img/pick3.jpg' },
+    { id: 'ceramicafe-genevieve', name: 'Céramicafé Geneviève', area: 'Paris 11', what: 'Coffee and ceramic painting', tag: 'Couple' },
+    { id: 'cuvee-noire', name: 'Cuvée Noire', area: 'Paris 12', what: 'Seasonal coffee, ceremonial matcha, homemade pastries', tag: 'Work' },
+    { id: 'foret-foret', name: 'Forêt Forêt', area: 'Paris 3', what: 'Pour-overs, espresso and matcha', tag: 'Friends', noPhoto: true },
   ];
   const ARCH = {
     remote: ['The Remote Worker', 'Laptop open, flat white close.'],
@@ -448,9 +395,6 @@
   let cur = 0, timers = [];
   const $ = (q) => document.querySelector(q);
 
-  const nav = $('#nav');
-  STEPS.forEach((s, i) => { const li = document.createElement('li'); li.innerHTML = `<button data-i="${i}"><span class="n">${i + 1}</span><span>${s.name}</span></button>`; nav.appendChild(li); });
-  nav.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); });
   document.querySelectorAll('.progress').forEach((p) => { const q = +p.closest('.screen').dataset.q; p.innerHTML = [1, 2, 3, 4, 5].map((n) => `<i class="${n <= q ? 'done' : ''}"></i>`).join(''); });
 
   function weeksText() {
@@ -493,7 +437,6 @@
       renderTuning();
     });
   });
-  $('[data-act="loc"]').addEventListener('click', (e) => { e.currentTarget.innerHTML = '<i class="ph ph-info" aria-hidden="true"></i>This opens a one-button explainer, then the system alert'; e.currentTarget.style.whiteSpace = 'normal'; });
 
   function archetype() {
     const sc = { remote: sel.mood.has('work') ? 3 : 0, romantic: sel.mood.has('date') ? 3 : 0, social: sel.mood.has('friends') ? 3 : 0, quiet: sel.mood.has('solo') ? 3 : 0,
@@ -513,74 +456,61 @@
     if (sel.freq) rows.push(['ph-coffee', 'Pace', FREQLABEL[sel.freq]]);
     $('#profileCard').innerHTML = `<div class="kicker"><img src="/logo.png" alt="Sumay" /><span>Coffee profile</span></div><div class="arch">${name}</div><p class="line">${line}</p>${rows.length ? `<ul class="traits">${rows.map(([ic, k, v]) => `<li><i class="ph ${ic}" aria-hidden="true"></i><span><b>${k}</b> &nbsp;${v}</span></li>`).join('')}</ul>` : ''}<div class="url">sumayclub.app</div>`;
   }
-  function reasonFor(i) {
-    const m = [...sel.mood], l = [...sel.look], h = [...sel.hood], out = [];
-    if (m.length) out.push(REASON_MOOD[m[i % m.length]]);
-    if (l.length) out.push(REASON_LOOK[l[(i + 1) % l.length]]);
-    out.push(h.length ? 'Near ' + h[i % h.length] : 'Hand-picked by the club');
-    return out;
-  }
+  const favs = () => { try { return JSON.parse(localStorage.getItem('samay_favoritos')) || []; } catch (e) { return []; } };
   function renderPicks() {
-    const lv = sel.level || 'none';
-    $('#pickList').innerHTML = PICKS.map((p, i) => `
+    const mine = favs();
+    $('#pickList').innerHTML = PICKS.map((p) => { const on = mine.includes(p.id); return `
       <article class="pick">
-        <div class="pw"><img src="${p.img}" alt="" /><button class="heart" aria-pressed="false" aria-label="Save ${p.name}"><i class="ph ph-heart"></i></button></div>
+        <div class="pw">${p.noPhoto ? '<div style="aspect-ratio:16/10;display:grid;place-items:center;background:#3d2b1f"><i class="ph ph-coffee" style="font-size:2.4rem" aria-hidden="true"></i></div>' : `<img src="/images/${p.id}/cover.jpg" alt="" />`}<button class="heart" data-id="${p.id}" aria-pressed="${on}" aria-label="Save ${p.name}"><i class="${on ? 'ph-fill' : 'ph'} ph-heart"></i></button></div>
         <h3>${p.name}</h3>
-        <div class="where"><i class="ph ph-map-pin" aria-hidden="true"></i>${[...sel.hood][i % Math.max(sel.hood.size, 1)] || 'Paris'}</div>
-        <div class="why">${reasonFor(i).map((x) => `<span class="tag">${x}</span>`).join('')}</div>
-        <p class="teaser">${TEASE[lv][i]}</p>
-      </article>`).join('');
+        <div class="where"><i class="ph ph-map-pin" aria-hidden="true"></i>${p.area}</div>
+        <div class="why"><span class="tag">${p.tag}</span></div>
+        <p class="teaser">${p.what}</p>
+      </article>`; }).join('');
   }
   $('#pickList').addEventListener('click', (e) => {
     const b = e.target.closest('.heart'); if (!b) return;
     const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); b.querySelector('i').className = on ? 'ph-fill ph-heart' : 'ph ph-heart';
+    const list = favs().filter((x) => x !== b.dataset.id); if (on) list.push(b.dataset.id);
+    try { localStorage.setItem('samay_favoritos', JSON.stringify(list)); } catch (err) {}
   });
   function renderSlots() {
     const bean = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="currentColor" mask="url(#bm)"/></svg>';
-    $('#slots').innerHTML = Array.from({ length: 10 }, (_, i) => i === 9 ? '<div class="slot cup"><i class="ph ph-coffee" aria-hidden="true"></i></div>' : `<div class="slot${i === 0 ? ' on' : ''}">${bean}</div>`).join('');
-    $('#cardFine').textContent = sel.freq ? `At ${FREQLABEL[sel.freq].toLowerCase()}, your first cup is ${weeksText()} away. Every café in Paris counts.` : 'Every café you visit adds a bean. Ten beans make a cup, and every café in Paris counts.';
+    $('#slots').innerHTML = Array.from({ length: 10 }, (_, i) => i === 9 ? '<div class="slot cup"><i class="ph ph-coffee" aria-hidden="true"></i></div>' : `<div class="slot">${bean}</div>`).join('');
+    $('#cardFine').textContent = sel.freq ? `At this pace, your first cup is ${weeksText()} away. Every café in Paris counts.` : 'Every café you visit adds a bean. Ten beans make a cup, and every café in Paris counts.';
   }
-  function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); timers.push(setTimeout(() => t.classList.remove('on'), 2600)); }
-
   function go(n, back) {
     timers.forEach(clearTimeout); timers = [];
     cur = Math.max(0, Math.min(STEPS.length - 1, n));
     screens.forEach((s) => { s.classList.toggle('on', s.dataset.id === STEPS[cur].id); s.classList.toggle('back', !!back); });
-    nav.querySelectorAll('button').forEach((b) => { if (+b.dataset.i === cur) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
-    const note = NOTES[STEPS[cur].id];
-    $('#note').innerHTML = `<h2>${note.t}</h2><dl><div><dt>Why</dt><dd>${note.why}</dd></div><div><dt>Feeds</dt><dd>${note.feeds}</dd></div><div><dt>Apple HIG</dt><dd>${note.hig}</dd></div></dl>`;
     renderTuning();
     const id = STEPS[cur].id;
     if (id === 'profile') renderProfile();
     if (id === 'picks') renderPicks();
     if (id === 'card') renderSlots();
     if (id === 'building') runBuilding();
-    try { history.replaceState(null, '', '?step=' + (cur + 1) + (new URLSearchParams(location.search).get('demo') ? '&demo=1' : '')); } catch (e) {}
   }
   function runBuilding() {
     const lis = [...document.querySelectorAll('.checks li')]; lis.forEach((l) => l.classList.remove('ok'));
-    const hold = new URLSearchParams(location.search).get('hold'), step = reduce ? 150 : 650;
-    lis.forEach((l, i) => timers.push(setTimeout(() => l.classList.add('ok'), step * (i + 1) * (hold && i > 1 ? 99 : 1))));
-    if (!hold) timers.push(setTimeout(() => go(cur + 1), step * 4 + 250));
+    const step = reduce ? 150 : 650;
+    lis.forEach((l, i) => timers.push(setTimeout(() => l.classList.add('ok'), step * (i + 1))));
+    timers.push(setTimeout(() => go(cur + 1), step * 4 + 250));
   }
   document.addEventListener('click', (e) => {
     if (e.target.closest('[data-next]')) go(cur + 1);
     else if (e.target.closest('[data-back]')) go(cur - 1, true);
     else if (e.target.closest('[data-skipsave]')) go(STEPS.length - 1);
-    else if (e.target.closest('[data-act="share"]')) toast('This opens your phone’s share sheet with an image of your profile.');
-    else if (e.target.closest('#sendCode')) {
-      const v = $('#em').value.trim(), err = $('#emErr');
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { err.textContent = 'That email looks incomplete. Check it and try again.'; $('#em').focus(); return; }
-      err.textContent = ''; go(cur + 1);
-    }
+    else if (e.target.closest('[data-act="login"]')) leave('/login');
+    else if (e.target.closest('[data-act="invite"]')) leave('/invite/new');
+    else if (e.target.closest('[data-act="open"]')) leave('/?app=1');
   });
 
-  const q = new URLSearchParams(location.search);
-  if (q.get('demo')) {
-    const pick = (grp, vals) => vals.forEach((v) => document.querySelector(`[data-group="${grp}"] [data-v="${v}"]`).click());
-    pick('look', ['new', 'rewards']); pick('mood', ['work', 'friends']); pick('level', ['getting']); pick('freq', ['mid']); pick('hood', ['Le Marais', 'Belleville']);
+  // Once someone finishes or skips, the app does not send them here again.
+  function leave(to) {
+    try { localStorage.setItem('sumay_onboarded', '1'); } catch (e) {}
+    location.assign(to);
   }
-  go((+q.get('step') || 1) - 1);
+  go(0);
 </script>
 </body>
 </html>

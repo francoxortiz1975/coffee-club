@@ -28,7 +28,7 @@ export default function MigrationRunner() {
         return
       }
       const partes = []
-      if (reporte.favoritos) partes.push(`${reporte.favoritos} favorites`)
+      if (reporte.favoritos) partes.push(`${reporte.favoritos} saved coffees`)
       if (reporte.visitas) partes.push(`${reporte.visitas} visits`)
       if (reporte.invitaciones) partes.push(`${reporte.invitaciones} invitations`)
       if (reporte.profile) partes.push('your preferences')

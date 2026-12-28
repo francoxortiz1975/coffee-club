@@ -108,6 +108,7 @@ function resolveBg(pathname) {
 const IN_KEY = 'sumay_in_app'
 const rememberIn = () => { try { localStorage.setItem(IN_KEY, '1') } catch { /* private mode */ } }
 const wasIn = () => { try { return localStorage.getItem(IN_KEY) === '1' } catch { return false } }
+const seenWelcome = () => { try { return localStorage.getItem('sumay_onboarded') === '1' } catch { return true } }
 function isInstalledApp() {
   return window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true
 }
@@ -120,6 +121,11 @@ function HomeGate() {
     if (forget) { try { localStorage.removeItem(IN_KEY) } catch { /* private mode */ } }
     else if (open) rememberIn()
   }, [open, forget])
+  // First thing in the app for someone who is not signed in: the welcome questions (a static page), once per browser.
+  const { user } = useAuth()
+  const welcome = open && !user && !seenWelcome()
+  useEffect(() => { if (welcome) window.location.replace('/onboarding/index.html') }, [welcome])
+  if (welcome) return <Splash />
   return open ? <Descubrir /> : <Navigate to="/landing" replace />
 }
 

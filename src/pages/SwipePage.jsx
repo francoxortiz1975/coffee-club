@@ -206,7 +206,7 @@ export default function SwipePage() {
                       <button
                         type="button"
                         data-action="heart" data-id={cafe.id}
-                        aria-label={favoritos.includes(cafe.id) ? 'Remove from favorites' : 'Save to favorites'}
+                        aria-label={favoritos.includes(cafe.id) ? 'Remove from saved' : 'Save this coffee'}
                         aria-pressed={favoritos.includes(cafe.id)}
                         className={`absolute right-3 top-3 w-11 h-11 rounded-full bg-white/85 backdrop-blur-sm shadow flex items-center justify-center active:scale-90 transition-transform ${favoritos.includes(cafe.id) ? 'text-[#8a9d2e]' : 'text-[#6b4c3b]'}`}
                       >

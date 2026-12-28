@@ -4,7 +4,6 @@ import cafes from '../data/cafes.json'
 import { copy } from '../lib/landingCopy'
 import { toLines } from '../lib/textLines'
 import CafeScreenMock from '../components/CafeScreenMock'
-import BeanShelf from '../components/BeanShelf'
 import RequestBox from '../components/RequestBox'
 
 // Everything below the opening screen, in the same hang-tag language: grey paper, brown ink, heavy bars that lay
@@ -38,13 +37,13 @@ function Up({ seen, delay = 0, children, className = '' }) {
 const STEPS = [
   ['01', copy.en.panels.discover.title, copy.en.panels.discover.body],
   ['02', copy.en.panels.invite.title, 'Create a beautiful invitation with a date and a name. Send it in one tap.'],
-  ['03', 'Collect', 'Save souvenirs, and drop a bean in your jar. Ten make a cup.'],
+  ['03', 'Collect', 'Save souvenirs of each café and collect beans.'],
 ]
 
 const STEPS_SHORT = [
   ['01', 'Discover', 'Hand-picked cafés.'],
   ['02', 'Invite', 'A beautiful invitation, in one tap.'],
-  ['03', 'Collect', 'Souvenirs and beans. Ten make a cup.'],
+  ['03', 'Collect', 'Souvenirs and beans.'],
 ]
 
 function Statement() {
@@ -72,7 +71,6 @@ export function Steps({ short = false }) {
               <h3 className="text-[1.7rem] leading-none tracking-[-0.045em]"><Up seen={seen} delay={i * 120 + 120}>{title}</Up></h3>
             </div>
             <p className="mt-3 text-[17px] leading-snug tracking-[-0.02em] text-[#3d2b1f]">{body}</p>
-            {n === '03' && <div className="mt-6 max-w-[340px]"><BeanShelf beans={seen ? 27 : 0} size="sm" /></div>}
           </div>
         ))}
       </div>

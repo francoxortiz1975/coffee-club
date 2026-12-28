@@ -24,13 +24,12 @@ import Collect from './pages/Collect'
 import Invite from './pages/Invite'
 import Beans from './pages/Beans'
 import PublicProfile from './pages/PublicProfile'
-import InviteNew from './pages/InviteNew'
 import AddCafe from './pages/AddCafe'
 import MapTab from './pages/MapTab'
 import JourneySlurp from './pages/JourneySlurp'
 import Shelf from './pages/Shelf'
 import CafeDetalle from './pages/CafeDetalle'
-import InvitacionSetup from './pages/InvitacionSetup'
+import InviteWizard from './pages/InviteWizard'
 import InvitacionPage from './pages/InvitacionPage'
 import Landing from './pages/Landing'
 import ComingSoon from './pages/ComingSoon'
@@ -165,9 +164,9 @@ function AppShell() {
           <Route path="/beans" element={<Beans />} />
           <Route path="/collect" element={<Collect />} />
           <Route path="/invite" element={<Invite />} />
-          <Route path="/invite/new" element={<InviteNew />} />
+          <Route path="/invite/new" element={<InviteWizard />} />
           <Route path="/perfil" element={<Perfil />} />
-          <Route path="/invitacion/:id/setup" element={<InvitacionSetup />} />
+          <Route path="/invitacion/:id/setup" element={<InviteWizard key="setup" />} />
           <Route path="/invitacion/:id" element={<InvitacionPage />} />
           <Route path="/login" element={<Login />} />
           <Route path="/auth/callback" element={<AuthCallback />} />

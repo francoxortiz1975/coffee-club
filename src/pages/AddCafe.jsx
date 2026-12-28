@@ -4,7 +4,8 @@ import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 import { compressImage } from '../lib/compressImage'
 import { OCASION_LABELS } from '../lib/ocasiones'
-import { ArrowLeftIcon, CameraIcon, PinIcon } from '../components/Icons'
+import WizardHead from '../components/WizardHead'
+import { CameraIcon, PinIcon } from '../components/Icons'
 
 const MAX_PHOTOS = 4
 const TAGS = [...Object.values(OCASION_LABELS), 'Specialty coffee', 'Pastries', 'Terrace', 'Wi-Fi', 'Quiet']
@@ -69,13 +70,7 @@ export default function AddCafe() {
 
   return (
     <form onSubmit={next} className="min-h-screen px-5 pb-32" style={{ paddingTop: 'calc(16px + env(safe-area-inset-top))' }}>
-      <div className="flex items-center gap-3">
-        <button type="button" onClick={() => (step ? setStep(step - 1) : navigate(-1))} aria-label="Back" className="w-11 h-11 rounded-full bg-[#faf4ec] text-cafe-dark flex items-center justify-center shadow-sm"><ArrowLeftIcon size={18} /></button>
-        <div className="flex-1 flex gap-1.5" role="img" aria-label={`Step ${step + 1} of ${STEPS.length}`}>
-          {STEPS.map((s, i) => <span key={s} className={`h-1.5 flex-1 rounded-full ${i <= step ? 'bg-cafe-dark' : 'bg-cafe-accent/20'}`} />)}
-        </div>
-      </div>
-      <h1 className="text-2xl font-display font-bold text-cafe-dark mt-6 mb-4">{STEPS[step]}</h1>
+      <WizardHead step={step} total={STEPS.length} title={STEPS[step]} onBack={() => (step ? setStep(step - 1) : navigate(-1))} />
 
       {step === 0 && (
         <>

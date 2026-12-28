@@ -119,9 +119,8 @@
     "barrio": "Paris 12",
     "ciudad": "Paris",
     "direccion": "106 Rue du Faubourg Saint-Antoine, 75012 Paris",
-    "lat": 48.8512,
-    "lng": 2.3772,
-    "coordsApprox": true,
+    "lat": 48.850975,
+    "lng": 2.376813,
     "tipo": "Coffee station",
     "ocasiones": [
       "work"
@@ -144,9 +143,8 @@
     "barrio": "Paris 3",
     "ciudad": "Paris",
     "direccion": "64 Rue des Tournelles, 75003 Paris",
-    "lat": 48.856,
-    "lng": 2.3672,
-    "coordsApprox": true,
+    "lat": 48.857139,
+    "lng": 2.367616,
     "tipo": "Specialty coffee",
     "ocasiones": [
       "couple",
@@ -161,6 +159,6 @@
     "instagram": "",
     "precio": "",
     "rating": null,
-    "googleMaps": "https://www.google.com/maps/search/?api=1&query=For%C3%AAt+For%C3%AAt+64+Rue+des+Tournelles+75003+Paris"
+    "googleMaps": "https://maps.app.goo.gl/d8SYRmGEAuMTJzbQ7"
   }
 ]

@@ -134,14 +134,14 @@
   .bottom { padding-top: 12px; }
 
   /* card */
-  .board { border-radius: 28px; padding: 18px; background-color: #d9b98c; background-image: linear-gradient(rgba(70, 40, 18, 0.14), rgba(70, 40, 18, 0.14)), url('/wood-bg.webp'); background-size: auto, cover; border: 1px solid rgba(20, 10, 4, 0.5); margin: 6px 0 24px; }
+  .board { border-radius: 28px; padding: 18px; background-color: #8f6a3f; background-image: radial-gradient(ellipse 90% 70% at 25% 0%, rgba(255, 236, 200, 0.28), rgba(255, 236, 200, 0) 65%), linear-gradient(135deg, rgba(255, 240, 210, 0.1) 0%, rgba(30, 14, 2, 0.34) 100%), linear-gradient(rgba(150, 110, 62, 0.3), rgba(150, 110, 62, 0.3)), url('/landing/burlap.webp'); background-size: auto, auto, auto, 200px 200px; border: 1px solid rgba(20, 10, 4, 0.5); margin: 6px 0 24px; }
   .slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; }
-  .slot { aspect-ratio: 1; border-radius: 16px; display: grid; place-items: center; border: 1px dashed rgba(42, 26, 16, 0.4); color: #6a4a2a; }
+  .slot { aspect-ratio: 1; border-radius: 16px; display: grid; place-items: center; border: 1px dashed rgba(255, 240, 214, 0.6); color: rgba(255, 240, 214, 0.45); }
   .slot svg { width: 46%; height: 46%; }
   .slot.on { background: var(--lime); border: 0; color: #5a341c; }
   .slot.cup { background: #26140b; border: 0; color: var(--lime); font-size: 1.5rem; }
   @media (prefers-reduced-motion: no-preference) { .slot.on { animation: drop 0.8s 0.35s var(--ease) both; } @keyframes drop { from { opacity: 0; transform: translateY(-46px) scale(0.6); } 60% { transform: translateY(4px) scale(1.04); } to { opacity: 1; transform: none; } } }
-  .board .count { margin-top: 14px; font: 400 1.5rem/1 var(--font-hand); color: #2a1608; }
+  .board .count { margin-top: 14px; font: 400 1.5rem/1 var(--font-hand); color: #fdf1dc; text-shadow: 0 1px 2px rgba(30, 14, 2, .7); }
   .big-hand { font: 400 2.6rem/1.05 var(--font-hand); color: var(--lime-hand); margin: 4px 0 8px; }
   .fine { color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
 
@@ -423,7 +423,13 @@
     sel.hood.forEach((v) => out.push('Near ' + v));
     return out;
   }
+  // Kept on this phone as they answer; the app uses them to order the home screen (src/lib/answers.js).
+  function saveAnswers() {
+    if (!(sel.look.size || sel.mood.size || sel.level || sel.freq || sel.hood.size)) return;   // do not wipe earlier answers
+    try { localStorage.setItem('sumay_answers', JSON.stringify({ look: [...sel.look], mood: [...sel.mood], level: sel.level, freq: sel.freq, hood: [...sel.hood] })); } catch (e) {}
+  }
   function renderTuning() {
+    saveAnswers();
     const t = tags();
     document.querySelectorAll('[data-tuning]').forEach((row) => { row.innerHTML = t.length ? t.slice(-4).map((x) => `<span class="tag">${x}</span>`).join('') : '<span class="empty-note">Your profile will start to take shape here.</span>'; });
     const has = { looking: sel.look.size, mood: sel.mood.size, level: sel.level ? 1 : 0, pace: sel.freq ? 1 : 0, hoods: sel.hood.size };
@@ -483,7 +489,7 @@
   function renderSlots() {
     const bean = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="currentColor" mask="url(#bm)"/></svg>';
     $('#slots').innerHTML = Array.from({ length: 10 }, (_, i) => i === 9 ? '<div class="slot cup"><i class="ph ph-coffee" aria-hidden="true"></i></div>' : `<div class="slot">${bean}</div>`).join('');
-    $('#cardFine').textContent = sel.freq ? `At this pace, your first cup is ${weeksText()} away. Every café in Paris counts.` : 'Every café you visit adds a bean. Ten beans make a cup, and every café in Paris counts.';
+    $('#cardFine').textContent = 'Start your card and compete with your friends.';
   }
   function go(n, back) {
     timers.forEach(clearTimeout); timers = [];

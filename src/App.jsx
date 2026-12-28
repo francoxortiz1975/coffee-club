@@ -15,6 +15,7 @@ import BottomNav from './components/BottomNav'
 import InstallPrompt from './components/InstallPrompt'
 import ScrollToTop from './components/ScrollToTop'
 import MigrationRunner from './components/MigrationRunner'
+import { syncAnswers } from './lib/answers'
 import Seleccionados from './pages/Seleccionados'
 import Descubrir from './pages/Descubrir'
 import ShufflePage from './pages/ShufflePage'
@@ -187,7 +188,9 @@ function AppShell() {
 }
 
 function Root() {
-  const { cargando } = useAuth()
+  const { cargando, user } = useAuth()
+  const userId = user?.id
+  useEffect(() => { if (userId) syncAnswers(userId) }, [userId])
   if (cargando) return <Splash />
   return (
     <>

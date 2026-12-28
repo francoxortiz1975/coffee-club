@@ -10,7 +10,7 @@ export const privacyCopy = {
         heading: 'What we collect',
         items: [
           'On the waitlist: your email, and optionally your city and a message. If you take the coffee profile quiz, we also save your answers (what you are looking for, your coffee shop mood, your coffee level, how often you go, and your neighborhoods) and your profile name. We also note which language you used, which link brought you here, and your browser and device type, so we can see where interest is coming from.',
-          'In the app, if you create an account: your email (to sign you in with a one-time email link), your name and username, your favorite coffee and café, an optional photo, and what you create there: saved coffees, visits, invitations, souvenirs with photos, and your coffee friends. If you write a note on a café, propose a new café (with its photos) or send us a suggestion, we save that too.',
+          'In the app, if you create an account: your email (to sign you in with a one-time email link), your name and username, your favorite coffee and café, an optional photo, and what you create there: saved coffees, visits, invitations, souvenirs with photos, and your coffee friends. We also save what you answer in the welcome questions (what you look for, your mood, how much you know about coffee, how often you go and your neighbourhoods) to order what you see; only you can read it. If you write a note on a café, propose a new café (with its photos) or send us a suggestion, we save that too.',
         ],
       },
       {
@@ -34,7 +34,7 @@ export const privacyCopy = {
       {
         heading: 'On your device',
         items: [
-          'We save your language and theme choice, and a copy of your waitlist sign-up, in your browser’s local storage. The app also keeps your saved coffees and visits there. If you allow location on the map, your last position is saved there too, and is not sent to our database. When you share your coffee profile, the image is created on your device. You can clear all of it in your browser settings.',
+          'We save your language and theme choice, your welcome answers and a copy of your waitlist sign-up, in your browser’s local storage. The app also keeps your saved coffees and visits there. If you allow location on the map, your last position is saved there too, and is not sent to our database. When you share your coffee profile, the image is created on your device. You can clear all of it in your browser settings.',
         ],
       },
       {

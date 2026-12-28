@@ -1,10 +1,11 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from './AuthContext'
+import { smallPhoto } from '../lib/smallPhoto'
 
 const KEY = 'samay_usuario'
-// A signed-in photo stays on this device (no Storage yet), one per account. The old key had no owner,
-// so every account signed in on the same browser showed it: it is thrown away.
+// Photos used to stay on the device. Now they live in the account (profiles.foto_url), so these keys are only
+// read to move a photo up once. The old key without an owner was shown to every account: it is thrown away.
 const fotoKey = (userId) => `samay_usuario_foto_${userId}`
 try { localStorage.removeItem('samay_usuario_foto') } catch { /* storage blocked */ }
 const UsuarioContext = createContext()
@@ -71,6 +72,19 @@ function loadAnonymous() {
   return inicial
 }
 
+// A photo this account had saved only on this device goes to the account.
+async function moveLocalPhoto(userId) {
+  const local = localStorage.getItem(fotoKey(userId))
+  if (!local) return ''
+  try {
+    const small = await smallPhoto(local)
+    const { error } = await supabase.from('profiles').update({ foto_url: small }).eq('id', userId)
+    if (error) return local
+    localStorage.removeItem(fotoKey(userId))
+    return small
+  } catch { return local }
+}
+
 // ─── Auth mode ─── lee de Supabase profiles ───────────────────────
 async function loadFromSupabase(userId) {
   const { data, error } = await supabase
@@ -84,15 +98,14 @@ async function loadFromSupabase(userId) {
     return null
   }
   // Mapear snake_case → camelCase del UI
-  // Foto: si el profile no tiene url (todavía no hay Storage), leer dataURL local.
-  const fotoLocal = localStorage.getItem(fotoKey(userId)) || ''
+  const foto = data.foto_url || await moveLocalPhoto(userId)
   // Privacy lives in its own column; asked apart so the profile still loads before that column exists.
   const { data: vis } = await supabase.from('profiles').select('visibilidad').eq('id', userId).single()
   return {
     visibilidad: vis?.visibilidad === 'public' ? 'public' : 'friends',
     nombre: data.nombre || '',
     username: data.username || '',
-    foto: data.foto_url || fotoLocal,
+    foto,
     cafeFavorito: data.cafe_favorito || '',
     cafeteriaFavoritaId: data.cafeteria_favorita_id || '',
   }
@@ -144,6 +157,7 @@ export function UsuarioProvider({ children }) {
             ...prev,
             nombre: fila.nombre ?? prev.nombre,
             username: fila.username ?? prev.username,
+            foto: fila.foto_url || prev.foto,
             cafeFavorito: fila.cafe_favorito || '',
             cafeteriaFavoritaId: fila.cafeteria_favorita_id || '',
             visibilidad: fila.visibilidad === 'public' ? 'public' : fila.visibilidad === 'friends' ? 'friends' : prev.visibilidad,
@@ -170,17 +184,12 @@ export function UsuarioProvider({ children }) {
     setUsuario(next)
 
     if (user) {
-      // Foto se guarda local hasta que tengamos Storage; el resto va a Supabase.
-      if ('foto' in parcial) {
-        localStorage.setItem(fotoKey(user.id), parcial.foto || '')
-      }
-
       const updates = {}
       if ('nombre' in parcial) updates.nombre = parcial.nombre
       if ('username' in parcial) updates.username = parcial.username
       if ('cafeFavorito' in parcial) updates.cafe_favorito = parcial.cafeFavorito
       if ('cafeteriaFavoritaId' in parcial) updates.cafeteria_favorita_id = parcial.cafeteriaFavoritaId
-      // foto_url lo dejamos para cuando tengamos Storage
+      if ('foto' in parcial) updates.foto_url = parcial.foto || null
       if ('visibilidad' in parcial) {
         const { error } = await supabase.from('profiles').update({ visibilidad: parcial.visibilidad }).eq('id', user.id)
         if (error) console.error('privacy update error (is the visibilidad column created?):', error)
@@ -195,7 +204,7 @@ export function UsuarioProvider({ children }) {
         if (error) {
           console.error('profile update error:', error)
           // Nothing was saved in the account: show what is really there, and say why
-          setUsuario({ ...before, ...('foto' in parcial ? { foto: parcial.foto } : {}) })
+          setUsuario(before)
           return error.code === '23505' ? 'That username is taken. Try another one.' : 'Could not save your profile. Please try again.'
         }
       }

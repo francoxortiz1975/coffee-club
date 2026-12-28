@@ -5,6 +5,7 @@ import { useCityCafes } from '../lib/city'
 import { useUsuario, generarUsername, TIPOS_CAFE } from '../context/UsuarioContext'
 import { useAuth } from '../context/AuthContext'
 import { useCafeteros } from '../context/CafeterosContext'
+import { smallPhoto } from '../lib/smallPhoto'
 import { UserIcon, CoffeeCupIcon, EyeIcon, LockIcon } from '../components/Icons'
 
 // Profile is the top of the Beans tab: your name, your coffee friends, your favourites. Sign in / out sits next to the title.
@@ -221,9 +222,11 @@ function EditarPerfilModal({ usuario, onSave, onClose }) {
   function handleFile(e) {
     const file = e.target.files?.[0]
     if (!file) return
-    const reader = new FileReader()
-    reader.onload = () => setFoto(reader.result)
-    reader.readAsDataURL(file)
+    const url = URL.createObjectURL(file)
+    smallPhoto(url)
+      .then(setFoto)
+      .catch(() => setError('That image could not be read. Try another one.'))
+      .finally(() => URL.revokeObjectURL(url))
   }
 
   return (

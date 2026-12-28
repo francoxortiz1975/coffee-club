@@ -34,7 +34,7 @@ export const privacyCopy = {
       {
         heading: 'On your device',
         items: [
-          'We save your language and theme choice, your welcome answers and a copy of your waitlist sign-up, in your browser’s local storage. The app also keeps your saved coffees and visits there. If you allow location on the map, your last position is saved there too, and is not sent to our database. When you share your coffee profile, the image is created on your device. You can clear all of it in your browser settings.',
+          'We save your language and theme choice, your welcome answers, the days you collected each bean and a copy of your waitlist sign-up, in your browser’s local storage. The app also keeps your saved coffees and visits there. If you allow location on the map, your last position is saved there too, and is not sent to our database. When you share your coffee profile, the image is created on your device. You can clear all of it in your browser settings.',
         ],
       },
       {

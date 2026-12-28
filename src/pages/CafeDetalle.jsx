@@ -26,7 +26,7 @@ export default function CafeDetalle() {
   const [copied, setCopied] = useState(false)
   const { favoritos, toggleFavorito } = useFavoritos()
   const esFavorito = cafe ? favoritos.includes(cafe.id) : false
-  const { visitas, toggleVisita } = useVisitas()
+  const { visitas, toggleVisita, beansAt, canRepeat, hadToday, addBean } = useVisitas()
   const yaVisitado = cafe ? visitas.includes(cafe.id) : false
   const { user } = useAuth()
   const { getRecuerdo } = useRecuerdos()
@@ -131,7 +131,11 @@ export default function CafeDetalle() {
         <div className="grid grid-cols-2 gap-2.5 mb-5">
           {/* Izquierda: visited toggle */}
           <button
-            onClick={() => toggleVisita(cafe.id)}
+            onClick={() => {
+              // unmarking takes back every bean from this café: ask when there is more than one
+              if (yaVisitado && beansAt(cafe.id) > 1 && !window.confirm(`Remove this café and its ${beansAt(cafe.id)} beans?`)) return
+              toggleVisita(cafe.id)
+            }}
             className={`flex flex-col items-center justify-center gap-1.5 rounded-2xl py-4 px-2 transition-colors ${
               yaVisitado
                 ? 'bg-cafe-dark text-beige'
@@ -179,6 +183,16 @@ export default function CafeDetalle() {
           )}
         </div>
         </Reveal>
+
+        {yaVisitado && canRepeat && (
+          <button
+            onClick={() => addBean(cafe.id)}
+            disabled={hadToday(cafe.id)}
+            className="w-full min-h-12 mb-5 rounded-2xl text-sm font-bold bg-[#b8d04a] text-cafe-dark disabled:bg-[#faf4ec] disabled:text-cafe-accent/70 active:scale-[0.98] transition-transform"
+          >
+            {hadToday(cafe.id) ? "Today's bean is in your jar" : 'Back again today? Add a bean'}
+          </button>
+        )}
 
         {cafe.descripcion && <ScrollLines lines={toLines(cafe.descripcion)} className="text-cafe-dark my-8" />}
 

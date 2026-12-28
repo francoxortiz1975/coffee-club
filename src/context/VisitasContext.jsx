@@ -27,16 +27,26 @@ async function loadFromSupabase(userId) {
   return data.map((v) => v.cafe_id)
 }
 
+// One row per café per day (supabase/beans.sql). null while that table does not exist: then a café is one bean.
+async function loadDrops(userId) {
+  const { data, error } = await supabase.from('bean_drops').select('cafe_id, day').eq('user_id', userId)
+  return error ? null : data
+}
+
+const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date())
+
 export function VisitasProvider({ children }) {
   const { user, cargando: authCargando } = useAuth()
   const [visitas, setVisitas] = useState([])
   // Set when a visit is added, so the scratch-to-collect moment can play once.
   const [fresh, setFresh] = useState(null)
+  const [drops, setDrops] = useState(null)
 
   useEffect(() => {
     if (authCargando) return
 
     if (!user) {
+      setDrops(null)
       setVisitas(loadAnonymous())
       return
     }
@@ -48,6 +58,7 @@ export function VisitasProvider({ children }) {
       loadFromSupabase(user.id).then((data) => {
         if (activo) setVisitas(data)
       })
+      loadDrops(user.id).then((data) => { if (activo) setDrops(data) })
     }
     refresh()
 
@@ -83,9 +94,27 @@ export function VisitasProvider({ children }) {
     }
   }, [user, authCargando])
 
+  // Every visit is a bean. A visited café with no dated row still counts as one.
+  const beansAt = (cafeId) => Math.max(1, drops?.filter((d) => d.cafe_id === cafeId).length ?? 0)
+  const beans = visitas.reduce((sum, id) => sum + beansAt(id), 0)
+  const canRepeat = !!user && drops !== null
+  const hadToday = (cafeId) => !!drops?.some((d) => d.cafe_id === cafeId && d.day === today())
+
+  // Back at a café already visited: one more bean, once a day.
+  async function addBean(cafeId) {
+    if (!canRepeat || !visitas.includes(cafeId) || hadToday(cafeId)) return
+    const row = { cafe_id: cafeId, day: today() }
+    setDrops((prev) => [...prev, row])
+    const { error } = await supabase.from('bean_drops').insert({ user_id: user.id, cafe_id: cafeId })
+    if (error && error.code !== '23505') {
+      console.error('bean insert error:', error)
+      setDrops((prev) => prev.filter((d) => d !== row))
+    } else if (!error) setFresh({ cafeId, n: beans + 1, key: Date.now() })
+  }
+
   async function toggleVisita(cafeId) {
     const yaVisitado = visitas.includes(cafeId)
-    if (!yaVisitado) setFresh({ cafeId, n: visitas.length + 1, key: Date.now() })
+    if (!yaVisitado) setFresh({ cafeId, n: beans + 1, key: Date.now() })
 
     if (!user) {
       // Anonymous → localStorage
@@ -109,6 +138,7 @@ export function VisitasProvider({ children }) {
         console.error('visitas delete error:', error)
         setVisitas((prev) => [...prev, cafeId]) // rollback
       }
+      setDrops(await loadDrops(user.id))
     } else {
       const { error } = await supabase
         .from('visitas')
@@ -117,11 +147,12 @@ export function VisitasProvider({ children }) {
         console.error('visitas insert error:', error)
         setVisitas((prev) => prev.filter((id) => id !== cafeId)) // rollback
       }
+      setDrops(await loadDrops(user.id))
     }
   }
 
   return (
-    <VisitasContext.Provider value={{ visitas, toggleVisita, fresh, clearFresh: () => setFresh(null) }}>
+    <VisitasContext.Provider value={{ visitas, toggleVisita, beans, beansAt, canRepeat, hadToday, addBean, fresh, clearFresh: () => setFresh(null) }}>
       {children}
     </VisitasContext.Provider>
   )

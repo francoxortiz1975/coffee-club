@@ -134,14 +134,11 @@
   .bottom { padding-top: 12px; }
 
   /* card */
-  .board { border-radius: 28px; padding: 18px; background-color: #8f6a3f; background-image: radial-gradient(ellipse 90% 70% at 25% 0%, rgba(255, 236, 200, 0.28), rgba(255, 236, 200, 0) 65%), linear-gradient(135deg, rgba(255, 240, 210, 0.1) 0%, rgba(30, 14, 2, 0.34) 100%), linear-gradient(rgba(150, 110, 62, 0.3), rgba(150, 110, 62, 0.3)), url('/landing/burlap.webp'); background-size: auto, auto, auto, 200px 200px; border: 1px solid rgba(20, 10, 4, 0.5); margin: 6px 0 24px; }
-  .slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; }
-  .slot { aspect-ratio: 1; border-radius: 16px; display: grid; place-items: center; border: 1px dashed rgba(255, 240, 214, 0.6); color: rgba(255, 240, 214, 0.45); }
-  .slot svg { width: 46%; height: 46%; }
-  .slot.on { background: var(--lime); border: 0; color: #5a341c; }
-  .slot.cup { background: #26140b; border: 0; color: var(--lime); font-size: 1.5rem; }
-  @media (prefers-reduced-motion: no-preference) { .slot.on { animation: drop 0.8s 0.35s var(--ease) both; } @keyframes drop { from { opacity: 0; transform: translateY(-46px) scale(0.6); } 60% { transform: translateY(4px) scale(1.04); } to { opacity: 1; transform: none; } } }
-  .board .count { margin-top: 14px; font: 400 1.5rem/1 var(--font-hand); color: #fdf1dc; text-shadow: 0 1px 2px rgba(30, 14, 2, .7); }
+  .shelf { margin: 40px 0 24px; }
+  .shelf-row { display: flex; align-items: flex-end; gap: 10px; padding: 0 10px; }
+  .shelf .ghost { width: 54px; height: 38px; border: 1.5px dashed rgba(245, 240, 232, .35); border-radius: 8px 8px 45% 45%; }
+  .shelf .jar { width: 118px; margin-left: auto; overflow: visible; }
+  .shelf .plank { height: 14px; border-radius: 4px; background: linear-gradient(#a8713f, #7a4a25 55%, #5a3418); box-shadow: 0 12px 14px -6px rgba(0, 0, 0, .5); }
   .big-hand { font: 400 2.6rem/1.05 var(--font-hand); color: var(--lime-hand); margin: 4px 0 8px; }
   .fine { color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
 
@@ -322,13 +319,24 @@
     <!-- 9 card -->
     <section class="screen" data-id="card">
       <div class="top"><button class="icon-btn" data-back aria-label="Back"><i class="ph ph-arrow-left"></i></button><span style="flex:1"></span></div>
-      <h2 class="title">Your card is ready.</h2>
+      <h2 class="title">Your shelf is ready.</h2>
       <p class="big-hand">Your first bean is waiting.</p>
-      <div class="board">
-        <div class="slots" id="slots" role="img" aria-label="No beans yet, ten make a cup"></div>
-        <p class="count">0 of 10 beans</p>
+      <div class="shelf" role="img" aria-label="Your shelf: an empty jar, ten beans make a cup">
+        <div class="shelf-row">
+          <span class="ghost"></span><span class="ghost"></span><span class="ghost"></span>
+          <svg class="jar" viewBox="0 0 100 140" aria-hidden="true">
+            <path d="M25 15V24C25 31 7 35 7 52V121C7 131 14 136 25 136H75C86 136 93 131 93 121V52C93 35 75 31 75 24V15Z" fill="rgba(223,240,234,.1)"/>
+            <path d="M25 15V24C25 31 7 35 7 52V121C7 131 14 136 25 136H75C86 136 93 131 93 121V52C93 35 75 31 75 24V15" fill="none" stroke="rgba(226,242,237,.45)" stroke-width="5"/>
+            <path d="M25 15V24C25 31 7 35 7 52V121C7 131 14 136 25 136H75C86 136 93 131 93 121V52C93 35 75 31 75 24V15" fill="none" stroke="#fffaf0" stroke-width="1.4"/>
+            <g fill="none" stroke="#fff" stroke-linecap="round"><path d="M15 55V112" stroke-width="6" opacity=".4"/><path d="M22 58V96" stroke-width="1.6" opacity=".7"/><path d="M85 60V84M85 92V98" stroke-width="2.4" opacity=".5"/><path d="M14 130Q50 138 86 130" stroke-width="2.4" opacity=".7"/></g>
+            <rect x="21" y="5" width="58" height="11" rx="4.5" fill="rgba(232,244,240,.45)" stroke="#fffaf0" stroke-width="1.4"/>
+            <path d="M23 9H77M24 12.5H76" stroke="#fffaf0" stroke-width=".9" opacity=".6"/>
+            <path d="M24 22Q50 26 76 22M24 25Q50 29 76 25M66 25q9 1 10 9M66 25q2 8-2 13" fill="none" stroke="#c19a6b" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="plank"></div>
       </div>
-      <p class="fine" id="cardFine">Every café you visit adds a bean. Ten beans make a cup, and every café in Paris counts.</p>
+      <p class="fine" id="cardFine">Every visit drops a bean in your jar. Ten beans become a cup on your shelf.</p>
       <div class="spacer"></div>
       <button class="cta" data-next>Continue</button>
     </section>
@@ -486,11 +494,6 @@
     const list = favs().filter((x) => x !== b.dataset.id); if (on) list.push(b.dataset.id);
     try { localStorage.setItem('samay_favoritos', JSON.stringify(list)); } catch (err) {}
   });
-  function renderSlots() {
-    const bean = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="currentColor" mask="url(#bm)"/></svg>';
-    $('#slots').innerHTML = Array.from({ length: 10 }, (_, i) => i === 9 ? '<div class="slot cup"><i class="ph ph-coffee" aria-hidden="true"></i></div>' : `<div class="slot">${bean}</div>`).join('');
-    $('#cardFine').textContent = 'Start your card and compete with your friends.';
-  }
   function go(n, back) {
     timers.forEach(clearTimeout); timers = [];
     cur = Math.max(0, Math.min(STEPS.length - 1, n));
@@ -499,7 +502,6 @@
     const id = STEPS[cur].id;
     if (id === 'profile') renderProfile();
     if (id === 'picks') renderPicks();
-    if (id === 'card') renderSlots();
     if (id === 'building') runBuilding();
   }
   function runBuilding() {

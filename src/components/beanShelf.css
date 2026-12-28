@@ -1,0 +1,28 @@
+/* The shelf of the Beans tab: wall plank, earned cups and the glass jar. */
+.bs { --cup: 62px; --jar: 104px; --ink: rgba(61, 43, 31, .5); }
+.bs-sm { --cup: 40px; --jar: 54px; }
+.bs-dark { --ink: rgba(255, 252, 244, .9); }
+.bs-row { display: flex; align-items: flex-end; gap: 8px; padding: 0 10px; }
+.bs-cups { flex: 1; min-width: 0; display: flex; align-items: flex-end; gap: 2px; }
+.bs-cup { flex: 0 1 var(--cup); aspect-ratio: 1; margin-bottom: -8px; }
+.bs-cup svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.bs-ghost { width: calc(var(--cup) * .8); height: calc(var(--cup) * .58); border: 1.5px dashed var(--ink); opacity: .55; border-radius: 8px 8px 45% 45%; }
+.bs-more { font: 700 14px/1 var(--font-sans, system-ui); padding: 0 0 8px 4px; }
+.bs-jar { position: relative; width: var(--jar); aspect-ratio: 5 / 7; flex: none; }
+.bs-jar > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bs-bean { position: absolute; width: 30%; aspect-ratio: 1; }
+.bs-bean svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.bs-shadow { fill: rgba(40, 20, 6, .28); }
+.bs-wall { fill: none; stroke: rgba(226, 242, 237, .65); stroke-width: 5; stroke-linejoin: round; }
+.bs-line { fill: none; stroke: var(--ink); stroke-width: 1.4; transform: scale(1.045, 1.012); transform-origin: 50% 100%; }
+.bs-rim { fill: rgba(232, 244, 240, .6); stroke: var(--ink); stroke-width: 1.4; }
+.bs-thread { fill: none; stroke: var(--ink); stroke-width: .9; opacity: .6; }
+.bs-twine { fill: none; stroke: #a9825a; stroke-width: 1.7; stroke-linecap: round; }
+.bs-shine { fill: none; stroke: #fff; stroke-linecap: round; }
+.bs-plank { height: 14px; border-radius: 4px; background: linear-gradient(#a8713f, #7a4a25 55%, #5a3418); box-shadow: 0 12px 14px -6px rgba(30, 14, 2, .5), inset 0 1px 0 rgba(255, 230, 190, .5); }
+@media (prefers-reduced-motion: no-preference) {
+  .bs-drop { animation: bs-fall .9s .35s cubic-bezier(.45, 0, .7, 1) both; }
+  .bs-pop { animation: bs-pop .6s cubic-bezier(.2, 1.6, .4, 1) both; }
+  @keyframes bs-fall { from { transform: translateY(calc(var(--jar) * -1.6)) rotate(-120deg); opacity: 0; } 15% { opacity: 1; } 80% { transform: translateY(3%) rotate(8deg); } 90% { transform: translateY(-5%); } to { transform: none; } }
+  @keyframes bs-pop { from { transform: scale(.2); opacity: 0; } to { transform: none; opacity: 1; } }
+}

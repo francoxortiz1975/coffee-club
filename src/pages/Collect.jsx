@@ -3,7 +3,6 @@ import { Link, Navigate } from 'react-router-dom'
 import cafes from '../data/cafes.json'
 import { useCityCafes } from '../lib/city'
 import CitySwitch from '../components/CitySwitch'
-import LoyaltyCard from '../components/LoyaltyCard'
 import CupsCard from '../components/CupsCard'
 import ParisPreview from '../components/ParisPreview'
 import ColeccionBarrio from '../components/ColeccionBarrio'
@@ -70,8 +69,6 @@ export function CollectBody() {
 
   return (
     <div className="flex flex-col gap-6">
-      <LoyaltyCard total={visitas.length} />
-
       <CupsCard />
 
       <section>

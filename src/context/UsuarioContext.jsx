@@ -3,7 +3,10 @@ import { supabase } from '../lib/supabase'
 import { useAuth } from './AuthContext'
 
 const KEY = 'samay_usuario'
-const FOTO_KEY = 'samay_usuario_foto' // foto local-only (hasta que tengamos Storage)
+// A signed-in photo stays on this device (no Storage yet), one per account. The old key had no owner,
+// so every account signed in on the same browser showed it: it is thrown away.
+const fotoKey = (userId) => `samay_usuario_foto_${userId}`
+try { localStorage.removeItem('samay_usuario_foto') } catch { /* storage blocked */ }
 const UsuarioContext = createContext()
 
 const SUFIJOS = [
@@ -82,7 +85,7 @@ async function loadFromSupabase(userId) {
   }
   // Mapear snake_case → camelCase del UI
   // Foto: si el profile no tiene url (todavía no hay Storage), leer dataURL local.
-  const fotoLocal = localStorage.getItem(FOTO_KEY) || ''
+  const fotoLocal = localStorage.getItem(fotoKey(userId)) || ''
   // Privacy lives in its own column; asked apart so the profile still loads before that column exists.
   const { data: vis } = await supabase.from('profiles').select('visibilidad').eq('id', userId).single()
   return {
@@ -169,7 +172,7 @@ export function UsuarioProvider({ children }) {
     if (user) {
       // Foto se guarda local hasta que tengamos Storage; el resto va a Supabase.
       if ('foto' in parcial) {
-        localStorage.setItem(FOTO_KEY, parcial.foto || '')
+        localStorage.setItem(fotoKey(user.id), parcial.foto || '')
       }
 
       const updates = {}

@@ -10,7 +10,8 @@ export function readAnswers() {
 // Once signed in, keep a copy with the account (table onboarding_answers, only its owner can read it).
 export async function syncAnswers(userId) {
   const answers = readAnswers()
-  if (!answers || answers.savedFor === userId) return
+  // they belong to the first account that signs in after answering, never to a second one on the same phone
+  if (!answers || answers.savedFor) return
   const data = { ...answers }
   delete data.savedFor
   const { error } = await supabase.from('onboarding_answers').upsert({ user_id: userId, answers: data, updated_at: new Date().toISOString() })

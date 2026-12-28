@@ -3,13 +3,6 @@ import { Link } from 'react-router-dom'
 import qrcode from 'qrcode-generator'
 import { beanSVG } from '../lib/beanArt'
 
-// loose beans around the corners of the card: [seed, tilt, position]
-const BEANS = [
-  [3, -35, '-top-4 -left-3 w-14'], [8, 40, '-top-1 left-8 w-8'],
-  [5, 25, '-top-3 -right-2 w-10'], [11, -60, '-bottom-4 -right-3 w-14'],
-  [2, 70, '-bottom-1 right-9 w-8'], [7, -15, '-bottom-3 -left-2 w-10'],
-]
-
 const INK = '#3d2b1f'
 
 // The code drawn our way: round dots, soft corner squares and a bean in the middle. The strongest error
@@ -42,8 +35,6 @@ export default function ShareProfile({ username, signedIn, onClose }) {
   const [copied, setCopied] = useState(false)
   const svg = useMemo(() => ({ __html: roundQR(url) }), [url])
 
-  const beans = useMemo(() => BEANS.map(([seed, deg]) => ({ __html: beanSVG(seed, deg) })), [])
-
   async function share() {
     try {
       if (navigator.share) await navigator.share({ title: 'My Sumay profile', url })
@@ -53,10 +44,7 @@ export default function ShareProfile({ username, signedIn, onClose }) {
 
   return (
     <div className="fixed inset-0 z-[55] bg-black/55 backdrop-blur-sm flex items-center justify-center p-6" onClick={onClose}>
-      <div role="dialog" aria-modal="true" aria-label="Share your profile" className="relative bg-[#faf4ec] rounded-3xl p-6 w-full max-w-xs shadow-xl text-center" onClick={(e) => e.stopPropagation()}>
-        {BEANS.map(([seed, , at], i) => (
-          <span key={seed} aria-hidden="true" className={`absolute aspect-square pointer-events-none [&_svg]:w-full [&_svg]:h-full [&_svg]:overflow-visible ${at}`} dangerouslySetInnerHTML={beans[i]} />
-        ))}
+      <div role="dialog" aria-modal="true" aria-label="Share your profile" className="bg-[#faf4ec] rounded-3xl p-6 w-full max-w-xs shadow-xl text-center" onClick={(e) => e.stopPropagation()}>
         {signedIn ? (
           <>
             <h3 className="text-lg font-display font-bold text-cafe-dark">Add me on Sumay</h3>

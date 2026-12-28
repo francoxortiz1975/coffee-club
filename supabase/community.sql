@@ -69,3 +69,9 @@ on conflict (id) do nothing;
 drop policy if exists "new-cafes: upload mine" on storage.objects;
 create policy "new-cafes: upload mine" on storage.objects for insert to authenticated
   with check (bucket_id = 'new-cafes' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- 4) Table permissions (this project does not grant them by itself to new tables). RLS above still decides which rows.
+grant insert on public.suggestions to anon, authenticated;
+grant select on public.reviews to anon, authenticated;
+grant insert, update, delete on public.reviews to authenticated;
+grant select, insert on public.new_cafes to authenticated;

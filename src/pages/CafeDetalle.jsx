@@ -10,7 +10,7 @@ import { useAuth } from '../context/AuthContext'
 import RecuerdoModal from '../components/RecuerdoModal'
 import PhotoLightbox from '../components/PhotoLightbox'
 import ScrollLines from '../components/ScrollLines'
-import TypeText from '../components/TypeText'
+import ScrollText from '../components/ScrollText'
 import ReaderHead from '../components/ReaderHead'
 import Reveal from '../components/Reveal'
 import Reviews from '../components/Reviews'
@@ -186,7 +186,7 @@ export default function CafeDetalle() {
           <Reveal>
           <div className="rounded-2xl bg-cafe-dark text-beige p-5 mb-6">
             <p className="flex items-center gap-2 text-[11px] font-sans font-semibold tracking-[0.14em] text-[#b8d04a]"><UsersIcon size={18} />CULTURE</p>
-            <p className="font-sans font-semibold text-[19px] leading-snug mt-2"><TypeText text={cafe.cultura} /></p>
+            <p className="font-sans font-semibold text-[19px] leading-snug mt-2"><ScrollText text={cafe.cultura} /></p>
           </div>
           </Reveal>
         )}

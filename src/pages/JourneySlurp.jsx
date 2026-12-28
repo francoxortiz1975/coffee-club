@@ -4,11 +4,11 @@ import { slurps, chapters } from '../data/journey'
 import { getRead, markRead } from '../lib/journeyProgress'
 import { ArrowLeftIcon } from '../components/Icons'
 import ReaderHead from '../components/ReaderHead'
-import TypeText from '../components/TypeText'
+import ScrollText from '../components/ScrollText'
 import Reveal from '../components/Reveal'
 import '../components/slurpTag.css'
 
-// A slurp as a hang tag whose lines write themselves like a typewriter as you scroll down to them.
+// A slurp as a hang tag whose lines light up as you scroll down to them.
 // Paragraphs become lines; a "1. … 2. …" paragraph becomes one bubble per step.
 function toBubbles(slurp) {
   const out = [`Let’s talk about this: ${slurp.title}.`]
@@ -30,10 +30,10 @@ function Bubbles({ slurp, next, chapter }) {
         aside={<span className="tag-stamp"><span className="block text-[15px] font-bold">{slurp.minutes}</span>min</span>}
       />
 
-      {/* Every line writes itself as it scrolls into view, one at a time (see TypeText). */}
+      {/* Every line lights up word by word with the scroll (see ScrollText). */}
       <div className="mt-6 flex flex-col gap-6">
         {lines.map((t, i) => (
-          <p key={i} className="font-sans font-medium text-[18px] leading-snug"><TypeText text={t} /></p>
+          <p key={i} className="font-sans font-medium text-[18px] leading-snug"><ScrollText text={t} /></p>
         ))}
       </div>
 

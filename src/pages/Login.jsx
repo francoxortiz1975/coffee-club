@@ -3,6 +3,18 @@ import { useNavigate, Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { ArrowLeftIcon } from '../components/Icons'
 
+// Common mail providers offered as one-tap endings while the address is being typed.
+const DOMAINS = ['gmail.com', 'outlook.com', 'icloud.com', 'hotmail.com', 'yahoo.com']
+function suggestions(value) {
+  const v = value.trim()
+  if (!v || v.startsWith('@')) return []
+  const [local, ...rest] = v.split('@')
+  if (!local || rest.length > 1) return []
+  const typed = (rest[0] || '').toLowerCase()
+  if (rest.length && DOMAINS.includes(typed)) return []
+  return DOMAINS.filter((d) => d.startsWith(typed)).map((d) => ({ label: `@${d}`, value: `${local}@${d}` }))
+}
+
 export default function Login() {
   const { enviarMagicLink, verificarCodigo, user } = useAuth()
   const navigate = useNavigate()
@@ -88,6 +100,21 @@ export default function Login() {
               className="w-full bg-transparent border border-cafe-accent/25 rounded-xl px-4 py-3 text-sm text-cafe-dark outline-none focus:border-cafe-accent/60"
               required
             />
+            {suggestions(email).length > 0 && (
+              <div className="flex flex-wrap gap-2" aria-label="Complete your email">
+                {suggestions(email).map((sug) => (
+                  <button
+                    key={sug.label}
+                    type="button"
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => setEmail(sug.value)}
+                    className="min-h-11 px-4 rounded-full border border-cafe-accent/25 bg-[#faf4ec] text-sm text-cafe-dark active:scale-95 transition-transform"
+                  >
+                    {sug.label}
+                  </button>
+                ))}
+              </div>
+            )}
             <button
               type="submit"
               disabled={estado === 'enviando'}

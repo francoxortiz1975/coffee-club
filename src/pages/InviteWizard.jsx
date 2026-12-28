@@ -3,12 +3,13 @@ import { useNavigate, useParams } from 'react-router-dom'
 import cafes from '../data/cafes.json'
 import { useCityCafes } from '../lib/city'
 import { useInvitaciones } from '../context/InvitacionesContext'
+import { useUsuario } from '../context/UsuarioContext'
 import WizardHead from '../components/WizardHead'
 import { CoffeeCupIcon, PinIcon } from '../components/Icons'
 
 const STEPS = ['Where to?', 'Who is it for?', 'When?']
-const field = 'w-full rounded-2xl bg-white border border-cafe-accent/25 px-4 min-h-12 text-base text-cafe-dark outline-none focus:border-cafe-dark'
-const label = 'text-sm font-semibold text-cafe-accent block mb-1.5'
+const field = 'wz-field'
+const label = 'wz-label'
 
 // A new invitation in three steps. Coming from a café (/invitacion/:id/setup) the first one is already answered.
 export default function InviteWizard() {
@@ -19,7 +20,9 @@ export default function InviteWizard() {
   const [picked, setPicked] = useState(null)
   const [step, setStep] = useState(id ? 1 : 0)
   const [q, setQ] = useState('')
-  const [nombre, setNombre] = useState('')
+  const { usuario } = useUsuario()
+  const [typed, setNombre] = useState(null)
+  const nombre = typed ?? usuario?.nombre ?? ''   // your name from the app, unless you change it
   const [receptor, setReceptor] = useState('')
   const [fecha, setFecha] = useState('')
   const [hora, setHora] = useState('')
@@ -45,7 +48,7 @@ export default function InviteWizard() {
   }
 
   return (
-    <form onSubmit={next} className="min-h-screen px-5 pb-32" style={{ paddingTop: 'calc(16px + env(safe-area-inset-top))' }}>
+    <form onSubmit={next} className="wz">
       <WizardHead step={step} total={STEPS.length} title={STEPS[step]} onBack={back} />
 
       {step === 0 && (
@@ -53,28 +56,28 @@ export default function InviteWizard() {
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') e.preventDefault() }} placeholder="Search coffee shops..." aria-label="Search coffee shops" className={`${field} mb-4`} />
           <div className="flex flex-col gap-2.5">
             {list.map((c) => (
-              <button key={c.id} type="button" onClick={() => { setPicked(c.id); setStep(1) }} className="flex items-center gap-3 text-left bg-[#faf4ec] rounded-2xl p-3 shadow-sm active:scale-[0.99] transition-transform">
-                <span className="w-14 h-14 rounded-xl bg-cafe-accent/10 overflow-hidden shrink-0 flex items-center justify-center">
-                  {c.fotos?.[0] ? <img src={c.fotos[0]} alt="" className="w-full h-full object-cover" /> : <CoffeeCupIcon size={22} className="text-cafe-accent/30" />}
+              <button key={c.id} type="button" onClick={() => { setPicked(c.id); setStep(1) }} className="wz-card flex items-center gap-3 text-left p-3 active:scale-[0.99] transition-transform">
+                <span className="w-14 h-14 rounded-xl bg-white/10 overflow-hidden shrink-0 flex items-center justify-center">
+                  {c.fotos?.[0] ? <img src={c.fotos[0]} alt="" className="w-full h-full object-cover" /> : <CoffeeCupIcon size={22} className="text-[#f6ecd8]/40" />}
                 </span>
                 <span className="flex-1 min-w-0">
-                  <span className="block text-base font-display font-bold text-cafe-dark truncate">{c.nombre}</span>
-                  <span className="text-xs text-cafe-accent/70 flex items-center gap-1"><PinIcon size={11} />{c.barrio}</span>
+                  <span className="block text-base font-display font-bold text-[#f6ecd8] truncate">{c.nombre}</span>
+                  <span className="text-xs text-[#f6ecd8]/60 flex items-center gap-1"><PinIcon size={11} />{c.barrio}</span>
                 </span>
-                <span className="text-cafe-accent/40 text-lg" aria-hidden="true">›</span>
+                <span className="text-[#b8d04a] text-lg" aria-hidden="true">›</span>
               </button>
             ))}
-            {list.length === 0 && <p className="text-sm text-cafe-accent/70 text-center py-8">No coffee shops match that.</p>}
+            {list.length === 0 && <p className="text-sm text-[#f6ecd8]/60 text-center py-8">No coffee shops match that.</p>}
           </div>
         </>
       )}
 
-      {step > 0 && <p className="text-sm text-cafe-accent -mt-2 mb-5 flex items-center gap-1.5"><PinIcon size={13} />{cafe.nombre}</p>}
+      {step > 0 && <p className="text-sm text-[#b8d04a] -mt-2 mb-6 flex items-center gap-1.5"><PinIcon size={13} />{cafe.nombre}</p>}
 
       {step === 1 && (
         <div className="grid gap-4">
           <label><span className={label}>To</span><input className={field} value={receptor} onChange={(e) => setReceptor(e.target.value)} placeholder="Guest's name (optional)" autoFocus /></label>
-          <label><span className={label}>From</span><input className={field} value={nombre} onChange={(e) => setNombre(e.target.value)} placeholder="Your name (optional)" /></label>
+          <label><span className={label}>From</span><input className={field} value={nombre} onChange={(e) => setNombre(e.target.value)} placeholder="Your name" /></label>
         </div>
       )}
 
@@ -86,7 +89,7 @@ export default function InviteWizard() {
       )}
 
       {step > 0 && (
-        <button type="submit" className="mt-6 w-full min-h-12 rounded-2xl bg-[#b8d04a] text-cafe-dark font-semibold active:scale-95 transition-transform">
+        <button type="submit" className="wz-cta active:scale-95 transition-transform">
           {step === 2 ? 'Create invitation' : 'Next'}
         </button>
       )}

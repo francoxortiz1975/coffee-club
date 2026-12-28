@@ -72,7 +72,7 @@ function Splash() {
   )
 }
 
-const NO_NAV_PATHS = ['/invitacion']
+const NO_NAV_PATHS = ['/invitacion', '/invite/new', '/add-cafe']
 
 // pathname pattern → { bg, overlay opacity (0-100). null bg = sin imagen (la página pinta su fondo) }
 const BG_RULES = [

@@ -1,0 +1,10 @@
+/* The step-by-step screens wear the same dark brown as the welcome questions. */
+.wz { min-height: 100dvh; display: flex; flex-direction: column; padding: calc(12px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom)); color: #f6ecd8; background: linear-gradient(160deg, #2a1510 0%, #1e0f0b 100%); color-scheme: dark; }
+.wz-field { width: 100%; min-height: 52px; border-radius: 18px; border: 1px solid rgba(246, 236, 216, .16); background: rgba(246, 236, 216, .06); padding: 0 16px; font-size: 16px; color: #f6ecd8; outline: none; }
+.wz-field::placeholder { color: rgba(246, 236, 216, .45); }
+.wz-field:focus { border-color: #b8d04a; }
+textarea.wz-field { padding-top: 14px; padding-bottom: 14px; }
+.wz-label { display: block; margin-bottom: 8px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: rgba(246, 236, 216, .65); }
+.wz-card { border-radius: 20px; border: 1px solid rgba(246, 236, 216, .12); background: rgba(246, 236, 216, .05); }
+.wz-cta { margin-top: auto; width: 100%; min-height: 54px; flex-shrink: 0; border-radius: 999px; background: #b8d04a; color: #2a1a10; font-weight: 700; }
+.wz-cta:disabled { opacity: .35; }

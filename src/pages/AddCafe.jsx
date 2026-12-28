@@ -10,7 +10,7 @@ import { CameraIcon, PinIcon } from '../components/Icons'
 const MAX_PHOTOS = 4
 const TAGS = [...Object.values(OCASION_LABELS), 'Specialty coffee', 'Pastries', 'Terrace', 'Wi-Fi', 'Quiet']
 const STEPS = ['Show us the place', 'Where is it?', 'Why do you love it?', 'Any tags?']
-const field = 'w-full rounded-2xl bg-white border border-cafe-accent/25 px-4 min-h-12 text-base text-cafe-dark outline-none focus:border-cafe-dark'
+const field = 'wz-field'
 
 // Four short steps to propose a café. Photos, name, place and a few words are required; tags are not.
 export default function AddCafe() {
@@ -58,10 +58,10 @@ export default function AddCafe() {
 
   if (!user || state === 'sent') {
     return (
-      <div className="min-h-screen px-6 flex flex-col items-center justify-center text-center pb-24">
-        <h1 className="text-2xl font-display font-bold text-cafe-dark">{state === 'sent' ? 'Thank you!' : 'Add a café'}</h1>
-        <p className="text-sm text-cafe-accent mt-2 max-w-[18rem]">{state === 'sent' ? 'We will look at it before it appears in Sumay.' : 'Sign in first, so we know who found it.'}</p>
-        <Link to={state === 'sent' ? '/' : '/login'} className="mt-5 flex items-center justify-center min-h-11 px-8 rounded-2xl bg-cafe-dark text-beige text-sm font-semibold">
+      <div className="wz items-center justify-center text-center">
+        <h1 className="text-2xl font-display font-bold text-[#f6ecd8]">{state === 'sent' ? 'Thank you!' : 'Add a café'}</h1>
+        <p className="text-sm text-[#f6ecd8]/70 mt-2 max-w-[18rem]">{state === 'sent' ? 'We will look at it before it appears in Sumay.' : 'Sign in first, so we know who found it.'}</p>
+        <Link to={state === 'sent' ? '/' : '/login'} className="mt-6 flex items-center justify-center min-h-12 px-10 rounded-full bg-[#b8d04a] text-[#2a1a10] text-sm font-bold">
           {state === 'sent' ? 'Back to Discover' : 'Sign in'}
         </Link>
       </div>
@@ -69,12 +69,12 @@ export default function AddCafe() {
   }
 
   return (
-    <form onSubmit={next} className="min-h-screen px-5 pb-32" style={{ paddingTop: 'calc(16px + env(safe-area-inset-top))' }}>
+    <form onSubmit={next} className="wz">
       <WizardHead step={step} total={STEPS.length} title={STEPS[step]} onBack={() => (step ? setStep(step - 1) : navigate(-1))} />
 
       {step === 0 && (
         <>
-          <label className="flex flex-col items-center justify-center gap-2 rounded-3xl border border-dashed border-cafe-accent/40 bg-[#faf4ec] py-8 text-cafe-accent cursor-pointer">
+          <label className="wz-card !border-dashed flex flex-col items-center justify-center gap-2 py-10 text-[#f6ecd8] cursor-pointer">
             <CameraIcon size={30} />
             <span className="text-sm font-semibold">{files.length ? 'Change photos' : 'Add photos'}</span>
             <span className="text-xs">Up to {MAX_PHOTOS}</span>
@@ -89,28 +89,28 @@ export default function AddCafe() {
         <div className="grid gap-3">
           <input className={field} value={name} onChange={(e) => setName(e.target.value)} maxLength={80} placeholder="Name of the café" aria-label="Name of the café" autoFocus />
           <div className="relative">
-            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-cafe-accent"><PinIcon size={16} /></span>
+            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#f6ecd8]/60"><PinIcon size={16} /></span>
             <input className={`${field} pl-11`} value={location} onChange={(e) => setLocation(e.target.value)} maxLength={200} placeholder="Address or Google Maps link" aria-label="Location" />
           </div>
         </div>
       )}
       {step === 2 && (
-        <textarea className={`${field} py-3`} rows={5} value={review} onChange={(e) => setReview(e.target.value)} maxLength={600} placeholder="The coffee, the room, the people..." aria-label="Your review" autoFocus />
+        <textarea className={field} rows={5} value={review} onChange={(e) => setReview(e.target.value)} maxLength={600} placeholder="The coffee, the room, the people..." aria-label="Your review" autoFocus />
       )}
       {step === 3 && (
         <div className="flex flex-wrap gap-2">
           {TAGS.map((t) => {
             const on = tags.includes(t)
             return <button key={t} type="button" aria-pressed={on} onClick={() => setTags(on ? tags.filter((x) => x !== t) : [...tags, t])}
-              className={`min-h-11 px-4 rounded-full border text-sm ${on ? 'bg-cafe-dark text-beige border-cafe-dark' : 'bg-[#faf4ec] text-cafe-accent border-cafe-accent/30'}`}>{t}</button>
+              className={`min-h-11 px-4 rounded-full border text-sm ${on ? 'bg-[#b8d04a] text-[#2a1a10] border-[#b8d04a]' : 'bg-white/5 text-[#f6ecd8] border-white/15'}`}>{t}</button>
           })}
         </div>
       )}
 
-      <button type="submit" disabled={!ready || state === 'sending'} className="mt-6 w-full min-h-12 rounded-2xl bg-[#b8d04a] text-cafe-dark font-semibold disabled:opacity-40">
+      <button type="submit" disabled={!ready || state === 'sending'} className="wz-cta">
         {step < STEPS.length - 1 ? 'Next' : state === 'sending' ? 'Sending...' : 'Send café'}
       </button>
-      {state === 'error' && <p role="alert" className="text-sm text-red-700 mt-3">Couldn’t send it. Please try again.</p>}
+      {state === 'error' && <p role="alert" className="text-sm text-[#ffb4a0] mt-3 text-center">Couldn’t send it. Please try again.</p>}
     </form>
   )
 }

@@ -15,6 +15,8 @@ import InstallSteps from '../components/InstallSteps'
 import { SearchIcon, CoffeeCupIcon, DiceIcon } from '../components/Icons'
 import { useFavoritos } from '../context/FavoritosContext'
 
+const SHOW_JOURNEY = false
+
 // Carrusel horizontal de cafés. No renderiza si la lista está vacía.
 function CafesRow({ id, titulo, cafesList }) {
   if (!cafesList || cafesList.length === 0) return null
@@ -165,10 +167,12 @@ export default function Descubrir() {
 
           <InstallSteps />
 
-          {/* The journey starts where the shelves end, and never stops */}
-          <div className="mt-10 pb-28 text-cafe-dark">
-            <JourneyFeed />
-          </div>
+          {/* The journey of coffee tips, hidden for now (the owner's call). Flip SHOW_JOURNEY to bring it back. */}
+          {SHOW_JOURNEY && (
+            <div className="mt-10 pb-28 text-cafe-dark">
+              <JourneyFeed />
+            </div>
+          )}
         </>
       )}
 

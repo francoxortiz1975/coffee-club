@@ -25,10 +25,26 @@ export function hasLocalDataToMigrate() {
   return false
 }
 
+const DEFAULT_NAME = /^((Cafetero|Catador|Bohemio|Buscador|Amante) |(Anonymous Sipper|Curious Taster|Coffee Bohemian|Coffee Seeker|Aroma Lover)$)/i
+
+async function isUntouched(user) {
+  if (Date.now() - new Date(user.created_at).getTime() > 60 * 60 * 1000) return false
+  const { data, error } = await supabase.from('profiles').select('nombre').eq('id', user.id).single()
+  return !error && (!data.nombre || DEFAULT_NAME.test(data.nombre))
+}
+
 // Importa lo que haya en localStorage al schema de Supabase para el user actual.
 // Idempotente: si ya corrió antes, no hace nada.
 // Silencioso: si algo falla, loguea y sigue. Nunca rompe el UX.
-export async function migrateLocalToSupabase(userId) {
+// The sign-in reports the user several times in a row: run once and hand everyone the same result.
+let running = null
+export function migrateLocalToSupabase(user) {
+  running ??= migrate(user).finally(() => { running = null })
+  return running
+}
+
+async function migrate(user) {
+  const userId = user.id
   if (localStorage.getItem(FLAG_KEY)) {
     return { skipped: true }
   }
@@ -38,7 +54,9 @@ export async function migrateLocalToSupabase(userId) {
   // ─── Profile (preferencias del usuario anonymous) ─────────
   try {
     const local = JSON.parse(localStorage.getItem('samay_usuario') || 'null')
-    if (local) {
+    // Only a brand-new account takes this device's profile. An existing one is never overwritten:
+    // every new browser has its own random name, which used to replace the one the person had chosen.
+    if (local && await isUntouched(user)) {
       const updates = {}
       // No tocar el nombre default — solo si el user customizó
       if (local.nombre && !/^(Cafetero|Catador|Bohemio|Buscador|Amante) /i.test(local.nombre)) {

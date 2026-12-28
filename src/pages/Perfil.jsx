@@ -134,7 +134,11 @@ export function ProfileHead({ title }) {
       {editandoPerfil && (
         <EditarPerfilModal
           usuario={usuario}
-          onSave={(parcial) => { actualizar(parcial); setEditandoPerfil(false) }}
+          onSave={async (parcial) => {
+            const problem = await actualizar(parcial)
+            if (!problem) setEditandoPerfil(false)
+            return problem
+          }}
           onClose={() => setEditandoPerfil(false)}
         />
       )}
@@ -211,6 +215,7 @@ function EditarPerfilModal({ usuario, onSave, onClose }) {
   const [nombre, setNombre] = useState(usuario.nombre)
   const [username, setUsername] = useState(usuario.username)
   const [foto, setFoto] = useState(usuario.foto)
+  const [error, setError] = useState('')
   const fileRef = useRef(null)
 
   function handleFile(e) {
@@ -271,12 +276,19 @@ function EditarPerfilModal({ usuario, onSave, onClose }) {
           </button>
         </div>
 
+        {error && <p role="alert" className="text-xs text-red-800 -mt-2 mb-4">{error}</p>}
+
         <div className="flex gap-3">
           <button onClick={onClose} className="flex-1 py-2.5 rounded-xl text-sm font-semibold border border-cafe-accent/25 text-cafe-accent active:scale-95 transition-transform">
             Cancel
           </button>
           <button
-            onClick={() => onSave({ nombre: nombre.trim() || usuario.nombre, username: username.trim() || usuario.username, foto })}
+            onClick={async () => {
+              setError('')
+              // only send what changed, so an unchanged username cannot block the rest
+              const next = { nombre: nombre.trim() || usuario.nombre, username: username.trim() || usuario.username, foto }
+              setError((await onSave(Object.fromEntries(Object.entries(next).filter(([k, v]) => v !== usuario[k])))) || '')
+            }}
             className="flex-1 py-2.5 rounded-xl text-sm font-bold bg-cafe-dark text-beige active:scale-95 transition-transform"
           >
             Save

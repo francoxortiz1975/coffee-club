@@ -163,6 +163,7 @@ export function UsuarioProvider({ children }) {
 
   async function actualizar(parcial) {
     const next = { ...usuario, ...parcial }
+    const before = usuario
     setUsuario(next)
 
     if (user) {
@@ -188,7 +189,12 @@ export function UsuarioProvider({ children }) {
           .from('profiles')
           .update(updates)
           .eq('id', user.id)
-        if (error) console.error('profile update error:', error)
+        if (error) {
+          console.error('profile update error:', error)
+          // Nothing was saved in the account: show what is really there, and say why
+          setUsuario({ ...before, ...('foto' in parcial ? { foto: parcial.foto } : {}) })
+          return error.code === '23505' ? 'That username is taken. Try another one.' : 'Could not save your profile. Please try again.'
+        }
       }
     } else {
       // Anonymous → localStorage

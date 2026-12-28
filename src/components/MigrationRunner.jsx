@@ -20,7 +20,7 @@ export default function MigrationRunner() {
     let cancelado = false
     setEstado({ tipo: 'cargando', mensaje: 'Saving your data…' })
 
-    migrateLocalToSupabase(user.id).then((reporte) => {
+    migrateLocalToSupabase(user).then((reporte) => {
       if (cancelado) return
       const total = reporte.profile + reporte.favoritos + reporte.visitas + reporte.invitaciones
       if (total === 0) {

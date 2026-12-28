@@ -14,6 +14,11 @@ const FONT = "'Helvetica Neue', Helvetica, Arial, sans-serif"
 export function renderEmail(lang, copy) {
   const c = copy
   const paras = (c.paras || []).map((p, i) => `    <tr><td style="font-family:${FONT};font-size:16px;line-height:25px;color:${SOFT};padding-top:${i === 0 ? 28 : 12}px;">${p}</td></tr>`).join('\n')
+  // Optional one-time code in a boxed line (the login email), with more lines after it.
+  const code = c.code
+    ? `    <tr><td style="padding-top:22px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td align="center" style="border:2px solid ${INK};padding:20px 12px;font-family:'Courier New',Courier,monospace;font-size:38px;line-height:44px;font-weight:700;letter-spacing:10px;color:${INK};">${c.code}</td></tr></table></td></tr>`
+    : ''
+  const after = (c.after || []).map((p) => `    <tr><td style="font-family:${FONT};font-size:16px;line-height:25px;color:${SOFT};padding-top:26px;">${p}</td></tr>`).join('\n')
   const button = c.button
     ? `    <tr><td style="padding-top:30px;"><table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr><td bgcolor="${INK}" style="background:${INK};border-radius:999px;"><a href="${c.button.href}" style="display:inline-block;padding:16px 32px;font-family:${FONT};font-size:16px;line-height:20px;font-weight:600;color:${PAPER};text-decoration:none;">${c.button.label}</a></td></tr></table></td></tr>`
     : ''
@@ -35,8 +40,10 @@ export function renderEmail(lang, copy) {
     <tr><td style="font-family:${FONT};font-size:40px;line-height:42px;font-weight:700;letter-spacing:-1.5px;color:${INK};padding-top:26px;">${c.title}</td></tr>
     <tr><td style="font-family:${FONT};font-size:22px;line-height:28px;font-weight:500;letter-spacing:-0.5px;color:${INK};padding-top:10px;">${c.lead}</td></tr>
 ${paras}
+${code}
+${after}
 ${button}
-    <tr><td style="font-family:${FONT};font-size:16px;line-height:25px;font-weight:600;color:${INK};padding-top:${c.button ? 30 : 14}px;">${c.where}</td></tr>
+${c.where ? `    <tr><td style="font-family:${FONT};font-size:16px;line-height:25px;font-weight:600;color:${INK};padding-top:${c.button ? 30 : 14}px;">${c.where}</td></tr>` : ''}
     <tr><td style="padding-top:36px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td height="1" style="height:1px;line-height:1px;font-size:0;background:#c9c6bd;">&nbsp;</td></tr></table></td></tr>
     <tr><td style="font-family:${FONT};font-size:12px;line-height:18px;color:${SOFT};padding-top:16px;">${c.why}<br><a href="https://www.sumayclub.app" style="color:${INK};text-decoration:underline;">sumayclub.app</a></td></tr>
   </table>

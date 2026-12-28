@@ -1,22 +1,14 @@
 import { useMemo } from 'react'
+import { Coffee } from '@phosphor-icons/react'
 import './parisMap.css'
 
-/* Every café is a round coin with a coffee cup in the middle: brown until you have been there, green once you have. */
+/* Every café is a map drop with a coffee cup: brown until you have been there, app lime (with a brown cup) once you have.
+   The tip of the drop is the exact spot of the café (see .pm-drop in parisMap.css). */
 export function CupPin({ visited }) {
-  // visited uses the same lime as the rest of the app (#b8d04a); the cup is solid paper colour on both
-  const fill = visited ? '#b8d04a' : '#6b4c3b'
-  const edge = '#2a1a10'
-  const rim = visited ? '#2a1a10' : '#d8bfa6'
-  const cup = '#ebe7dd'   // the light paper colour of the app background
   return (
-    <svg width="38" height="38" viewBox="-19 -19 38 38" aria-hidden="true">
-      <circle r="16.5" fill={fill} stroke={edge} strokeWidth="1.6" />
-      <circle r="13.4" fill="none" stroke={rim} strokeOpacity={visited ? 0.35 : 0.55} strokeWidth="1" />
-      {/* just the cup, solid, centred in the coin (handle included) */}
-      <g fill={cup}>
-        <path d="M-8.6-6.6H4.4V.4a6.5 6.5 0 0 1-13 0z" />
-        <path d="M3.6-4.8h1a4.3 4.3 0 0 1 0 8.6h-1.4V1.2h1.4a1.7 1.7 0 0 0 0-3.4h-1z" />
-      </g>
+    <svg className="pm-drop" width="40" height="50" viewBox="0 0 40 50" aria-hidden="true">
+      <path d="M20 49C20 49 2 31 2 19a18 18 0 0 1 36 0C38 31 20 49 20 49z" fill={visited ? '#b8d04a' : '#4a2f20'} />
+      <Coffee weight="fill" size={22} x={9} y={8} color={visited ? '#4a2f20' : '#f5f0e8'} />
     </svg>
   )
 }

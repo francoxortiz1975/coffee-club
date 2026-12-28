@@ -11,8 +11,9 @@
 /* pins: a 44px tap area centered on the spot */
 .pm-pin { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; display: grid; place-items: center; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; z-index: 3; }
 .pm-pin > svg { filter: drop-shadow(0 1px 1px rgba(60, 30, 10, .45)); transition: transform .2s cubic-bezier(.34, 1.56, .64, 1); }
-.pm-pin.pm-sel > svg { transform: scale(1.35); }
-.pm-pin.pm-sel::before { content: ''; position: absolute; width: 46px; height: 46px; border-radius: 50%; border: 2px dashed #3b2410; opacity: .6; animation: pm-spin 12s linear infinite; }
+.pm-pin > svg.pm-drop { position: absolute; left: 2px; bottom: 21px; transform-origin: 50% 100%; filter: drop-shadow(0 3px 3px rgba(42, 26, 16, .35)); }
+.pm-pin.pm-sel { z-index: 4; }
+.pm-pin.pm-sel > svg { transform: scale(1.3); }
 .pm-label { position: absolute; top: 100%; margin-top: -8px; white-space: nowrap; font: 400 15px/1 'Parisienne', cursive; color: #3b2410; text-shadow: 0 0 4px #ebe7dd, 0 0 2px #ebe7dd; pointer-events: none; }
 @keyframes pm-spin { to { transform: rotate(360deg); } }
 
@@ -24,12 +25,12 @@
 .pm-zoom button:active { transform: scale(.94); }
 .pm-zoom .pm-all { font-size: 12px; letter-spacing: .02em; }
 
-.pm-pin.pm-up .pm-label { top: auto; bottom: 100%; margin: 0 0 -8px; }
+.pm-pin.pm-up .pm-label { top: auto; bottom: 100%; margin: 0 0 30px; }   /* clears the drop, which sits above its tip */
 
 /* several cafés close together */
 .pm-cluster > span { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #6b4c3b; color: #f6e8c8; font: 700 14px/1 system-ui, sans-serif; border: 2px solid #3b2410; box-shadow: 0 2px 5px rgba(60, 30, 10, .45); transition: transform .15s; }
 .pm-cluster:active > span { transform: scale(.92); }
-.pm-cluster > span.pm-in { background: #b8d04a; color: #2a1a10; }
+.pm-cluster > span.pm-in { background: #b8d04a; color: #4a2f20; }
 
 /* MapLibre version */
 .pm-gl .pm-gl-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }

@@ -61,7 +61,7 @@ export default function ShareProfile({ username, signedIn, onClose }) {
           <>
             <h3 className="text-lg font-display font-bold text-cafe-dark">Add me on Sumay</h3>
             <p className="text-sm text-cafe-accent mt-0.5">@{username}</p>
-            <div className="mt-4 mx-auto w-52 bg-white rounded-2xl p-4 [&_svg]:w-full [&_svg]:h-auto [&_svg]:block" role="img" aria-label="QR code of your profile link" dangerouslySetInnerHTML={svg} />
+            <div className="mt-4 mx-auto w-52 py-2 [&_svg]:w-full [&_svg]:h-auto [&_svg]:block" role="img" aria-label="QR code of your profile link" dangerouslySetInnerHTML={svg} />
             <p className="text-xs text-cafe-accent mt-3">Your friend points their camera at it.</p>
             <button onClick={share} className="mt-4 w-full min-h-12 rounded-full bg-cafe-dark text-[#b8d04a] text-sm font-bold active:scale-95 transition-transform">
               {copied ? 'Link copied' : 'Share link'}

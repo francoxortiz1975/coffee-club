@@ -5,6 +5,10 @@ import { findProfile, PER_CUP } from '../lib/profiles'
 import { useAuth } from '../context/AuthContext'
 import { useCafeteros } from '../context/CafeterosContext'
 import { ArrowLeftIcon, UserIcon } from '../components/Icons'
+import BeanShelf from '../components/BeanShelf'
+import { FriendsArt, FavoriteArt, ShopArt } from '../components/ProfileIcons'
+import { supabase } from '../lib/supabase'
+import './profileBar.css'
 
 // Someone's profile, opened from their @username or the link they share (/u/their-username). You can only reach it by
 // knowing the exact name: there is no list of people. Beans and favourites show when they are public or your coffee friend.
@@ -18,7 +22,11 @@ export default function PublicProfile() {
   useEffect(() => {
     if (!user) return undefined
     let alive = true
-    findProfile(username).then((perfil) => { if (alive) setState({ for: username, perfil }) })
+    findProfile(username).then(async (perfil) => {
+      // the number of friends needs supabase/friend_count.sql; without it that box is simply not shown
+      const { data } = perfil?.visible ? await supabase.rpc('friend_count', { p_id: perfil.id }) : {}
+      if (alive) setState({ for: username, perfil, friends: data ?? null })
+    })
     return () => { alive = false }
   }, [username, user])
 
@@ -40,6 +48,7 @@ export default function PublicProfile() {
   }
   if (state.for !== username) return wrap(<p className="text-sm text-cafe-accent/60 italic text-center py-10">Looking…</p>)
   const p = state.perfil
+  const friends = state.friends
   if (!p) return wrap(<p className="text-sm text-cafe-accent/60 italic text-center py-10">No one with that exact @username.</p>)
   if (p.id === user.id) return <Navigate to="/beans" replace />
 
@@ -65,26 +74,30 @@ export default function PublicProfile() {
 
       {p.visible && beans != null ? (
         <>
-          <div className="rounded-3xl bg-[#2a1a10] text-beige p-5 shadow-lg flex items-center justify-around mb-4">
-            <div className="text-center">
-              <p className="text-[11px] font-sans font-semibold tracking-[0.14em] text-[#b8d04a]">CUPS</p>
-              <p className="font-display font-bold text-[44px] leading-none tabular-nums">{Math.floor(beans / PER_CUP)}</p>
-            </div>
-            <div className="w-px h-12 bg-beige/15" />
-            <div className="text-center">
-              <p className="text-[11px] font-sans font-semibold tracking-[0.14em] text-beige/60">BEANS</p>
-              <p className="font-display font-bold text-[44px] leading-none tabular-nums">{beans}</p>
+          <div className="profile-bar mb-4">
+            <div className="flex items-stretch divide-x divide-dashed divide-[#fdf1dc]/45">
+              {friends != null && (
+                <div className="flex-1 min-w-0 flex flex-col items-center gap-1 pt-3 pb-3 px-1.5 text-center">
+                  <span className="h-11 flex items-center"><FriendsArt /></span>
+                  <span className="max-w-full text-sm font-sans font-bold text-[#fdf1dc] line-clamp-2 leading-tight [text-shadow:0_1px_2px_rgba(30,14,2,.7)] tabular-nums">{friends}</span>
+                  <span className="text-[11px] font-sans font-semibold leading-tight text-[#fdf1dc] [text-shadow:0_1px_2px_rgba(30,14,2,.9)]">Coffee friends</span>
+                </div>
+              )}
+              <div className="flex-1 min-w-0 flex flex-col items-center gap-1 pt-3 pb-3 px-1.5 text-center">
+                <span className="h-11 flex items-center"><FavoriteArt /></span>
+                <span className="max-w-full text-sm font-sans font-bold text-[#fdf1dc] line-clamp-2 leading-tight [text-shadow:0_1px_2px_rgba(30,14,2,.7)]">{p.cafe_favorito || '—'}</span>
+                <span className="text-[11px] font-sans font-semibold leading-tight text-[#fdf1dc] [text-shadow:0_1px_2px_rgba(30,14,2,.9)]">Favorite coffee</span>
+              </div>
+              <div className="flex-1 min-w-0 flex flex-col items-center gap-1 pt-3 pb-3 px-1.5 text-center">
+                <span className="h-11 flex items-center"><ShopArt /></span>
+                <span className="max-w-full text-sm font-sans font-bold text-[#fdf1dc] line-clamp-2 leading-tight [text-shadow:0_1px_2px_rgba(30,14,2,.7)]">{shop || '—'}</span>
+                <span className="text-[11px] font-sans font-semibold leading-tight text-[#fdf1dc] [text-shadow:0_1px_2px_rgba(30,14,2,.9)]">Favorite coffee shop</span>
+              </div>
             </div>
           </div>
-          <div className="bg-[#faf4ec] rounded-2xl shadow-sm flex items-stretch divide-x divide-cafe-accent/15">
-            <div className="flex-1 flex flex-col items-center justify-center py-3 px-2 text-center">
-              <p className="text-sm font-sans font-bold text-cafe-dark line-clamp-1">{p.cafe_favorito || '—'}</p>
-              <p className="text-[11px] uppercase tracking-widest text-cafe-accent/50 mt-1">Favorite coffee</p>
-            </div>
-            <div className="flex-1 flex flex-col items-center justify-center py-3 px-2 text-center">
-              <p className="text-sm font-sans font-bold text-cafe-dark line-clamp-1">{shop || '—'}</p>
-              <p className="text-[11px] uppercase tracking-widest text-cafe-accent/50 mt-1">Favorite coffee shop</p>
-            </div>
+          <div className="rounded-3xl bg-[#2a1a10] text-beige p-4 shadow-lg">
+            <p className="text-sm font-sans font-semibold tabular-nums mb-2">{Math.floor(beans / PER_CUP)} {Math.floor(beans / PER_CUP) === 1 ? 'cup' : 'cups'} · {beans} {beans === 1 ? 'bean' : 'beans'}</p>
+            <BeanShelf beans={beans} dark />
           </div>
         </>
       ) : (

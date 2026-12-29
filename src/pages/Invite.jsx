@@ -7,10 +7,11 @@ import InvitacionRow from '../components/InvitacionRow'
 import { useInvitaciones } from '../context/InvitacionesContext'
 import { isPast, isUpcoming } from '../lib/plans'
 
-// Plans with people. Next plan on top, one button to start, then received / sent / past. It is the last section of the Beans tab.
+// Plans with people: the next one beside a + to start another; received / sent / past unfold below. Part of the Beans tab.
 export function InviteBody() {
   const { enviadas, recibidas, eliminar, invKey } = useInvitaciones()
   const [view, setView] = useState('received')
+  const [open, setOpen] = useState(() => window.location.hash === '#invitations')
   const [confirmando, setConfirmando] = useState(null)
 
   const lists = {
@@ -37,38 +38,55 @@ export function InviteBody() {
 
   return (
     <div>
-      <div className="flex flex-col gap-3">
-        <NextPlan variant="card" />
+      <h2 className="text-lg font-display font-bold text-cafe-dark mb-3">Invitations</h2>
+      <div className="flex items-stretch gap-3">
+        <div className="peer flex-1 min-w-0 empty:hidden"><NextPlan variant="card" /></div>
+        {/* with no plan yet the button takes the whole row and says what it does */}
         <Link
           to="/invite/new"
-          className="w-full min-h-12 rounded-full bg-[#b8d04a] text-[#1f1409] text-sm font-bold tracking-wide flex items-center justify-center gap-2 shadow-md active:scale-[0.98] transition-transform"
+          aria-label="New invitation"
+          className="min-w-16 min-h-12 peer-empty:flex-1 rounded-2xl bg-[#b8d04a] text-[#1f1409] flex items-center justify-center gap-2 shadow-md active:scale-95 transition-transform"
         >
-          <span className="text-lg leading-none">+</span> New invitation
+          <span className="text-2xl leading-none">+</span>
+          <span className="hidden [.peer:empty~a>&]:inline text-sm font-bold">New invitation</span>
         </Link>
-
-        <Segmented
-          label="Invitations"
-          value={view}
-          onChange={setView}
-          options={[
-            { id: 'received', label: 'Received', badge: lists.received.length },
-            { id: 'sent', label: 'Sent' },
-            { id: 'past', label: 'Past' },
-          ]}
-        />
-
-        <div className="bg-[#faf4ec] rounded-2xl px-4 py-3 shadow-sm">
-          {rows.length === 0 ? (
-            <p className="text-sm text-cafe-accent/70 py-5 text-center">{emptyText}</p>
-          ) : (
-            <div className="flex flex-col gap-3">
-              {rows.map(({ i, tipo }) => (
-                <InvitacionRow key={`${tipo}-${invKey(i)}`} inv={i} tipo={tipo} onEliminar={() => pedirConfirmacion(tipo, i)} />
-              ))}
-            </div>
-          )}
-        </div>
       </div>
+
+      <button
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="mt-2 w-full min-h-11 px-1 flex items-center gap-2 text-sm font-sans font-semibold text-cafe-dark"
+      >
+        Received, sent and past
+        {lists.received.length > 0 && <span className="min-w-5 h-5 px-1 rounded-full bg-[#7a2e1d] text-beige text-[11px] font-bold flex items-center justify-center">{lists.received.length}</span>}
+        <span aria-hidden="true" className={`ml-auto text-lg leading-none transition-transform ${open ? 'rotate-90' : ''}`}>›</span>
+      </button>
+
+      {open && (
+        <div className="flex flex-col gap-3 mt-1">
+          <Segmented
+            label="Invitations"
+            value={view}
+            onChange={setView}
+            options={[
+              { id: 'received', label: 'Received', badge: lists.received.length },
+              { id: 'sent', label: 'Sent' },
+              { id: 'past', label: 'Past' },
+            ]}
+          />
+          <div className="bg-[#faf4ec] rounded-2xl px-4 py-3 shadow-sm">
+            {rows.length === 0 ? (
+              <p className="text-sm text-cafe-accent/70 py-3 text-center">{emptyText}</p>
+            ) : (
+              <div className="flex flex-col gap-3">
+                {rows.map(({ i, tipo }) => (
+                  <InvitacionRow key={`${tipo}-${invKey(i)}`} inv={i} tipo={tipo} onEliminar={() => pedirConfirmacion(tipo, i)} />
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       {confirmando && (
         <div className="fixed inset-0 z-[60] bg-black/50 backdrop-blur-sm flex items-center justify-center p-6" onClick={() => setConfirmando(null)}>

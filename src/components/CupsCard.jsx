@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import BeanShelf from './BeanShelf'
 import { useVisitas } from '../context/VisitasContext'
@@ -8,6 +9,7 @@ import { useFriendBeans } from '../lib/useFriendBeans'
 import cafes from '../data/cafes.json'
 
 const PER_CUP = 10
+const FIRST = 4   // shelves shown before "See all"
 const shopName = (id) => cafes.find((c) => c.id === id)?.nombre || ''
 
 function Face({ foto, nombre, me }) {
@@ -22,6 +24,7 @@ function Face({ foto, nombre, me }) {
 // Ten beans make a cup. Your shelf and the shelves of your coffee friends in one card, ranked by beans.
 // For now they are only counters: no prizes yet.
 export default function CupsCard() {
+  const [all, setAll] = useState(false)
   const { beans } = useVisitas()
   const { usuario } = useUsuario()
   const { user } = useAuth()
@@ -45,7 +48,7 @@ export default function CupsCard() {
           <Link to="/cafeteros" aria-label="Add coffee friends" className="w-11 h-11 rounded-full bg-[#b8d04a] text-[#2a1a10] text-2xl leading-none flex items-center justify-center active:scale-90 transition-transform">+</Link>
         </div>
         <ol className="flex flex-col gap-5 mt-3">
-          {ranked.map((r) => (
+          {(all ? ranked : ranked.slice(0, FIRST)).map((r) => (
             <li key={r.id} className={`rounded-2xl p-2.5 ${r.me ? 'bg-beige/10' : ''}`}>
               <div className="flex items-center gap-2.5 mb-2">
                 <span className="w-4 text-center text-sm font-display font-bold text-beige/60 tabular-nums">{r.beans == null ? '·' : r.place}</span>
@@ -61,6 +64,11 @@ export default function CupsCard() {
             </li>
           ))}
         </ol>
+        {ranked.length > FIRST && (
+          <button onClick={() => setAll((v) => !v)} aria-expanded={all} className="mt-4 w-full min-h-11 rounded-full border border-beige/30 text-sm font-sans font-semibold active:scale-[0.98] transition-transform">
+            {all ? 'Show less' : `See all ${ranked.length}`}
+          </button>
+        )}
         {!user && <p className="text-xs font-sans text-beige/70 mt-4"><Link to="/login" className="underline underline-offset-2 text-[#b8d04a]">Sign in</Link> to add coffee friends, compare shelves and count every visit.</p>}
         {user && confirmados.length === 0 && <p className="text-xs font-sans text-beige/70 mt-4">Tap + to add coffee friends and compare shelves.</p>}
       </div>

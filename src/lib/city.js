@@ -1,8 +1,8 @@
 import { createContext, useContext, useMemo } from 'react'
 import allCafes from '../data/cafes.json'
 
-// Which city's cafés the app shows. Paris first, Quito where it began.
-export const CITIES = ['Paris', 'Quito']
+// Which city's cafés the app shows. Quito is hidden for now: add 'Quito' back here and the switch returns.
+export const CITIES = ['Paris']
 export const CityContext = createContext({ city: 'Paris', setCity: () => {} })
 export const useCity = () => useContext(CityContext)
 

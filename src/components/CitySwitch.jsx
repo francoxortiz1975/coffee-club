@@ -6,6 +6,7 @@ import { PinIcon } from './Icons'
 export default function CitySwitch({ dark = false }) {
   const { city, setCity } = useCity()
   const [open, setOpen] = useState(false)
+  if (CITIES.length < 2) return null
   return (
     <>
       <button

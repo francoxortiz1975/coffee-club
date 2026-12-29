@@ -19,7 +19,7 @@ function Face({ foto, nombre, me }) {
   )
 }
 
-// Ten beans make a cup. Your shelf, and the shelves of your coffee friends, ranked by beans.
+// Ten beans make a cup. Your shelf and the shelves of your coffee friends in one card, ranked by beans.
 // For now they are only counters: no prizes yet.
 export default function CupsCard() {
   const { beans } = useVisitas()
@@ -27,7 +27,6 @@ export default function CupsCard() {
   const { user } = useAuth()
   const { confirmados } = useCafeteros()
   const friendBeans = useFriendBeans(confirmados.map((f) => f.id))
-  const cups = Math.floor(beans / PER_CUP)
   const toNext = PER_CUP - (beans % PER_CUP)
 
   const rows = [
@@ -37,13 +36,8 @@ export default function CupsCard() {
   const plural = (n, word) => `${n} ${n === 1 ? word : `${word}s`}`
 
   return (
-    <section aria-label="Your shelf">
-      <h2 className="text-lg font-display font-bold text-cafe-dark">Your shelf</h2>
-      <p className="text-sm text-cafe-accent">{plural(cups, 'cup')} · {plural(beans % PER_CUP, 'bean')} in the jar</p>
-      <div className="mt-8"><BeanShelf beans={beans} /></div>
-      <p className="font-hand text-2xl text-cafe-dark text-right mt-3">{toNext === PER_CUP && beans === 0 ? 'Your first bean is waiting' : `${toNext} more for your next cup`}</p>
-
-      <div className="mt-6 rounded-3xl bg-[#2a1a10] text-beige p-4 shadow-lg">
+    <section aria-label="Coffee friends">
+      <div className="rounded-3xl bg-[#2a1a10] text-beige p-4 shadow-lg">
         <div className="flex items-center justify-between">
           <h3 className="text-lg font-display font-bold">Coffee friends</h3>
           <Link to="/cafeteros" aria-label="Add coffee friends" className="w-11 h-11 rounded-full bg-[#b8d04a] text-[#2a1a10] text-2xl leading-none flex items-center justify-center active:scale-90 transition-transform">+</Link>
@@ -61,6 +55,7 @@ export default function CupsCard() {
                 <span className="text-[13px] font-sans text-beige/85 tabular-nums">{r.beans == null ? '—' : `${plural(Math.floor(r.beans / PER_CUP), 'cup')} · ${plural(r.beans, 'bean')}`}</span>
               </div>
               <BeanShelf beans={r.beans ?? 0} size="sm" dark />
+              {r.me && <p className="font-hand text-xl text-[#b8d04a] text-right mt-2 px-1">{beans === 0 ? 'Your first bean is waiting' : `${toNext} more for your next cup`}</p>}
             </li>
           ))}
         </ol>

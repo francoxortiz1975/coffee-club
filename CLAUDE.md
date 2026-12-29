@@ -28,6 +28,7 @@ Product/marketing context lives in `docs/PRODUCT.md`. Read that first for the "w
 ## Community (needs `supabase/community.sql` run once)
 - Discover ends its shelves with `components/SuggestCard.jsx` (table `suggestions`, or "Add a café" → `/add-cafe`, `pages/AddCafe.jsx`: photos, name + place, review, optional tags; sign-in; rows in `new_cafes` with `status` pending, photos in the private bucket `new-cafes`; nothing appears in the app until someone adds it to `cafes.json`).
 - Café detail has sticky-note reviews (`components/Reviews.jsx`, table `reviews`, one per person, public with the author's name). Never seed invented reviews.
+- Before the welcome, a phone browser gets `components/InstallGate.jsx` (add to home screen; skippable, remembered in `sumay_install_skipped`; helpers in `lib/install.js`), so the questions happen inside the installed app.
 - Welcome questions: static `public/onboarding/index.html` (own CSS/JS, its Paris picks are hardcoded there, keep them in step with `cafes.json`). `HomeGate` sends signed-out people there once, the first time they open the app; finishing, skipping or signing in sets localStorage `sumay_onboarded`. Answers are kept in localStorage `sumay_answers`, copied to table `onboarding_answers` on sign-in (`lib/answers.js`, `supabase/answers.sql`), and only reorder the shelves (`lib/shelves.js`).
 
 ## Design system

@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route, useLocation, matchPath, Navigate } from 'react-router-dom'
-import { Component, useEffect } from 'react'
+import { Component, useEffect, useState } from 'react'
 import { useAuth } from './context/AuthContext'
 import { FavoritosProvider } from './context/FavoritosContext'
 import { VisitasProvider } from './context/VisitasContext'
@@ -13,6 +13,8 @@ import CollectReveal from './components/CollectReveal'
 import { CityProvider } from './context/CityContext'
 import BottomNav from './components/BottomNav'
 import InstallPrompt from './components/InstallPrompt'
+import InstallGate from './components/InstallGate'
+import { isInstalled, isPhone, skipInstall, skippedInstall } from './lib/install'
 import ScrollToTop from './components/ScrollToTop'
 import MigrationRunner from './components/MigrationRunner'
 import { syncAnswers } from './lib/answers'
@@ -110,22 +112,24 @@ const IN_KEY = 'sumay_in_app'
 const rememberIn = () => { try { localStorage.setItem(IN_KEY, '1') } catch { /* private mode */ } }
 const wasIn = () => { try { return localStorage.getItem(IN_KEY) === '1' } catch { return false } }
 const seenWelcome = () => { try { return localStorage.getItem('sumay_onboarded') === '1' } catch { return true } }
-function isInstalledApp() {
-  return window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true
-}
 function HomeGate() {
   const { search } = useLocation()
   const q = new URLSearchParams(search)
   const forget = q.get('landing') === '1'
-  const open = !forget && (isInstalledApp() || q.get('app') === '1' || wasIn())
+  const open = !forget && (isInstalled() || q.get('app') === '1' || wasIn())
   useEffect(() => {
     if (forget) { try { localStorage.removeItem(IN_KEY) } catch { /* private mode */ } }
     else if (open) rememberIn()
   }, [open, forget])
   // First thing in the app for someone who is not signed in: the welcome questions (a static page), once per browser.
   const { user } = useAuth()
-  const welcome = open && !user && !seenWelcome()
+  // On a phone browser we first ask to install it (skippable), so the questions happen inside the installed app.
+  const [skipped, setSkipped] = useState(skippedInstall)
+  const first = open && !user && !seenWelcome()
+  const gate = first && !skipped && !isInstalled() && isPhone()
+  const welcome = first && !gate
   useEffect(() => { if (welcome) window.location.replace('/onboarding/index.html') }, [welcome])
+  if (gate) return <InstallGate onSkip={() => { skipInstall(); setSkipped(true) }} />
   if (welcome) return <Splash />
   return open ? <Descubrir /> : <Navigate to="/landing" replace />
 }

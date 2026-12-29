@@ -39,7 +39,7 @@ export default defineConfig({
       manifest: {
         name: 'Sumay Coffee Club',
         short_name: 'Sumay',
-        description: 'Las mejores cafeterías del Ecuador',
+        description: 'Find your next coffee shop in Paris, invite a friend and collect beans.',
         theme_color: '#2a1510',
         background_color: '#2a1510',
         display: 'standalone',

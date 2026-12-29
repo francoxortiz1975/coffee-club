@@ -3,7 +3,7 @@ import { beanSVG, cupSVG } from '../lib/beanArt'
 import './beanShelf.css'
 
 const PER_CUP = 10
-const MAX_CUPS = 5
+const MAX_CUPS = 3
 // where each bean rests (centre, in the jar's 100x140 box): four on the bottom, then three, then three
 const SPOTS = [[37, 120], [60, 121], [22, 116], [77, 117], [48, 103], [28, 98], [71, 99], [39, 84], [62, 85], [51, 68]]
 const tilt = (i) => { const x = Math.sin(i * 91.7 + 13.3) * 43758.5; return (x - Math.floor(x)) * 180 - 90 }
@@ -51,7 +51,8 @@ function Jar({ count, drop }) {
   )
 }
 
-// A shelf on the wall: the cups already earned on the left, the jar with the loose beans on the right.
+// A shelf on the wall: the jar with the loose beans on the right, and the cups earned lining up leftwards from it
+// (the first one beside the jar). Three cups show; the rest are counted in a "+n".
 // `full` keeps ten beans in the jar (the moment before they become a cup); `drop` lets the last one fall in.
 export default function BeanShelf({ beans, size = 'lg', drop = false, full = false, pop = false, dark = false }) {
   const holding = full ? PER_CUP : beans % PER_CUP

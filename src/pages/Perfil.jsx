@@ -11,7 +11,7 @@ import { UserIcon, CoffeeCupIcon } from '../components/Icons'
 import { List, ShareNetwork } from '@phosphor-icons/react'
 import ProfileMenu from '../components/ProfileMenu'
 import ShareProfile from '../components/ShareProfile'
-import { FriendsArt, FavoriteCupArt, ShopArt } from '../components/ProfileIcons'
+import { FriendsArt, FavoriteArt, ShopArt } from '../components/ProfileIcons'
 
 // Profile is the top of the Beans tab: photo (share, edit), name, and the bar with friends and favourites. Settings are
 // behind the three lines next to the title.
@@ -71,7 +71,7 @@ export function ProfileHead({ title }) {
             )}
           </Link>
           <button onClick={() => setEligiendoCafe(true)} className="flex-1 min-w-0 flex flex-col items-center gap-1 pt-3 pb-3 px-1.5 text-center active:bg-black/10 transition-colors relative">
-            <span className="h-11 flex items-center"><FavoriteCupArt /></span>
+            <span className="h-11 flex items-center"><FavoriteArt /></span>
             <span className="max-w-full text-sm font-sans font-bold text-[#fdf1dc] line-clamp-2 leading-tight [text-shadow:0_1px_2px_rgba(30,14,2,.7)]">{usuario.cafeFavorito || 'Choose'}</span>
             <span className="text-[11px] font-sans font-semibold leading-tight text-[#fdf1dc] [text-shadow:0_1px_2px_rgba(30,14,2,.9)]">Favorite coffee</span>
           </button>

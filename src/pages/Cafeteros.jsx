@@ -3,6 +3,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useCafeteros } from '../context/CafeterosContext'
 import { ArrowLeftIcon, SearchIcon, UserIcon } from '../components/Icons'
+import { QrCode } from '@phosphor-icons/react'
+import QrScanner from '../components/QrScanner'
 
 function Avatar({ user, size = 48 }) {
   return (
@@ -38,6 +40,8 @@ function Buscar() {
   const [query, setQuery] = useState('')
   const [resultados, setResultados] = useState([])
   const [buscando, setBuscando] = useState(false)
+  const [escaneando, setEscaneando] = useState(false)
+  const navigate = useNavigate()
 
   useEffect(() => {
     if (query.trim().length < 2) {
@@ -104,6 +108,10 @@ function Buscar() {
           className="w-full bg-[#faf4ec] border border-cafe-accent/20 rounded-2xl pl-9 pr-4 py-2.5 text-sm text-cafe-dark outline-none focus:border-cafe-accent/50"
         />
       </div>
+      <button onClick={() => setEscaneando(true)} className="w-full min-h-12 mb-2 rounded-2xl bg-cafe-dark text-[#b8d04a] text-sm font-bold flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+        <QrCode size={20} weight="bold" /> Scan QR code
+      </button>
+      {escaneando && <QrScanner onFound={(username) => navigate(`/u/${encodeURIComponent(username)}`)} onClose={() => setEscaneando(false)} />}
       {query.trim().length < 2 ? (
         <p className="text-xs text-cafe-accent/50 italic text-center py-4">
           Type someone’s exact @username, or open the link they share with you

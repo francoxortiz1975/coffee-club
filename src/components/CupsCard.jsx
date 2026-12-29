@@ -33,6 +33,8 @@ export default function CupsCard() {
     { id: 'me', nombre: usuario.nombre || 'You', foto: usuario.foto, beans, me: true, coffee: usuario.cafeFavorito, shop: shopName(usuario.cafeteriaFavoritaId) },
     ...confirmados.map((f) => ({ id: f.id, nombre: f.nombre || f.username, foto: f.foto_url, beans: friendBeans[f.id], me: false, coffee: f.cafe_favorito, shop: shopName(f.cafeteria_favorita_id) })),
   ].sort((a, b) => (b.beans ?? -1) - (a.beans ?? -1))
+  // Your own row is always on top, keeping the place you really have in the ranking; then everyone else in order.
+  const ranked = rows.map((r, i) => ({ ...r, place: i + 1 })).sort((a, b) => Number(b.me) - Number(a.me))
   const plural = (n, word) => `${n} ${n === 1 ? word : `${word}s`}`
 
   return (
@@ -43,10 +45,10 @@ export default function CupsCard() {
           <Link to="/cafeteros" aria-label="Add coffee friends" className="w-11 h-11 rounded-full bg-[#b8d04a] text-[#2a1a10] text-2xl leading-none flex items-center justify-center active:scale-90 transition-transform">+</Link>
         </div>
         <ol className="flex flex-col gap-5 mt-3">
-          {rows.map((r, i) => (
+          {ranked.map((r) => (
             <li key={r.id} className={`rounded-2xl p-2.5 ${r.me ? 'bg-beige/10' : ''}`}>
               <div className="flex items-center gap-2.5 mb-2">
-                <span className="w-4 text-center text-sm font-display font-bold text-beige/60 tabular-nums">{r.beans == null ? '·' : i + 1}</span>
+                <span className="w-4 text-center text-sm font-display font-bold text-beige/60 tabular-nums">{r.beans == null ? '·' : r.place}</span>
                 <Face foto={r.foto} nombre={r.nombre} me={r.me} />
                 <span className="flex-1 min-w-0">
                   <span className="block truncate text-sm font-sans font-bold">{r.me ? 'You' : r.nombre}</span>

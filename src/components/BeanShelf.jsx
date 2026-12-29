@@ -57,7 +57,7 @@ export default function BeanShelf({ beans, size = 'lg', drop = false, full = fal
   const holding = full ? PER_CUP : beans % PER_CUP
   const cups = Math.floor(beans / PER_CUP) - (full ? 1 : 0)
   const shown = Math.min(cups, MAX_CUPS)
-  const cup = useMemo(() => Array.from({ length: MAX_CUPS }, () => ({ __html: cupSVG() })), [])
+  const cup = useMemo(() => Array.from({ length: MAX_CUPS }, () => ({ __html: cupSVG({ heart: false }) })), [])
   return (
     <div className={`bs bs-${size} ${dark ? 'bs-dark' : ''}`} role="img" aria-label={`${cups} ${cups === 1 ? 'cup' : 'cups'} on the shelf, ${holding} ${holding === 1 ? 'bean' : 'beans'} in the jar`}>
       <div className="bs-row">

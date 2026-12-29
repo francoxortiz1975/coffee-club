@@ -109,7 +109,9 @@ const rosetta = (id) => {
   }
   return `<g clip-path="url(#${id}k2)"><g transform="translate(0 -20.5) scale(1.1 .56)"><g fill="url(#${id}w)"><path d="${wing(-1)}"/><path d="${wing(1)}"/><path d="${heart}"/></g><path d="${heart2}" fill="#fff8ee" opacity=".85"/></g></g>`
 }
-function cup() {
+// plain coffee: just a ring of crema, for cups that carry no latte art
+const CREMA = '<ellipse cx="0" cy="-21" rx="50" ry="25" fill="none" stroke="#c08a55" stroke-opacity=".6" stroke-width="5"/>'
+function cup({ heart = true } = {}) {
   const id = 'cp' + ++uid
   return `<svg class="cup3d" viewBox="-100 -100 200 200" aria-hidden="true" overflow="visible">
 <defs>
@@ -134,7 +136,7 @@ function cup() {
 <ellipse cx="0" cy="-21" rx="66" ry="35" fill="url(#${id}r)"/>
 <ellipse cx="0" cy="-21" rx="58" ry="29.5" fill="url(#${id}k)"/>
 <ellipse cx="0" cy="-21" rx="58" ry="29.5" fill="url(#${id}i)"/>
-${rosetta(id)}
+${heart ? rosetta(id) : CREMA}
 </g>
 </svg>`
 }

@@ -119,7 +119,7 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'No permitido' })
 
   const missing = ['ADMIN_SEND_SECRET', 'SUPABASE_SERVICE_ROLE_KEY', 'RESEND_API_KEY'].filter((k) => !process.env[k])
-  if (missing.length) return res.status(503).json({ error: `Falta en Vercel: ${missing.join(', ')}` })
+  if (missing.length) return res.status(503).json({ error: `Falta en Vercel (entorno ${process.env.VERCEL_ENV || 'local'}): ${missing.join(', ')}` })
   if (process.env.ADMIN_SEND_SECRET.length < 20) return res.status(503).json({ error: 'ADMIN_SEND_SECRET debe tener 20 caracteres o más' })
 
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown'

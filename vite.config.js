@@ -19,7 +19,7 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         navigateFallback: '/index.html',
         // el prototipo de onboarding es una página estática aparte: no la intercepta el SPA ni se precachea
-        navigateFallbackDenylist: [/^\/onboarding/],
+        navigateFallbackDenylist: [/^\/onboarding/, /^\/api\//],
         globIgnores: ['onboarding/**'],
         runtimeCaching: [
           {
